@@ -7,6 +7,7 @@ import { ContactIcons } from "@/components/sd/ContactIcons";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { INSURANCE_GROUPS, SAVINGS_LINKS, iconSrc, type ChromeLink } from "@/components/sd/chromeData";
 import "@/components/sd/chrome.css";
+import { CLIENT_ENTRY_ROUTE } from "@/lib/client-area/config";
 
 type MenuId = "insurance" | "savings";
 
@@ -28,7 +29,7 @@ const mobileNavLinks = [
 ];
 
 const mobileSecondaryLinks = [
-  { href: "/personal-area", label: "האזור האישי" },
+  { href: CLIENT_ENTRY_ROUTE, label: "האזור האישי" },
   { href: "/agents", label: "כניסה לסוכנים" },
 ];
 
@@ -245,7 +246,7 @@ const Header = () => {
 
         {/* Actions */}
         <div className="sd-chrome-actions">
-          <Link to="/personal-area" className="sd-chrome-ghost">
+          <Link to={CLIENT_ENTRY_ROUTE} className="sd-chrome-ghost">
             <User size={18} strokeWidth={1.75} aria-hidden="true" />
             אזור אישי
           </Link>
@@ -372,7 +373,7 @@ const Header = () => {
                     <Link to="/contact" className="sd-chrome-cta sd-chrome-cta-block" onClick={() => setIsMenuOpen(false)}>
                       צור קשר
                     </Link>
-                    <Link to="/personal-area" className="sd-chrome-ghost sd-chrome-cta-block" onClick={() => setIsMenuOpen(false)}>
+                    <Link to={CLIENT_ENTRY_ROUTE} className="sd-chrome-ghost sd-chrome-cta-block" onClick={() => setIsMenuOpen(false)}>
                       <User size={18} strokeWidth={1.75} aria-hidden="true" />
                       אזור אישי
                     </Link>

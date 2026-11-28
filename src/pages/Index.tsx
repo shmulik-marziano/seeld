@@ -16,6 +16,7 @@ import { PASTELS } from "@/components/sd/topics";
 import { toast } from "sonner";
 import { loadSiteSupabase } from "@/integrations/supabase/lazy";
 import { IS_V2 } from "@/integrations/supabase/config";
+import { CLIENT_ENTRY_ROUTE } from "@/lib/client-area/config";
 import { useLeadIntake } from "@/hooks/useLeadIntake";
 import "@/components/sd/sd.css";
 import "@/components/sd/home.css";
@@ -87,7 +88,7 @@ const knowledgeItems = [
   { title: "טבלאות תשואות", description: "נתוני תשואה ודמי ניהול רשמיים, מעודכנים מדי חודש.", href: "/return-tables" },
   { title: "מסלולי השקעה", description: "השוואת חשיפות, רמות סיכון ותשואות בין המסלולים בשוק.", href: "/investment-tracks" },
   { title: "מידע ולמידה", description: "מדריכים, מאמרים ותשובות לשאלות שעולות בכל תיק.", href: "/learn" },
-  { title: "אזור אישי", description: "הפוליסות, החיסכון, המסמכים וסיכומי הפגישות שלכם במקום אחד.", href: "/personal-area" },
+  { title: "אזור אישי", description: "הפוליסות, החיסכון והמסמכים שלכם במקום אחד.", href: CLIENT_ENTRY_ROUTE },
 ];
 
 const steps: typeof DEFAULT_STEPS = [
@@ -387,7 +388,7 @@ const Index = () => {
               })}
             </ul>
             <p className="sd-home-client-line">
-              כבר לקוחות שלנו? <Link to="/personal-area" className="sd-link">כניסה לאזור האישי{arrow}</Link>
+              כבר לקוחות שלנו? <Link to={CLIENT_ENTRY_ROUTE} className="sd-link">כניסה לאזור האישי{arrow}</Link>
             </p>
           </div>
         </SdBand>

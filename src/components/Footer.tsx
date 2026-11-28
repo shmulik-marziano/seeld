@@ -14,6 +14,7 @@ import {
 import { SOCIAL_ICONS } from "@/components/sd/SocialIcons";
 import RelatedPages from "@/components/RelatedPages";
 import "@/components/sd/chrome.css";
+import { CLIENT_ENTRY_ROUTE } from "@/lib/client-area/config";
 
 const insuranceLinks = [
   ...INSURANCE_GROUPS.flatMap((g) => g.links),
@@ -105,7 +106,7 @@ const Footer = () => {
                   רעננה · ירושלים
                 </span>
               </li>
-              <li><Link to="/personal-area" className="sd-chrome-foot-strong">לאזור האישי</Link></li>
+              <li><Link to={CLIENT_ENTRY_ROUTE} className="sd-chrome-foot-strong">לאזור האישי</Link></li>
               <li><Link to="/agents">כניסה לסוכנים</Link></li>
             </ul>
             <ul className="sd-chrome-foot-social" aria-label="רשתות חברתיות">
