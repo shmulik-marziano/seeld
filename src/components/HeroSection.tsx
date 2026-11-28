@@ -4,6 +4,7 @@ import { SdPic, SdIcon, useSdFont } from "@/components/sd/primitives";
 import "@/components/sd/sd.css";
 import "@/components/sd/home.css";
 import "@/components/sd/home-entry.css";
+import { CLIENT_ENTRY_ROUTE } from "@/lib/client-area/config";
 
 /**
  * Home hero in the kit design: serif headline, one warm sentence and three clear entrances
@@ -55,7 +56,7 @@ const HeroSection = () => {
             <div className="sd-home-client" role="group" aria-label="כניסה ללקוחות">
               <SdIcon name="lock" size={28} />
               <span>כבר לקוחות שלנו?</span>
-              <Link to="/personal-area" className="sd-home-client-btn">כניסה ללקוחות{arrow}</Link>
+              <Link to={CLIENT_ENTRY_ROUTE} className="sd-home-client-btn">כניסה ללקוחות{arrow}</Link>
             </div>
           </div>
 

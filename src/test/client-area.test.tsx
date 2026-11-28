@@ -49,6 +49,21 @@ describe("client area switch (build time)", () => {
     expect(APP).toContain('<Route path="/my/*" element={<MyArea />} />');
     expect(readFileSync(join(ROOT, "src", "components", "RouteSeo.tsx"), "utf8")).toContain('"/my",');
   });
+  it("the site's personal-area buttons lead to the client area when it is on", async () => {
+    vi.resetModules();
+    vi.stubEnv("VITE_SEELD_BACKEND", "legacy");
+    vi.stubEnv("VITE_CLIENT_AREA", "on");
+    vi.stubEnv("VITE_CLIENT_AREA_URL", "https://x.example.test/functions/v1/client-area");
+    expect((await vi.importActual<typeof import("@/lib/client-area/config")>("@/lib/client-area/config")).CLIENT_ENTRY_ROUTE).toBe("/my");
+    vi.resetModules();
+    vi.stubEnv("VITE_CLIENT_AREA", undefined as unknown as string);
+    expect((await vi.importActual<typeof import("@/lib/client-area/config")>("@/lib/client-area/config")).CLIENT_ENTRY_ROUTE).toBe("/personal-area");
+    for (const f of [["components", "Header.tsx"], ["components", "Footer.tsx"], ["components", "HeroSection.tsx"], ["pages", "Index.tsx"]]) {
+      const src = readFileSync(join(ROOT, "src", ...f), "utf8");
+      expect(src, f.join("/")).toContain("CLIENT_ENTRY_ROUTE");
+      expect(src, f.join("/")).not.toContain('"/personal-area"');
+    }
+  });
 });
 
 describe("client area copy", () => {
