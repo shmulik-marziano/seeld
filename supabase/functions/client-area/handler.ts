@@ -49,7 +49,13 @@ export const REJECT_WINDOW_SEC = 600;
 /** floor of the /login/start and /login/verify durations (ms): a hit and a miss take the same time */
 export const LOGIN_MIN_MS = 1500;
 export const LOGIN_BUCKET_MS = 500;
-export const OTP = { codeLength: 6, validMinutes: 10, maxSends: 2, maxTries: 5, clearCodes: "send" as const, lang: "he" as const, webOtpDomain: "seeld.co.il" };
+/** The code SMS reads "<text> 123456" then the WebOTP line "@seeld.co.il #123456" (Micropay adds both). The text carries
+ *  our name instead of the provider's generic one (owner 2026-11-29); the whole message stays within one Hebrew SMS
+ *  segment (70 characters). The sender name is SMS_SENDER_ID (an approved Micropay sender, e.g. SEELD). */
+export const OTP = {
+  codeLength: 6, validMinutes: 10, maxSends: 2, maxTries: 5, clearCodes: "send" as const, lang: "he" as const, webOtpDomain: "seeld.co.il",
+  text: "קוד הכניסה לאזור האישי של שילד:",
+};
 export const SIGNED_URL_SEC = 300;
 
 const START_KEYS = ["national_id", "phone", "turnstile_token"];
