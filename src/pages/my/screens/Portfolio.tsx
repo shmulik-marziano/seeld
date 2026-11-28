@@ -11,7 +11,7 @@ import type { CategoryKey } from "@/lib/client-area/config";
 import type { PortfolioProduct } from "@/lib/client-area/api";
 import { SAVINGS_KEYS } from "@/lib/client-area/overview";
 import { useArea } from "../context";
-import { amountOf, dateHe, monthHe, plainPct, Sheet, signedPct } from "../parts";
+import { amountOf, dateHe, monthHe, plainPct, SecHead, Sheet, signedPct } from "../parts";
 
 const mono = (s: string) => s.trim().charAt(0) || "·";
 
@@ -77,6 +77,9 @@ export function Savings() {
   const shown = filter === "all" ? all : all.filter((p) => p.cat === filter);
   const live = shown.filter((p) => p.active !== false);
   const off = shown.filter((p) => p.active === false);
+  // live products in one block per kind (pension, gemel, ...), in the server's category order
+  const blocks = cats.map((c) => ({ key: c.key, label: C.savings.filters[c.key] ?? c.label, products: live.filter((p) => p.cat === c.key) }))
+    .filter((b) => b.products.length > 0);
   const total = all.reduce((n, p) => n + (typeof p.balance === "number" && p.balance > 0 ? p.balance : 0), 0);
   const asOf = portfolio.state === "ok" ? portfolio.data.as_of : null;
 
@@ -99,25 +102,28 @@ export function Savings() {
           ))}
         </div>
       )}
-      {live.length > 0 && (
-        <ul className="ma-list">
-          {live.map((p) => (
-            <li key={p.id}>
-              <button type="button" className="ma-prod" onClick={() => setOpen(p)}>
-                <span className="ma-prod-head">
-                  <span className="ma-mono" aria-hidden="true">{mono(p.company_label)}</span>
-                  <span className="ma-prod-title"><b>{p.type_label}</b><small>{p.company_label}</small></span>
-                  <b className="ma-prod-amt">{typeof p.balance === "number" ? amountOf(p.balance, hidden) : ""}</b>
-                </span>
-                {metaLine(p) && <span className={`ma-prod-meta${(p.ytd_return_pct ?? 0) < 0 ? " is-down" : ""}`}><bdi>{metaLine(p)}</bdi></span>}
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
+      {blocks.map((b) => (
+        <section key={b.key} className={`ma-sec is-${b.key}`} aria-labelledby={`ma-sav-${b.key}`}>
+          <SecHead id={`ma-sav-${b.key}`} title={b.label} n={b.products.length} />
+          <ul className="ma-list">
+            {b.products.map((p) => (
+              <li key={p.id}>
+                <button type="button" className="ma-prod" onClick={() => setOpen(p)}>
+                  <span className="ma-prod-head">
+                    <span className="ma-mono" aria-hidden="true">{mono(p.company_label)}</span>
+                    <span className="ma-prod-title"><b>{p.type_label}</b><small>{p.company_label}</small></span>
+                    <b className="ma-prod-amt">{typeof p.balance === "number" ? amountOf(p.balance, hidden) : ""}</b>
+                  </span>
+                  {metaLine(p) && <span className={`ma-prod-meta${(p.ytd_return_pct ?? 0) < 0 ? " is-down" : ""}`}><bdi>{metaLine(p)}</bdi></span>}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
       {off.length > 0 && (
-        <section className="ma-stack-s" aria-labelledby="ma-off-h">
-          <h3 id="ma-off-h" className="ma-group">{C.savings.inactiveTitle}</h3>
+        <section className="ma-sec is-off" aria-labelledby="ma-off-h">
+          <SecHead id="ma-off-h" title={C.savings.inactiveTitle} n={off.length} />
           <ul className="ma-card ma-rows">
             {off.map((p) => (
               <li key={p.id}>

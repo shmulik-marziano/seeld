@@ -37,6 +37,16 @@ function useNoIndex() {
   }, []);
 }
 
+/** While the area is open, the site's floating chat and WhatsApp launchers stay out of it and the accessibility launcher sits
+ *  above the tab bar (chrome.css, html.ma-open): the area has its own bottom bar and its own "ask" action. */
+function useAppFrame() {
+  useEffect(() => {
+    const el = document.documentElement;
+    el.classList.add("ma-open");
+    return () => el.classList.remove("ma-open");
+  }, []);
+}
+
 /** Dev builds only: ?my_mock_fail=<kind> makes the mock fail every call, to see the error screens. */
 function devFail(): ClientErrorKind | undefined {
   if (!import.meta.env.DEV || typeof window === "undefined") return undefined;
@@ -73,6 +83,7 @@ const TABS: { to: string; label: string; icon: BrandIconName; requests?: boolean
 
 export function MyShell({ api: injected }: { api?: ClientApi }) {
   useNoIndex();
+  useAppFrame();
   useSdFont();
   const navigate = useNavigate();
   const [preview] = useState(() => !injected && staffPreview());

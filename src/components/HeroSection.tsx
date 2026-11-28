@@ -4,7 +4,7 @@ import { SdPic, SdIcon, useSdFont } from "@/components/sd/primitives";
 import "@/components/sd/sd.css";
 import "@/components/sd/home.css";
 import "@/components/sd/home-entry.css";
-import { CLIENT_ENTRY_ROUTE } from "@/lib/client-area/config";
+import { CLIENT_AREA_ENABLED, CLIENT_ENTRY_ROUTE } from "@/lib/client-area/config";
 
 /**
  * Home hero in the kit design: serif headline, one warm sentence and three clear entrances
@@ -54,9 +54,14 @@ const HeroSection = () => {
             </nav>
 
             <div className="sd-home-client" role="group" aria-label="כניסה ללקוחות">
-              <SdIcon name="lock" size={28} />
-              <span>כבר לקוחות שלנו?</span>
-              <Link to={CLIENT_ENTRY_ROUTE} className="sd-home-client-btn">כניסה ללקוחות{arrow}</Link>
+              <span className="sd-home-client-ic" aria-hidden="true"><SdIcon name="lock" size={30} /></span>
+              <span className="sd-home-client-tx">
+                <b>כבר לקוחות שלנו?</b>
+                <small>{CLIENT_AREA_ENABLED
+                  ? "באזור האישי: הביטוחים, החיסכון והמסמכים שלכם. נכנסים עם תעודת זהות וקוד חד־פעמי לנייד."
+                  : "באזור האישי: הביטוחים, החיסכון והמסמכים שלכם."}</small>
+              </span>
+              <Link to={CLIENT_ENTRY_ROUTE} className="sd-home-client-btn">כניסה לאזור האישי{arrow}</Link>
             </div>
           </div>
 
