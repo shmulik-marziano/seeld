@@ -72,9 +72,11 @@
 .ma-top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 12px;
   padding: calc(12px + env(safe-area-inset-top, 0px)) 18px 10px; background: rgba(252,248,239,.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--ma-line); }
 .ma-brand { display: flex; align-items: center; gap: 10px; }
-.ma-mark { width: 34px; height: 34px; border-radius: 11px; background: var(--ma-ink); color: var(--ma-cream); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; }
+.ma-logo { flex: none; display: block; width: auto; height: 36px; }
+.ma-logo-tile { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 14px; background: var(--ma-cream); }
+.ma-logo-tile .ma-logo { height: 34px; }
 .ma-brand-txt { display: flex; flex-direction: column; line-height: 1.15; }
-.ma-brand-txt b { font-size: 15px; letter-spacing: .06em; }
+.ma-brand-txt b { font-size: 16px; font-weight: 700; letter-spacing: .14em; color: #013629; }
 .ma-brand-txt small { font-size: 12px; color: var(--ma-muted); }
 .ma-top-end { display: flex; align-items: center; gap: 10px; }
 .ma-linkbtn { min-height: 44px; padding: 0 6px; border: 0; background: none; color: var(--ma-ink); font-size: 14px; font-weight: 600; cursor: pointer; }
@@ -293,8 +295,7 @@ ul.ma-card, ul.ma-rows { list-style: none; margin: 0; }
 /* signed out: a navy band with the card over it */
 .ma-out { display: flex; flex-direction: column; align-items: center; }
 .ma-out-top { width: 100%; background: var(--ma-ink); color: var(--ma-cream); padding: calc(44px + env(safe-area-inset-top, 0px)) 24px 84px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
-.ma-brand.is-light .ma-mark { background: var(--ma-cream); color: var(--ma-ink); }
-.ma-brand.is-light span:last-child { font-weight: 700; letter-spacing: .08em; }
+.ma-brand.is-light span:last-child { font-size: 17px; font-weight: 700; letter-spacing: .14em; }
 .ma-out-h1 { margin: 0; font-family: "Frank Ruhl Libre", serif; font-size: 32px; line-height: 1.15; font-weight: 700; }
 .ma-out-lead { margin: 0; font-size: 15px; color: rgba(252,248,239,.78); }
 .ma-out-card { width: calc(100% - 24px); max-width: 520px; margin: -56px auto 32px; }

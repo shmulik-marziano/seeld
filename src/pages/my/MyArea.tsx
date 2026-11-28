@@ -71,6 +71,9 @@ export default function MyArea({ api }: { api?: ClientApi }) {
   return <MyShell api={api} />;
 }
 
+/** The brand mark (five dots over the leaf), small raster: crisp at the bar's size, a few KB. Beside it the name in English. */
+const LOGO_SRC = "/brand/logo-icon-96.png";
+
 type Phase = { kind: "checking" } | { kind: "out" } | { kind: "in"; me: MeRes } | { kind: "error"; code: ClientErrorKind };
 
 const TABS: { to: string; label: string; icon: BrandIconName; requests?: boolean }[] = [
@@ -165,7 +168,7 @@ export function MyShell({ api: injected }: { api?: ClientApi }) {
     return (
       <div className="sd ma ma-out" dir="rtl">
         <div className="ma-out-top">
-          <div className="ma-brand is-light"><span className="ma-mark">S</span><span>SEELD</span></div>
+          <div className="ma-brand is-light"><span className="ma-logo-tile"><img className="ma-logo" src={LOGO_SRC} alt="" width={96} height={136} /></span><span>SEELD</span></div>
           <h1 className="ma-out-h1">{C.common.eyebrow}</h1>
           <p className="ma-out-lead">{C.login.tagline}</p>
         </div>
@@ -188,7 +191,7 @@ export function MyShell({ api: injected }: { api?: ClientApi }) {
         <div className="ma-frame">
           {preview && <p className="ma-preview" role="note">{C.common.preview}</p>}
           <header className="ma-top">
-            <div className="ma-brand"><span className="ma-mark">S</span><span className="ma-brand-txt"><b>SEELD</b><small>{C.common.brandSub}</small></span></div>
+            <div className="ma-brand"><img className="ma-logo" src={LOGO_SRC} alt="" width={96} height={136} /><span className="ma-brand-txt"><b>SEELD</b><small>{C.common.brandSub}</small></span></div>
             <div className="ma-top-end">
               <button type="button" className="ma-linkbtn" onClick={() => void signOut()}>{C.common.logout}</button>
               {initial && <span className="ma-avatar" aria-hidden="true">{initial}</span>}
