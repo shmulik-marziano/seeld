@@ -77,10 +77,14 @@
 /* mobile drawer */
 .sd-chrome-root { position: fixed; inset: 0; z-index: 70; direction: rtl; }
 .sd-chrome-backdrop { position: absolute; inset: 0; background: rgba(22, 43, 69, .45); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
-.sd-chrome-drawer { position: absolute; inset-block: 0; inset-inline-start: 0; width: min(88vw, 380px); display: flex; flex-direction: column; background: var(--c-cream); border-inline-end: 1px solid var(--c-line); box-shadow: -24px 0 60px -30px rgba(32, 57, 87, .5); }
-.sd-chrome-drawer-head { display: flex; align-items: center; justify-content: space-between; height: 72px; flex: none; padding-inline: 20px; border-bottom: 1px solid var(--c-line); }
-.sd-chrome-drawer-nav { flex: 1; display: flex; flex-direction: column; overflow-y: auto; padding: 6px 20px 28px; overscroll-behavior: contain; }
-.sd-chrome-drawer-link { display: flex; align-items: center; justify-content: space-between; min-height: 54px; width: 100%; font-size: 18px; font-weight: 700; color: var(--c-ink); border-bottom: 1px solid var(--c-line); text-align: start; }
+/* 29.11.2026 (owner): the menu takes over the whole screen; on a tablet its column stays phone-wide in the middle (--g) */
+.sd-chrome-drawer { --g: max(20px, calc((100% - 560px) / 2)); position: absolute; inset: 0; width: 100%; display: flex; flex-direction: column; background: var(--c-cream); }
+.sd-chrome-drawer-head { display: flex; align-items: center; justify-content: space-between; height: calc(72px + env(safe-area-inset-top, 0px)); flex: none; padding-top: env(safe-area-inset-top, 0px); padding-inline: var(--g); border-bottom: 1px solid var(--c-line); }
+.sd-chrome-drawer-nav { flex: 1; display: flex; flex-direction: column; overflow-y: auto; padding: 6px var(--g) max(28px, env(safe-area-inset-bottom, 0px)); overscroll-behavior: contain; }
+.sd-chrome-drawer-link { display: flex; align-items: center; justify-content: space-between; min-height: 58px; width: 100%; font-size: 20px; font-weight: 700; color: var(--c-ink); border-bottom: 1px solid var(--c-line); text-align: start; }
+/* the rows come in one after another, like steps; Header.tsx gives each row its place (--i). Reduced motion: the rule further down turns it off */
+.sd-chrome-step { animation: sd-chrome-step-in .34s cubic-bezier(.2, .7, .3, 1) both; animation-delay: calc(70ms + var(--i, 0) * 45ms); }
+@keyframes sd-chrome-step-in { from { opacity: 0; transform: translateY(14px); } }
 .sd-chrome-drawer-link[aria-current="page"] { color: var(--c-gold-d); }
 .sd-chrome-acc-btn svg { transition: transform .2s ease; color: var(--c-muted); }
 .sd-chrome-acc-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
@@ -93,6 +97,9 @@
 .sd-chrome-quick { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .sd-chrome-quick a { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; font-size: 14px; font-weight: 500; color: var(--c-ink); background: var(--c-paper); border: 1px solid var(--c-line); border-radius: 14px; }
 .sd-chrome-drawer-foot .sd-chrome-cta, .sd-chrome-drawer-foot .sd-chrome-ghost { display: inline-flex; }
+/* 29.11.2026: the clients' way in, pinned to the bottom of the full-screen menu */
+.sd-chrome-drawer-bottom { flex: none; padding: 12px var(--g) max(12px, env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--c-line); background: var(--c-cream); }
+.sd-chrome-drawer-bottom .sd-chrome-cta { display: inline-flex; gap: 8px; }
 .sd-chrome-cta-block { width: 100%; min-height: 52px; }
 .sd-chrome-chatlink { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; font-size: 14px; font-weight: 700; color: var(--c-ink); }
 .sd-chrome-chatlink i { width: 8px; height: 8px; border-radius: 50%; background: #3F8F5B; box-shadow: 0 0 0 4px rgba(63, 143, 91, .18); }
