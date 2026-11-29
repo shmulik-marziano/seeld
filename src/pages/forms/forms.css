@@ -12,7 +12,10 @@
 .sd-forms-status.is-submitted::before { background: #4f8a5b; }
 .sd-forms-card .sd-q-btn { align-self: flex-start; }
 .sd-forms-num { position: absolute; inset-inline-end: 16px; top: 14px; font-size: 13px; font-weight: 700; color: var(--q-muted, #55677c); }
-.sd-forms-note { max-width: 720px; margin: 14px auto 0; font-size: 14px; color: var(--q-muted, #55677c); }
+/* the trust note, above the cards: a lock, then how the details are kept */
+.sd-forms-note { display: flex; align-items: flex-start; gap: 10px; max-width: 760px; margin: 0 0 20px; padding: 12px 16px; border-radius: 12px; background: var(--q-surface-soft, #f3f1ea); font-size: 15px; line-height: 1.6; color: var(--q-body, #2d435d); }
+.sd-forms-note > svg { flex: none; margin-top: 3px; color: var(--q-ink, #203957); }
+.sd-forms-note > span { min-width: 0; }
 
 /* the rail: six steps, the current one marked */
 .sd-forms-rail { list-style: none; margin: 0 0 16px; padding: 0; display: flex; gap: 6px; flex-wrap: wrap; }

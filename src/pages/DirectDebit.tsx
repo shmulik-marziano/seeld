@@ -1,12 +1,13 @@
 import { useState, useEffect } from "react";
-import { Loader2, RefreshCw } from "lucide-react";
+import { Loader2, Lock, RefreshCw } from "lucide-react";
 import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import {
-  BODY, DISPLAY, LINE, MONO, MUTED, NAVY, TURQ_TEXT,
+  BODY, DISPLAY, LICENSE_LINE, LINE, MONO, MUTED, NAVY, TURQ_TEXT,
 } from "@/lib/brand";
+import { repairBankName, repairBranchName } from "@/lib/bankNames";
 import { SdBand, tintStyle, useSdFont } from "@/components/sd/primitives";
 import { PUB_TOPICS, PubClose, PubHero } from "@/components/sd/pub";
 import "@/components/sd/sd.css";
@@ -142,11 +143,14 @@ function useBankData() {
       if (error) throw error;
       if (data?.banks && data?.branches) {
         const structured: Record<string, { name: string; branches: Record<string, string> }> = {};
+        // A mis-decoded name ("�") never reaches the screen: see src/lib/bankNames.ts.
         for (const [code, name] of Object.entries(data.banks as Record<string, string>)) {
-          structured[code] = {
-            name,
-            branches: data.branches[code] || {},
-          };
+          const fallback = FALLBACK_BANKS[code];
+          const branches: Record<string, string> = {};
+          for (const [num, branchName] of Object.entries((data.branches[code] || {}) as Record<string, string>)) {
+            branches[num] = repairBranchName(num, branchName, fallback?.branches[num]);
+          }
+          structured[code] = { name: repairBankName(code, name, fallback?.name), branches };
         }
         setBanks(structured);
         setLastUpdated(data.updatedAt);
@@ -602,8 +606,15 @@ export default function DirectDebit() {
                 >
                   {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : "שליחת הוראת קבע"}
                 </button>
-                <p className="mt-5 text-[14px]" style={{ color: MUTED }}>
-                  מאובטח ומוצפן · תקן PCI DSS
+                {/* Only what is true of this form: an encrypted (HTTPS) connection and what the details are for.
+                    No certification claims (it once named a card-payment security standard this form has nothing to do with). */}
+                <p className="mt-5 flex items-start gap-2 text-[14px] leading-relaxed max-w-[560px]" style={{ color: MUTED }} data-testid="dd-trust-note">
+                  <Lock className="w-4 h-4 mt-[3px] shrink-0" aria-hidden="true" />
+                  <span>
+                    הפרטים נשלחים בחיבור מאובטח ומשמשים את הצוות רק להקמת הוראת הקבע.{" "}
+                    שילד ביטוח ופיננסים, {LICENSE_LINE}.{" "}
+                    <Link to="/privacy" className="underline underline-offset-4">מדיניות הפרטיות</Link>
+                  </span>
                 </p>
               </div>
             </div>
