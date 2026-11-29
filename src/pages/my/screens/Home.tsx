@@ -5,6 +5,8 @@
 // 2026-11-29 (owner: keep our design, a little brighter, company logos, buttons that show a little data, colour to tell areas
 // and categories apart): tiles under the picture (one per tab, with a count where the data has one), a coloured icon and the
 // company's logo on each protection, a colour edge per card and per notice.
+// 2026-11-29, later (owner, "תסתיר את המוסדיים מהרשימה", with Surense One as the reference): the home page names no
+// company: no name and no logo on the protections or on the notices. The money, insurance and product screens keep both.
 import { useEffect, useMemo, useRef } from "react";
 import { Link } from "react-router-dom";
 import { BrandIcon } from "@/components/brand/BrandIcon";
@@ -14,7 +16,7 @@ import { MY_ROUTE } from "@/lib/client-area/config";
 import { MY_COPY as C } from "@/lib/client-area/copy";
 import { buildOverview, frequencyOf } from "@/lib/client-area/overview";
 import { useArea } from "../context";
-import { amountOf, CompanyMark, dateHe, ProtRow } from "../parts";
+import { amountOf, dateHe, ProtRow } from "../parts";
 
 const SPLIT_COLOR: Record<string, string> = { pension: "#7FA877", hishtalmut: "#C39A52", gemel: "#6F8DB5", savings: "#D4B37E" };
 
@@ -133,10 +135,9 @@ export function Home() {
               <span className="ma-note-ic is-gold" aria-hidden="true"><BrandIcon name="calendar" size={20} /></span>
               <div className="ma-note-body">
                 <h4>{C.home.ending(n.product.type_label, dateHe(n.product.end))}</h4>
-                <p>{n.product.company_label}{typeof n.product.premium === "number" ? ` · ${amountOf(n.product.premium, hidden)} ${C.insurance.per[frequencyOf(n.product)]}` : ""}. {C.home.endingText}</p>
+                <p>{typeof n.product.premium === "number" ? `${amountOf(n.product.premium, hidden)} ${C.insurance.per[frequencyOf(n.product)]}. ` : ""}{C.home.endingText}</p>
                 {requestsEnabled && <button type="button" className="ma-btn is-line is-s" onClick={() => openRequest("insurance")}>{C.home.askCta}</button>}
               </div>
-              <CompanyMark label={n.product.company_label} />
             </article>
           ) : (
             <article key="inactive" className="ma-note is-blue">

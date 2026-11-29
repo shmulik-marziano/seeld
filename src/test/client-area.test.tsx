@@ -224,18 +224,16 @@ describe("client area on the mock", () => {
     fireEvent.click(screen.getByRole("button", { name: "הצגת הסכומים" }));
     const prot = within(screen.getByRole("list", { name: "ההגנות שלכם" }));
     const row = (name: string) => prot.getByText(name).closest("li")?.textContent ?? "";
-    expect(row("בריאות")).toMatch(/ביטוח בריאות · כלל ביטוח/);
-    expect(row("ביטוח דירה")).toMatch(/הפניקס/);
+    expect(row("בריאות")).toMatch(/ביטוח בריאות/);
     // the pension fund carries disability and survivors cover: never listed as missing
-    expect(row("אובדן כושר עבודה")).toMatch(/קרן פנסיה חדשה מקיפה · מנורה מבטחים/);
-    expect(row("ביטוח למקרה מוות")).toMatch(/ביטוח חיים · הראל ועוד 1/);
+    expect(row("אובדן כושר עבודה")).toMatch(/קרן פנסיה חדשה מקיפה/);
+    expect(row("ביטוח למקרה מוות")).toMatch(/ביטוח חיים ועוד 1/);
     expect(row("סיעוד")).toMatch(/לא מופיע אצלנו/);
     expect(row("בריאות")).not.toMatch(/לא מופיע אצלנו/);
-    // the company's logo when we hold it (כלל ביטוח -> כלל), none on a cover that does not appear
-    const logo = (name: string) => prot.getByText(name).closest("li")?.querySelector(".ma-co img")?.getAttribute("src");
-    expect(logo("בריאות")).toBe("/logos/clal.svg");
-    expect(logo("ביטוח דירה")).toBe("/logos/phoenix.svg");
-    expect(logo("סיעוד")).toBeUndefined();
+    // the home page names no company (owner 29.11.2026): no name and no logo, on the protections or on the notices
+    const homePage = screen.getByRole("heading", { name: "ההגנות שלכם" }).closest(".ma-stack") as HTMLElement;
+    expect(homePage.textContent).not.toMatch(/כלל ביטוח|הפניקס|מנורה|הראל|מיטב|אלטשולר/);
+    expect(homePage.querySelector(".ma-co, .ma-mono")).toBeNull();
     // tiles under the picture: one per tab, in its area's colour, with a little data
     const tiles = within(screen.getByRole("navigation", { name: "קיצורי דרך באזור האישי" }));
     expect(tiles.getByRole("link", { name: /ביטוחים/ })).toHaveAttribute("href", "/my/insurance");
