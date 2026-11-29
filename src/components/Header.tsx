@@ -250,6 +250,10 @@ const Header = () => {
             <User size={18} strokeWidth={1.75} aria-hidden="true" />
             אזור אישי
           </Link>
+          {/* phones and tablets: the personal area stays one tap away in the bar itself, not only in the drawer */}
+          <Link to={CLIENT_ENTRY_ROUTE} className="sd-chrome-me" aria-label="אזור אישי">
+            <User size={20} strokeWidth={1.75} aria-hidden="true" />
+          </Link>
           <Link to="/contact" className="sd-chrome-cta">צור קשר</Link>
 
           <button

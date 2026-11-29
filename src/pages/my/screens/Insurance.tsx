@@ -8,7 +8,7 @@ import type { CoverLine, PortfolioProduct } from "@/lib/client-area/api";
 import { MY_COPY as C } from "@/lib/client-area/copy";
 import { buildOverview, frequencyOf, INSURANCE_KEYS } from "@/lib/client-area/overview";
 import { useArea } from "../context";
-import { amountOf, dateHe, plainPct } from "../parts";
+import { amountOf, dateHe, plainPct, SecHead } from "../parts";
 
 const mono = (s: string) => s.trim().charAt(0) || "·";
 
@@ -22,6 +22,11 @@ function Head({ p, hidden }: { p: PortfolioProduct; hidden: boolean }) {
       )}
     </div>
   );
+}
+
+/** the cover names a policy lists without figures: one chip each, all of them */
+function CoverChips({ covers }: { covers: string[] }) {
+  return <ul className="ma-chipset">{covers.map((c, i) => <li key={`${i}:${c}`}>{c}</li>)}</ul>;
 }
 
 function Lines({ label, lines, hidden }: { label: string; lines: CoverLine[]; hidden: boolean }) {
@@ -75,34 +80,39 @@ export function Insurance() {
       {portfolio.state === "error" && <CaError title={portfolio.text} onRetry={reloadPortfolio} actionLabel={C.errors.retry} />}
       {portfolio.state === "ok" && !shown && <p className="sd-my-empty">{C.insurance.empty}</p>}
       {groups.map((g) => (
-        <section key={g.key} className="ma-stack-s" aria-labelledby={`ma-ins-${g.key}`}>
-          <h3 id={`ma-ins-${g.key}`} className="ma-group">{C.insurance.groups[g.key]}</h3>
+        <section key={g.key} className={`ma-sec is-${g.key}`} aria-labelledby={`ma-ins-${g.key}`}>
+          <SecHead id={`ma-ins-${g.key}`} title={C.insurance.groups[g.key] ?? ""} n={g.products.length} />
           {g.products.map((p) => (
             <article key={p.id} className="ma-policy">
               <Head p={p} hidden={hidden} />
               {p.cover_lines && p.cover_lines.length > 0 ? (
-                <ul className="ma-lines" aria-label={`${C.insurance.coversLabel}: ${p.type_label}`}>
-                  <Lines label={p.id} lines={p.cover_lines} hidden={hidden} />
-                </ul>
-              ) : p.covers && p.covers.length > 0 && <p className="ma-covers">{p.covers.slice(0, 4).join(" · ")}{p.covers.length > 4 ? " …" : ""}</p>}
+                <div className="ma-cover-box">
+                  <p className="ma-cov-k" aria-hidden="true">{C.insurance.coversLabel}</p>
+                  <ul className="ma-lines" aria-label={`${C.insurance.coversLabel}: ${p.type_label}`}>
+                    <Lines label={p.id} lines={p.cover_lines} hidden={hidden} />
+                  </ul>
+                </div>
+              ) : p.covers && p.covers.length > 0 && <div className="ma-cover-box"><CoverChips covers={p.covers} /></div>}
               {g.key === "insurance_general" && p.end && <p className="ma-ends">{C.insurance.ends(dateHe(p.end))}</p>}
             </article>
           ))}
         </section>
       ))}
       {embedded.length > 0 && (
-        <section className="ma-stack-s" aria-labelledby="ma-ins-in">
-          <h3 id="ma-ins-in" className="ma-group">{C.insurance.inSavingsTitle}</h3>
+        <section className="ma-sec is-in" aria-labelledby="ma-ins-in">
+          <SecHead id="ma-ins-in" title={C.insurance.inSavingsTitle} n={embedded.length} />
           {embedded.map((p) => {
             const has = !!p.pension_cover || (p.cover_lines?.length ?? 0) > 0;
             return (
               <article key={p.id} className="ma-policy">
                 <Head p={{ ...p, premium: undefined }} hidden={hidden} />
                 {has ? (
-                  <ul className="ma-lines" aria-label={`${C.insurance.coversLabel}: ${p.type_label}`}>
-                    <PensionLines p={p} hidden={hidden} />
-                    {p.cover_lines && <Lines label={p.id} lines={p.cover_lines} hidden={hidden} />}
-                  </ul>
+                  <div className="ma-cover-box">
+                    <ul className="ma-lines" aria-label={`${C.insurance.coversLabel}: ${p.type_label}`}>
+                      <PensionLines p={p} hidden={hidden} />
+                      {p.cover_lines && <Lines label={p.id} lines={p.cover_lines} hidden={hidden} />}
+                    </ul>
+                  </div>
                 ) : <p className="ma-covers">{C.insurance.pension.unclear}</p>}
               </article>
             );

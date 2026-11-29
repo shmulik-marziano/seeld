@@ -18,11 +18,24 @@
 .sd-home-door.is-ink .sd-home-door-go { color: #E7C98B; }
 .sd-home-door:hover .sd-home-door-go { transform: translateX(-4px); }
 .sd-home-soon { display: inline-block; font-style: normal; font-size: 12.5px; font-weight: 700; line-height: 1; padding: 5px 10px; border-radius: 999px; background: #F4E7C3; color: #5C4313; border: 1px solid #EBD9A8; }
-.sd-home-client { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; font-size: 16px; color: var(--muted); }
-.sd-home-client img { width: 28px; height: 28px; }
-.sd-home-client-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; font-size: 16px; font-weight: 700; color: var(--ink); border: 1.5px solid var(--ink); border-radius: 999px; background: rgba(255,255,255,.7); transition: background-color .2s; }
-.sd-home-client-btn:hover { background: #fff; }
-.sd-home-client-btn svg { color: var(--gold-d); }
+/* client entrance (2026-11-29, owner: the personal area in a central place at the entrance): its own card under the doors,
+   ink-edged and with a solid button, so an existing client finds it in the first screen */
+.sd-home-client { margin-top: 14px; display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; align-items: center; gap: 12px 14px; padding: 14px 16px;
+  background: #FCF8EF; border: 1.5px solid var(--ink); border-radius: 20px; box-shadow: var(--shadow); color: var(--ink); }
+.sd-home-client-ic { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: #DFE9DC; }
+.sd-home-client-ic img { width: 30px; height: 30px; }
+.sd-home-client-tx { display: grid; gap: 2px; min-width: 0; }
+.sd-home-client-tx b { font-size: 18px; line-height: 1.3; }
+.sd-home-client-tx small { font-size: 14.5px; line-height: 1.55; color: var(--muted); }
+.sd-home-client-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px; font-size: 16px; font-weight: 700; color: #fff; border: 1.5px solid var(--ink); border-radius: 999px; background: var(--ink); white-space: nowrap; transition: background-color .2s; }
+.sd-home-client-btn:hover { background: #2B4A6E; }
+.sd-home-client-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.sd-home-client-btn svg { color: #E7C98B; }
+@media (max-width: 559px) {
+  .sd-home-client { grid-template-columns: 46px minmax(0, 1fr); padding: 12px; }
+  .sd-home-client-ic { width: 46px; height: 46px; }
+  .sd-home-client-btn { grid-column: 1 / -1; }
+}
 
 /* ===== self-service report strip ===== */
 .sd-home-report { display: grid; gap: 36px; align-items: center; }
