@@ -128,11 +128,13 @@ Deno.test("login/start: a match sends the code with the documented options and a
   const sms = s.f.calls.find((c) => c.url === MICROPAY_OTP_URL)!;
   assert.deepEqual(JSON.parse(sms.body), {
     token: SMS_TOKEN, phone: PHONE, type: "sms", codelen: "6", minvalid: "10", maxsms: "2", maxtries: "5", clearcodes: "send", smsfrom: "SEELD",
-    smstext: "קוד הכניסה לאזור האישי של שילד:", lang: "he", webotp: "seeld.co.il",
+    smstext: "שילד seeld.co.il\nקוד כניסה לאזור האישי:", lang: "he", webotp: "seeld.co.il",
   });
-  // our name in the text, and the whole message (text, code, blank line, WebOTP line) within one Hebrew SMS segment
+  // our name and the site link on the first line, no provider name, and the whole message (text, code, blank line,
+  // WebOTP line) within one Hebrew SMS segment
   const full = `${OTP.text} ${"1".repeat(OTP.codeLength)}\n\n@${OTP.webOtpDomain} #${"1".repeat(OTP.codeLength)}`;
-  assert.ok(OTP.text.includes("שילד"), "the text names us");
+  assert.equal(OTP.text.split("\n")[0], "שילד seeld.co.il", "the first line names us and links the site");
+  assert.ok(!/micropay|מיקרופי|sisma/i.test(full), "no trace of the provider");
   assert.ok(full.length <= 70, `one SMS segment (${full.length} chars)`);
   assert.ok(s.f.calls.some((c) => c.url.includes("siteverify")), "Turnstile checked");
   const all = s.lines.join("\n");
