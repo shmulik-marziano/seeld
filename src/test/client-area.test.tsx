@@ -80,7 +80,8 @@ describe("client area copy", () => {
   it("the spec exists and holds every visible string verbatim", () => {
     expect(SPEC.length).toBeGreaterThan(100);
     for (const s of myAllStrings()) expect(SPEC, s).toContain(s);
-    expect(MY_COPY.login.sentLead("7444")).toBe("אם הפרטים תואמים למה שרשום אצלנו, קוד בן 6 ספרות נשלח לנייד שמסתיים ב־7444.");
+    expect(MY_COPY.login.sentLead).toBe("אם תעודת הזהות רשומה אצלנו, שלחנו קוד בן 6 ספרות לנייד שרשום אצלנו.");
+    expect(MY_COPY.login.sentLead).not.toMatch(/\d{2}\./u);
     expect(MY_COPY.login.wrongCodeLeft(3)).toBe("הקוד לא נכון. נשארו 3 ניסיונות.");
     expect(MY_COPY.home.title("ישראל")).toBe("שלום, ישראל");
   });
@@ -187,16 +188,18 @@ describe("client area on the mock", () => {
     expect(h2()).toBe("כניסה לאזור האישי");
     expect(screen.getByRole("heading", { level: 1, name: "האזור האישי שלכם" })).toBeInTheDocument();
     expect(document.querySelector('meta[name="robots"]')?.getAttribute("content")).toBe("noindex, nofollow");
-    // nothing typed: both errors, focus on the id
+    // the id is the only field (owner, 2026-11-29): no phone field at all
+    expect(screen.queryByLabelText("טלפון נייד")).toBeNull();
+    expect(screen.getByLabelText("מספר תעודת זהות").closest("form")!.querySelectorAll("input:not([type=hidden])").length).toBe(1);
+    // nothing typed: the id error, focus on the id
     fireEvent.click(screen.getByRole("button", { name: /שליחת קוד לנייד/ }));
     expect(await screen.findByText("צריך מספר תעודת זהות תקין, 9 ספרות")).toBeInTheDocument();
-    expect(screen.getByText("צריך מספר נייד שמתחיל ב־05")).toBeInTheDocument();
     await waitFor(() => expect(document.activeElement?.id).toBe("my-id"));
     fireEvent.change(screen.getByLabelText("מספר תעודת זהות"), { target: { value: "123456782" } });
-    fireEvent.change(screen.getByLabelText("טלפון נייד"), { target: { value: "0501234567" } });
     fireEvent.click(screen.getByRole("button", { name: /שליחת קוד לנייד/ }));
     await waitFor(() => expect(h2()).toBe("שלחנו קוד"));
-    expect(screen.getByText("אם הפרטים תואמים למה שרשום אצלנו, קוד בן 6 ספרות נשלח לנייד שמסתיים ב־4567.")).toBeInTheDocument();
+    expect(screen.getByText("אם תעודת הזהות רשומה אצלנו, שלחנו קוד בן 6 ספרות לנייד שרשום אצלנו.")).toBeInTheDocument();
+    expect(screen.getByText("לא הגיע קוד? ייתכן שהנייד שרשום אצלנו לא מעודכן. פנו לסוכן שלכם.")).toBeInTheDocument();
     const code = screen.getByLabelText("הקוד מההודעה");
     expect(code).toHaveAttribute("autocomplete", "one-time-code");
     expect(code).toHaveAttribute("inputmode", "numeric");
@@ -316,7 +319,6 @@ describe("client area on the mock", () => {
     first.unmount();
     await renderArea({ fail: { code: "inactive" } });
     fireEvent.change(screen.getByLabelText("מספר תעודת זהות"), { target: { value: "123456782" } });
-    fireEvent.change(screen.getByLabelText("טלפון נייד"), { target: { value: "0501234567" } });
     fireEvent.click(screen.getByRole("button", { name: /שליחת קוד לנייד/ }));
     expect(await screen.findByText("האזור האישי סגור כרגע")).toBeInTheDocument();
   });

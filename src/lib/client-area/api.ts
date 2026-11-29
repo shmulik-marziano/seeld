@@ -26,8 +26,9 @@ export class ClientApiError extends Error {
 }
 export const errorKindOf = (e: unknown): ClientErrorKind => (e instanceof ClientApiError ? e.kind : "generic");
 
-export interface LoginStartReq { national_id: string; phone: string; turnstile_token?: string | null }
-export interface LoginStartRes { challenge_id: string; phone_tail: string; expires_in_sec: number }
+/** phone left out: the login by national id alone (the code goes to the mobile we hold; the answer's phone_tail is null) */
+export interface LoginStartReq { national_id: string; phone?: string; turnstile_token?: string | null }
+export interface LoginStartRes { challenge_id: string; phone_tail: string | null; expires_in_sec: number }
 export interface LoginVerifyReq { challenge_id: string; code: string }
 export interface ClientName { first_name: string; last_name: string }
 export interface LoginVerifyRes { token: string; expires_at: string; client: ClientName }
@@ -186,10 +187,10 @@ export function createMockClientApi(o: MockOptions = {}): ClientApi {
     hasSession: () => !!store.read(),
     async loginStart(r) {
       await wait(); guard();
-      if (!/^\d{9}$/.test(r.national_id) || !/^05\d{8}$/.test(r.phone)) throw new ClientApiError("generic");
+      if (!/^\d{9}$/.test(r.national_id) || (r.phone !== undefined && !/^05\d{8}$/.test(r.phone))) throw new ClientApiError("generic");
       const id = `c-${Math.random().toString(36).slice(2, 10)}`;
       challenges.set(id, { tries: 0, matched: true });
-      return { challenge_id: id, phone_tail: r.phone.slice(-4), expires_in_sec: 600 };
+      return { challenge_id: id, phone_tail: r.phone ? r.phone.slice(-2) : null, expires_in_sec: 600 };
     },
     async loginVerify(r) {
       await wait(); guard();
@@ -326,7 +327,7 @@ export function createHttpClientApi(opts: HttpOptions = {}): ClientApi {
     hasSession: () => !!store.read(),
     async loginStart(r) {
       const res = await json<LoginStartRes>(await send("login/start", { method: "POST", body: r }));
-      if (typeof res?.challenge_id !== "string" || typeof res?.phone_tail !== "string") throw new ClientApiError("generic");
+      if (typeof res?.challenge_id !== "string" || (res.phone_tail !== null && typeof res.phone_tail !== "string")) throw new ClientApiError("generic");
       return res;
     },
     async loginVerify(r) {
