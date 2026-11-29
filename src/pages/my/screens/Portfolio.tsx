@@ -11,9 +11,8 @@ import type { CategoryKey } from "@/lib/client-area/config";
 import type { PortfolioProduct } from "@/lib/client-area/api";
 import { SAVINGS_KEYS } from "@/lib/client-area/overview";
 import { useArea } from "../context";
-import { amountOf, dateHe, monthHe, plainPct, SecHead, Sheet, signedPct } from "../parts";
+import { amountOf, CompanyMark, dateHe, monthHe, plainPct, SecHead, Sheet, signedPct } from "../parts";
 
-const mono = (s: string) => s.trim().charAt(0) || "·";
 
 /** one line under the balance: the year's return as reported, and the fee on the balance */
 function metaLine(p: PortfolioProduct): string {
@@ -36,7 +35,7 @@ function ProductSheet({ p, asOf, onClose }: { p: PortfolioProduct; asOf: string 
   return (
     <Sheet label={C.product.label} onClose={onClose}>
       <div className="ma-sheet-head">
-        <span className="ma-mono" aria-hidden="true">{mono(p.company_label)}</span>
+        <CompanyMark label={p.company_label} />
         <div>
           <h2 className="ma-h2">{p.type_label}</h2>
           <p className="ma-muted">{p.company_label}{p.policy_number_masked ? <> · <bdi>{p.policy_number_masked}</bdi></> : null}</p>
@@ -110,7 +109,7 @@ export function Savings() {
               <li key={p.id}>
                 <button type="button" className="ma-prod" onClick={() => setOpen(p)}>
                   <span className="ma-prod-head">
-                    <span className="ma-mono" aria-hidden="true">{mono(p.company_label)}</span>
+                    <CompanyMark label={p.company_label} />
                     <span className="ma-prod-title"><b>{p.type_label}</b><small>{p.company_label}</small></span>
                     <b className="ma-prod-amt">{typeof p.balance === "number" ? amountOf(p.balance, hidden) : ""}</b>
                   </span>

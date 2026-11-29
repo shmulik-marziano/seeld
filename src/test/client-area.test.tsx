@@ -213,9 +213,15 @@ describe("client area on the mock", () => {
     // the site's floating chat / WhatsApp launchers step out of the area (chrome.css, html.ma-open)
     expect(document.documentElement.classList.contains("ma-open")).toBe(true);
 
-    // the general picture: money saved and what is paid, protections with their source, the split, notices; never a name
+    // home (design pass 2026-11-29): the greeting with how many covers appear, quick actions, the covers with their source
+    // and logo, the money card, notices; never a name
     expect(await screen.findByText("כסף שנצבר")).toBeInTheDocument();
     expect(screen.getByText("עודכן לאחרונה ב־01/11/2026")).toBeInTheDocument();
+    expect(document.querySelector(".ma-hello-big")?.textContent).toBe("4כיסויים שמופיעים בתיק");
+    expect(screen.getByRole("heading", { name: "פעולות מהירות" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "מעקב פניות" })).toHaveAttribute("href", "/my/requests");
+    expect(screen.getByRole("link", { name: "המסמכים שלי" })).toHaveAttribute("href", "/my/documents");
+    expect(screen.getByRole("heading", { name: "הכסף שלכם" })).toBeInTheDocument();
     const [total, paid] = screen.getAllByText((_, el) => el?.classList.contains("ma-hero-num") ?? false);
     expect(total.textContent).toMatch(/523,950/);
     expect(paid.textContent).toMatch(/306.*לחודש/);
@@ -229,9 +235,12 @@ describe("client area on the mock", () => {
     // the pension fund carries disability and survivors cover: never listed as missing
     expect(row("אובדן כושר עבודה")).toMatch(/קרן פנסיה חדשה מקיפה · מנורה מבטחים/);
     expect(row("ביטוח למקרה מוות")).toMatch(/ביטוח חיים · הראל ועוד 1/);
-    expect(row("סיעוד")).toMatch(/לא מופיע אצלנו/);
+    // home lists only the covers that appear; the rest are on the insurance tab with what each state means
+    expect(prot.queryByText("סיעוד")).toBeNull();
     expect(row("בריאות")).not.toMatch(/לא מופיע אצלנו/);
-    expect(screen.getByRole("heading", { name: "איך הכסף מתחלק" })).toBeInTheDocument();
+    // the company's logo when we hold it (כלל ביטוח -> כלל), its first letter when we do not
+    expect(prot.getByText("בריאות").closest("li")?.querySelector(".ma-co img")?.getAttribute("src")).toBe("/logos/clal.svg");
+    expect(prot.getByText("ביטוח דירה").closest("li")?.querySelector(".ma-co img")?.getAttribute("src")).toBe("/logos/phoenix.svg");
     expect(screen.getByText(/^ביטוח דירה מסתיים ב־\d{2}\/\d{2}\/\d{4}$/)).toBeInTheDocument();
     expect(screen.getByText("קופות לא פעילות בלי יתרה: 1")).toBeInTheDocument();
     expect(document.body.textContent).not.toMatch(/שמוליק|משה|המלצה/);
@@ -258,6 +267,13 @@ describe("client area on the mock", () => {
     // insurance: live policies with covers and the end of the home policy
     fireEvent.click(tab("ביטוחים"));
     await waitFor(() => expect(h2()).toBe("הביטוחים שלכם"));
+    // the state of each cover: what appears (with its source), what does not, and what each state means
+    expect(within(screen.getByRole("list", { name: "מופיעים אצלנו" })).getByText("בריאות")).toBeInTheDocument();
+    const notHere = within(screen.getByRole("list", { name: "לא מופיעים אצלנו" }));
+    expect(notHere.getByText("סיעוד").closest("li")?.textContent).toMatch(/לא מופיע אצלנו/);
+    expect(notHere.queryByText("בריאות")).toBeNull();
+    expect(screen.getByText("מה משמעות המצבים?")).toBeInTheDocument();
+    expect(screen.getByText("הכיסוי לא הופיע בנתונים שהגיעו אלינו. ייתכן שיש לכם אותו בכל זאת, למשל דרך מקום העבודה.")).toBeInTheDocument();
     const lines = within(screen.getByRole("list", { name: "מה כלול ובכמה: ביטוח בריאות" }));
     expect(lines.getByText("ניתוחים")).toBeInTheDocument();
     // each insurance group is its own block, and each cover its own row
@@ -281,10 +297,10 @@ describe("client area on the mock", () => {
     fireEvent.click(req.getByRole("button", { name: "ביטוח" }));
     expect(req.getByRole("button", { name: "ביטוח" })).toHaveAttribute("aria-pressed", "true");
     fireEvent.click(req.getByRole("button", { name: "סגירה" }));
-    fireEvent.click(tab("תמונה כללית"));
+    fireEvent.click(tab("בית"));
     await waitFor(() => expect(h2()).toBe("שלום, ישראל"));
     const asks = screen.getAllByRole("button", { name: "פנייה לסוכן" });
-    expect(asks.length).toBe(2); // the home-policy notice and the question card
+    expect(asks.length).toBe(3); // the quick action, the home-policy notice and the question card
     fireEvent.click(asks[asks.length - 1]);
     req = within(await screen.findByRole("dialog", { name: "פנייה לסוכן" }));
     fireEvent.click(req.getByRole("button", { name: "שליחה לסוכן" }));

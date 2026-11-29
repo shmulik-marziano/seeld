@@ -191,10 +191,15 @@ export function MyShell({ api: injected }: { api?: ClientApi }) {
         <div className="ma-frame">
           {preview && <p className="ma-preview" role="note">{C.common.preview}</p>}
           <header className="ma-top">
-            <div className="ma-brand"><img className="ma-logo" src={LOGO_SRC} alt="" width={96} height={136} /><span className="ma-brand-txt"><b>SEELD</b><small>{C.common.brandSub}</small></span></div>
-            <div className="ma-top-end">
-              <button type="button" className="ma-linkbtn" onClick={() => void signOut()}>{C.common.logout}</button>
-              {initial && <span className="ma-avatar" aria-hidden="true">{initial}</span>}
+            <div className="ma-top-in">
+              <div className="ma-brand">
+                <span className="ma-logo-chip"><img className="ma-logo" src={LOGO_SRC} alt="" width={96} height={136} /></span>
+                <span className="ma-brand-txt"><b>SEELD</b><small>{C.common.brandSub}</small></span>
+              </div>
+              <div className="ma-top-end">
+                <button type="button" className="ma-linkbtn" onClick={() => void signOut()}>{C.common.logout}</button>
+                {initial && <span className="ma-avatar" aria-hidden="true">{initial}</span>}
+              </div>
             </div>
           </header>
           <main className="ma-main sd-q sd-poa-q sd-my-q">
@@ -209,10 +214,12 @@ export function MyShell({ api: injected }: { api?: ClientApi }) {
               <Route path="*" element={<Navigate to={`${MY_ROUTE}/home`} replace />} />
             </Routes>
           </main>
-          <nav className="ma-tabs" aria-label={C.common.navLabel} style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}>
-            {tabs.map((t) => (
-              <NavLink key={t.to} to={`${MY_ROUTE}/${t.to}`}><BrandIcon name={t.icon} size={22} />{t.label}</NavLink>
-            ))}
+          <nav className="ma-tabs" aria-label={C.common.navLabel}>
+            <div className="ma-tabs-in" style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}>
+              {tabs.map((t) => (
+                <NavLink key={t.to} to={`${MY_ROUTE}/${t.to}`}><span className="ma-tab-ic"><BrandIcon name={t.icon} size={21} /></span>{t.label}</NavLink>
+              ))}
+            </div>
           </nav>
         </div>
         {sheet && (
