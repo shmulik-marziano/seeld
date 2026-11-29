@@ -1,6 +1,7 @@
-// Login (spec ס1-ס2): national id + mobile -> one-time code to that mobile -> session. The answer to the first step is
-// the same whether or not the details matched (anti-enumeration); the code field uses autocomplete="one-time-code" so
-// the phone offers the code from the SMS (WebOTP line sent by the server). Details stay in component state.
+// Login (spec ס1-ס2): national id alone -> one-time code to the mobile WE hold for it -> session (owner, 2026-11-29).
+// The answer to the first step is the same whether or not the id is ours and shows no digit of the mobile
+// (anti-enumeration); the code field uses autocomplete="one-time-code" so the phone offers the code from the SMS
+// (WebOTP line sent by the server). The id stays in component state.
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { TurnstileWidget } from "@/components/forms/TurnstileWidget";
@@ -13,17 +14,15 @@ import { Field, FieldError, MyCard, SubmitBar, focusFirst } from "../parts";
 
 const digits = (s: string) => s.replace(/\D/g, "");
 export const validateId = (v: string): string | undefined => (israeliIdCheckDigitOk(digits(v).padStart(9, "0")) && digits(v).length >= 5 ? undefined : C.login.idErr);
-export const validatePhone = (v: string): string | undefined => (/^05\d{8}$/.test(digits(v)) ? undefined : C.login.phoneErr);
 export const validateCode = (v: string): string | undefined => (new RegExp(`^\\d{${MY_LIMITS.codeLength}}$`).test(digits(v)) ? undefined : C.login.codeErr);
 
 export function Login({ api, onSignedIn, onError }: { api: ClientApi; onSignedIn: (r: LoginVerifyRes) => void; onError: (e: unknown) => void }) {
   const [step, setStep] = useState<"details" | "code">("details");
   const [id, setId] = useState("");
-  const [phone, setPhone] = useState("");
   const [code, setCode] = useState("");
-  const [errs, setErrs] = useState<{ id?: string; phone?: string; code?: string }>({});
+  const [errs, setErrs] = useState<{ id?: string; code?: string }>({});
   const [busy, setBusy] = useState(false);
-  const [challenge, setChallenge] = useState<{ id: string; tail: string } | null>(null);
+  const [challenge, setChallenge] = useState<{ id: string } | null>(null);
   const [resendIn, setResendIn] = useState(0);
   const heading = useRef<HTMLHeadingElement>(null);
   const turnstile = useTurnstileToken();
@@ -40,8 +39,8 @@ export function Login({ api, onSignedIn, onError }: { api: ClientApi; onSignedIn
     try {
       const turnstile_token = await turnstile.waitForToken();
       try {
-        const r = await api.loginStart({ national_id: digits(id).padStart(9, "0"), phone: digits(phone), turnstile_token });
-        setChallenge({ id: r.challenge_id, tail: r.phone_tail });
+        const r = await api.loginStart({ national_id: digits(id).padStart(9, "0"), turnstile_token });
+        setChallenge({ id: r.challenge_id });
         setCode("");
         setErrs({});
         setResendIn(MY_LIMITS.resendAfterSec);
@@ -58,9 +57,9 @@ export function Login({ api, onSignedIn, onError }: { api: ClientApi; onSignedIn
 
   const submitDetails = (e: FormEvent) => {
     e.preventDefault();
-    const next = { id: validateId(id), phone: validatePhone(phone) };
+    const next = { id: validateId(id) };
     setErrs(next);
-    if (next.id || next.phone) { focusFirst(["id", "phone"], next); return; }
+    if (next.id) { focusFirst(["id"], next); return; }
     void start();
   };
 
@@ -94,7 +93,7 @@ export function Login({ api, onSignedIn, onError }: { api: ClientApi; onSignedIn
     return (
       <form onSubmit={submitCode} noValidate>
         <MyCard id="my-code" title={C.login.sentTitle} headingRef={heading}>
-          <p className="sd-q-hint">{C.login.sentLead(challenge.tail)}</p>
+          <p className="sd-q-hint">{C.login.sentLead}</p>
           <Field id="code" label={C.login.codeLabel} value={code} onChange={(v) => { setCode(v); if (errs.code) setErrs({}); }}
             err={errs.code} inputMode="numeric" autoComplete="one-time-code" maxLength={MY_LIMITS.codeLength} autoFocus />
           <div className="sd-my-links">
@@ -103,6 +102,7 @@ export function Login({ api, onSignedIn, onError }: { api: ClientApi; onSignedIn
               : <button type="button" className="sd-q-linkbtn" disabled={busy} onClick={() => void start()}>{C.login.resend}</button>}
             <button type="button" className="sd-q-linkbtn" disabled={busy} onClick={() => { setStep("details"); setErrs({}); }}>{C.login.editDetails}</button>
           </div>
+          <p className="sd-q-fine">{C.login.noCode}</p>
           <SubmitBar cta={C.login.verifyCta} busy={busy} />
         </MyCard>
       </form>
@@ -115,8 +115,6 @@ export function Login({ api, onSignedIn, onError }: { api: ClientApi; onSignedIn
         <p className="sd-q-hint">{C.login.lead}</p>
         <Field id="id" label={C.login.idLabel} value={id} onChange={(v) => { setId(v); if (errs.id) setErrs((x) => ({ ...x, id: undefined })); }}
           err={errs.id} inputMode="numeric" autoComplete="off" maxLength={9} />
-        <Field id="phone" label={C.login.phoneLabel} value={phone} onChange={(v) => { setPhone(v); if (errs.phone) setErrs((x) => ({ ...x, phone: undefined })); }}
-          err={errs.phone} inputMode="tel" autoComplete="tel-national" maxLength={12} />
         {turnstile.widget && <TurnstileWidget ref={turnstile.widget.handle} siteKey={turnstile.widget.siteKey} onToken={turnstile.widget.onToken} onError={turnstile.widget.onError} />}
         <p className="sd-q-fine">{C.login.privacy}</p>
         <p className="sd-q-fine sd-my-join">{C.login.joinLine} <Link to="/report/start/order?from=join">{C.login.joinLink}</Link></p>
