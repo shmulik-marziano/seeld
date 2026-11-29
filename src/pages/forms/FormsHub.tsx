@@ -3,6 +3,7 @@
 // Public and prerendered (the cards are static copy); the flow itself runs under /forms/:card (noindex).
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import { Lock } from "lucide-react";
 import { PubCta, PubHero, PubPage } from "@/components/sd/pubParts";
 import { SdSpot } from "@/components/sd/SdSpot";
 import { BrandIcon } from "@/components/brand/BrandIcon";
@@ -42,6 +43,13 @@ export default function FormsHub() {
       />
       <section className="sd-wrap" style={{ paddingBlock: "clamp(24px, 4vw, 56px)" }} aria-labelledby="forms-list-h">
         <h2 id="forms-list-h" className="sr-only">השאלונים</h2>
+        {/* How the details are kept, said before anyone opens a form (it sat in small grey text under the cards). */}
+        <p className="sd-forms-note" role="note">
+          <Lock size={18} aria-hidden="true" />
+          <span>
+            הפרטים נשמרים אצלנו מוצפנים ומשמשים את הצוות לטיפול בבקשה בלבד. בשאלון הבריאות התשובות עצמן נשארות בדפדפן, ואלינו מגיעה רק התוצאה של הסינון, אלא אם נאמר אחרת.
+          </span>
+        </p>
         <ol className="sd-forms-grid">
           {FORMS_CARDS.map((c, i) => {
             const st: CardStatus = subs ? cardStatus(c, subs) : c.kind === "poa" ? "unknown" : "not-started";
@@ -65,9 +73,6 @@ export default function FormsHub() {
             );
           })}
         </ol>
-        <p className="sd-forms-note">
-          הפרטים נשמרים אצלנו מוצפנים ומשמשים את הצוות לטיפול בבקשה בלבד. בשאלון הבריאות התשובות עצמן נשארות בדפדפן, ואלינו מגיעה רק התוצאה של הסינון, אלא אם נאמר אחרת.
-        </p>
       </section>
       <PubCta
         title="לא בטוחים מאיפה להתחיל?"
