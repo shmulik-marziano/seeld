@@ -123,6 +123,10 @@ async function render(browser, base, route) {
   const page = await ctx.newPage();
   // Never pollute analytics or hit the geo endpoint while snapshotting.
   await page.route(/\/rest\/v1\/page_views|\/api\/geo/, (r) => r.fulfill({ status: 204, body: "" }));
+  // Live outside data is not part of a snapshot. /direct-debit loads its bank list from fetch-bank-branches (Bank of Israel
+  // via the legacy project), slow enough to keep the network busy past the 45 s goto (failed #74, #75, #76 in Nov 2026).
+  // Aborting it renders the page's own built-in list; visitors still get the live list in the browser.
+  await page.route(/\/functions\/v1\/fetch-bank-branches/, (r) => r.abort());
   await page.goto(base + route, { waitUntil: "networkidle", timeout: 45000 });
   await page.waitForFunction(
     () => document.querySelector("h1, main h2")?.textContent?.trim().length > 0,
