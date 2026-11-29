@@ -19,6 +19,17 @@ export function MyCard({ id, title, headingRef, children, aside }: {
   );
 }
 
+/** A category block's heading bar (colour from the block's `is-<key>` class) with the count beside it; the count is
+ *  aria-hidden because the list under it already announces its size. */
+export function SecHead({ id, title, n }: { id: string; title: string; n: number }) {
+  return (
+    <div className="ma-sec-h">
+      <h3 id={id}>{title}</h3>
+      <span className="ma-sec-n" aria-hidden="true">{n}</span>
+    </div>
+  );
+}
+
 export function FieldError({ id, err }: { id: string; err?: string }) {
   return err ? <p id={`my-${id}-err`} className="sd-q-error" role="alert">{err}</p> : null;
 }

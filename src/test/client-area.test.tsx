@@ -49,6 +49,15 @@ describe("client area switch (build time)", () => {
     expect(APP).toContain('<Route path="/my/*" element={<MyArea />} />');
     expect(readFileSync(join(ROOT, "src", "components", "RouteSeo.tsx"), "utf8")).toContain('"/my",');
   });
+  it("moving between the area's tabs keeps one page (no remount), other routes still get their own", async () => {
+    const { transitionKey } = await import("@/lib/transitionKey");
+    expect(readFileSync(join(ROOT, "src", "components", "PageTransition.tsx"), "utf8")).toContain("key={transitionKey(location.pathname)}");
+    expect(transitionKey("/my")).toBe("/my");
+    expect(transitionKey("/my/insurance")).toBe("/my");
+    expect(transitionKey("/my/savings")).toBe("/my");
+    expect(transitionKey("/myths")).toBe("/myths");
+    expect(transitionKey("/insurance/travel")).toBe("/insurance/travel");
+  });
   it("the site's personal-area buttons lead to the client area when it is on", async () => {
     vi.resetModules();
     vi.stubEnv("VITE_SEELD_BACKEND", "legacy");
@@ -155,6 +164,19 @@ describe("client area on the mock", () => {
     return store;
   };
 
+  it("the area marks the page while it is open and clears it on leaving; covers without figures are never cut short", async () => {
+    flag.on = true;
+    const { unmount } = await renderArea();
+    expect(document.documentElement.classList.contains("ma-open")).toBe(true);
+    unmount();
+    expect(document.documentElement.classList.contains("ma-open")).toBe(false);
+    const css = readFileSync(join(ROOT, "src", "components", "sd", "chrome.css"), "utf8");
+    expect(css).toMatch(/html\.ma-open \.sd-chrome-fab-chat, html\.ma-open \.sd-chrome-fab-wa[^{]*\{ display: none !important; \}/);
+    const ins = readFileSync(join(ROOT, "src", "pages", "my", "screens", "Insurance.tsx"), "utf8");
+    expect(ins).toContain("<CoverChips covers={p.covers} />");
+    expect(ins).not.toMatch(/covers\.slice\(/);
+  });
+
   it("flag off: /my redirects home", async () => {
     await renderArea();
     expect(await screen.findByText("home page")).toBeInTheDocument();
@@ -188,6 +210,8 @@ describe("client area on the mock", () => {
     fireEvent.click(screen.getByRole("button", { name: /^כניסה/ }));
     await waitFor(() => expect(h2()).toBe("שלום, ישראל"));
     expect(api.hasSession()).toBe(true);
+    // the site's floating chat / WhatsApp launchers step out of the area (chrome.css, html.ma-open)
+    expect(document.documentElement.classList.contains("ma-open")).toBe(true);
 
     // the general picture: money saved and what is paid, protections with their source, the split, notices; never a name
     expect(await screen.findByText("כסף שנצבר")).toBeInTheDocument();
@@ -216,6 +240,9 @@ describe("client area on the mock", () => {
     fireEvent.click(tab("כסף"));
     await waitFor(() => expect(h2()).toBe("הכסף שלכם"));
     expect(screen.getByText("+7.9% מתחילת השנה · דמי ניהול 0.22%")).toBeInTheDocument();
+    // one block per kind: the pension fund sits in the pension block, not in a flat list
+    expect(within(screen.getByRole("region", { name: "פנסיה" })).getByText("קרן פנסיה חדשה מקיפה")).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "פנסיה" })).toHaveClass("ma-sec", "is-pension");
     expect(screen.getByRole("heading", { name: "לא פעילות" })).toBeInTheDocument();
     expect(screen.getByText("בלי יתרה")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /קרן פנסיה חדשה מקיפה/ }));
@@ -233,6 +260,9 @@ describe("client area on the mock", () => {
     await waitFor(() => expect(h2()).toBe("הביטוחים שלכם"));
     const lines = within(screen.getByRole("list", { name: "מה כלול ובכמה: ביטוח בריאות" }));
     expect(lines.getByText("ניתוחים")).toBeInTheDocument();
+    // each insurance group is its own block, and each cover its own row
+    expect(within(screen.getByRole("region", { name: "בריאות וסיעוד" })).getByRole("list", { name: "מה כלול ובכמה: ביטוח בריאות" })).toBeInTheDocument();
+    expect(lines.getAllByRole("listitem").length).toBeGreaterThan(1);
     expect(lines.getByText("ניתוחים").closest("li")?.textContent).toMatch(/118.*לחודש/);
     const home = within(screen.getByRole("list", { name: "מה כלול ובכמה: ביטוח דירה" }));
     expect(home.getByText("מבנה").closest("li")?.textContent).toMatch(/סכום ביטוח .*1,800,000.*890.*לשנה/);

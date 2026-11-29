@@ -1,6 +1,7 @@
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { useLocation } from "react-router-dom";
 import { ROUTE_ATTR } from "@/lib/prerenderSnapshot";
+import { transitionKey } from "@/lib/transitionKey";
 
 /**
  * Snap page transition (STYLESEED.md): a single quick fade-and-settle.
@@ -16,7 +17,7 @@ const PageTransition = ({ children }: { children: React.ReactNode }) => {
     <AnimatePresence mode="wait" initial={false}>
       <motion.div
         {...{ [ROUTE_ATTR]: "" }}
-        key={location.pathname}
+        key={transitionKey(location.pathname)}
         initial={reduced ? { opacity: 1 } : { opacity: 0, y: 6 }}
         animate={{ opacity: 1, y: 0 }}
         exit={reduced ? { opacity: 1 } : { opacity: 0 }}

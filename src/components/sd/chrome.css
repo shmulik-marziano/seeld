@@ -69,6 +69,10 @@
 @media (min-width: 1024px) { .sd-chrome-ghost, .sd-chrome-cta { display: inline-flex; } }
 .sd-chrome-burger { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; color: var(--c-ink); border: 1px solid var(--c-line); border-radius: 999px; background: rgba(255, 255, 255, .7); }
 @media (min-width: 1024px) { .sd-chrome-burger { display: none; } }
+.sd-chrome-me { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; color: var(--c-ink); border: 1px solid rgba(32, 57, 87, .28); border-radius: 999px; background: rgba(255, 255, 255, .7); }
+.sd-chrome-me:hover { background: rgba(32, 57, 87, .06); border-color: var(--c-ink); }
+.sd-chrome-me:focus-visible { outline: 2px solid var(--c-ink); outline-offset: 3px; }
+@media (min-width: 1024px) { .sd-chrome-me { display: none; } }
 
 /* mobile drawer */
 .sd-chrome-root { position: fixed; inset: 0; z-index: 70; direction: rtl; }
@@ -168,6 +172,12 @@
   body:has(input:focus, textarea:focus, select:focus) .sd-chrome-fab { opacity: 0; visibility: hidden; pointer-events: none; }
   .sd-chrome-a11y-panel { right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
 }
+
+/* The client area (/my, html.ma-open set by MyArea) is an app frame with its own bottom tab bar and its own "ask" action:
+   the chat and WhatsApp launchers (and an open chat card or nudge) stay out of it, and the accessibility launcher sits
+   above the tab bar instead of on it. 2026-11-29, owner: the chat must not get in the way of the area's toolbar. */
+html.ma-open .sd-chrome-fab-chat, html.ma-open .sd-chrome-fab-wa, html.ma-open .sd-nudge, html.ma-open .sd-chat-card { display: none !important; }
+html.ma-open { --float-lift: 76px; }
 
 /* cookie banner: bottom centre on wide screens, full-width sheet on phones; launchers lift above it */
 .sd-chrome-cookie { position: fixed; z-index: 55; inset-inline: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); display: grid; gap: 10px; padding: 14px 16px; background: var(--c-paper); border: 1px solid var(--c-line); border-radius: 20px; box-shadow: 0 24px 50px -20px rgba(32, 57, 87, .45); direction: rtl; }
