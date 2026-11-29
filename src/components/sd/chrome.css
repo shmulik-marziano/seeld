@@ -97,6 +97,9 @@
 .sd-chrome-quick { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .sd-chrome-quick a { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; font-size: 14px; font-weight: 500; color: var(--c-ink); background: var(--c-paper); border: 1px solid var(--c-line); border-radius: 14px; }
 .sd-chrome-drawer-foot .sd-chrome-cta, .sd-chrome-drawer-foot .sd-chrome-ghost { display: inline-flex; }
+/* 29.11.2026: the clients' way in, pinned to the bottom of the full-screen menu */
+.sd-chrome-drawer-bottom { flex: none; padding: 12px var(--g) max(12px, env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--c-line); background: var(--c-cream); }
+.sd-chrome-drawer-bottom .sd-chrome-cta { display: inline-flex; gap: 8px; }
 .sd-chrome-cta-block { width: 100%; min-height: 52px; }
 .sd-chrome-chatlink { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; font-size: 14px; font-weight: 700; color: var(--c-ink); }
 .sd-chrome-chatlink i { width: 8px; height: 8px; border-radius: 50%; background: #3F8F5B; box-shadow: 0 0 0 4px rgba(63, 143, 91, .18); }
