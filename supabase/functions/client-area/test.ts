@@ -153,6 +153,28 @@ Deno.test("login/start: a miss answers the same keys, sends nothing and takes th
   assert.ok(LOGIN_BUCKET_MS > 0);
 });
 
+Deno.test("login/start by national id alone: no phone to the RPC, the code to the mobile we hold, no digit of it in the answer, a miss alike", async () => {
+  const BY_ID = { national_id: SYNTH_ID, turnstile_token: "ts-token-aaaaaaaaaa" };
+  const hit = setup({ script: { client_login_start: { challenge_id: CH, phone_tail: null, expires_in_sec: 600, matched: true, phone: PHONE } } });
+  const r1 = await hit.handler(post("login/start", BY_ID));
+  assert.equal(r1.status, 200);
+  assert.deepEqual(await r1.json(), { challenge_id: CH, phone_tail: null, expires_in_sec: 600 });
+  assert.equal(hit.rpc.calls.find((c) => c.fn === "client_login_start")!.args.p_phone, null);
+  await hit.settle();
+  assert.equal(JSON.parse(hit.f.calls.find((c) => c.url === MICROPAY_OTP_URL)!.body).phone, PHONE, "the code goes to the mobile the DB holds");
+  // the DB echoing a tail must not leak it either
+  const miss = setup({ script: { client_login_start: { challenge_id: CH, phone_tail: "00", expires_in_sec: 600, matched: false, phone: null } } });
+  const r2 = await miss.handler(post("login/start", BY_ID));
+  assert.deepEqual(await r2.json(), { challenge_id: CH, phone_tail: null, expires_in_sec: 600 });
+  await miss.settle();
+  assert.equal(miss.f.calls.filter((c) => c.url === MICROPAY_OTP_URL).length, 0, "no SMS for a miss");
+  assert.deepEqual(hit.waits, miss.waits);
+  assert.ok(!hit.lines.join("\n").includes(PHONE), "no phone in the logs");
+  assert.deepEqual(parseStart({ national_id: SYNTH_ID }), { nationalId: SYNTH_ID, phone: null, turnstileToken: null });
+  assert.equal(parseStart({ national_id: SYNTH_ID, phone: null }).phone, null);
+  assert.throws(() => parseStart({ national_id: SYNTH_ID, phone: "" }), /invalid_phone/, "an empty phone is a typing error, not the by-id path");
+});
+
 Deno.test("login/start: the provider's quota and a provider outage keep the same answer; an outage is reported to staff; Turnstile is skipped when the switch says so", async () => {
   const quota = setup({ sms: () => json({ status: 1, message: "MAX_SENT", data: { remoteIP: "x" } }) });
   assert.equal((await quota.handler(post("login/start", START))).status, 200);
