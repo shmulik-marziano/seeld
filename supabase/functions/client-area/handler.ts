@@ -2,8 +2,10 @@
 // Public (verify_jwt=false): the gates are the Origin allowlist, Turnstile on /login/start (when the switch says so),
 // the one-time code to the mobile we hold (Micropay), the session token (Authorization: Bearer; only its SHA-256 reaches
 // the database) and the ops.config switch client_area_enabled enforced in SQL. Everything is OFF by default.
-//   POST /login/start        {national_id, phone, turnstile_token?} -> {challenge_id, phone_tail, expires_in_sec}, the same
-//                            answer and the same padded duration whether or not the details matched a customer
+//   POST /login/start        {national_id, phone?, turnstile_token?} -> {challenge_id, phone_tail, expires_in_sec}, the same
+//                            answer and the same padded duration whether or not the details matched a customer. Without
+//                            `phone` (the site's form since 2026-11-29) the code goes to the mobile we hold for the id
+//                            (Surense first, then the import) and phone_tail is null: the answer shows no digit of it
 //   POST /login/verify       {challenge_id, code} -> {token, expires_at, client}
 //   GET  /me                 the client, the data date, a summary of the portfolio
 //   GET  /portfolio          categories with shaped products (labels, masked policy numbers)
@@ -232,15 +234,19 @@ function onlyKeys(b: Record<string, unknown>, allowed: string[]) {
   for (const k of Object.keys(b)) if (!allowed.includes(k)) throw bad("unknown_key");
 }
 
-export interface ParsedStart { nationalId: string; phone: string; turnstileToken: string | null }
+/** phone null: the login by national id alone (the code goes to the mobile we hold) */
+export interface ParsedStart { nationalId: string; phone: string | null; turnstileToken: string | null }
 
-/** pure: /login/start body -> validated values (national id with its check digit, local mobile digits) */
+/** pure: /login/start body -> validated values (national id with its check digit, local mobile digits when given) */
 export function parseStart(b: Record<string, unknown>): ParsedStart {
   onlyKeys(b, START_KEYS);
   const nid = typeof b.national_id === "string" ? b.national_id.replace(/[\s-]/g, "") : "";
   if (!isValidIsraeliId(nid)) throw bad("invalid_national_id");
-  const phone = normalizeIsraeliPhone(b.phone);
-  if (!phone || !/^05\d{8}$/.test(phone)) throw bad("invalid_phone");
+  let phone: string | null = null;
+  if (b.phone !== undefined && b.phone !== null) {
+    phone = normalizeIsraeliPhone(b.phone);
+    if (!phone || !/^05\d{8}$/.test(phone)) throw bad("invalid_phone");
+  }
   const t = b.turnstile_token;
   if (t !== undefined && t !== null && (typeof t !== "string" || t.length > 2048)) throw bad("invalid_turnstile_token");
   return { nationalId: nid, phone, turnstileToken: typeof t === "string" && t ? t : null };
@@ -362,7 +368,8 @@ export function createClientAreaHandler(d: ClientAreaDeps): (req: Request) => Pr
             p_national_id: parsed.nationalId, p_phone: parsed.phone, p_ip: ip, p_ua_hash: ua ? bytea(await sha256Hex(ua)) : null,
           });
           const challengeId = str(r?.challenge_id);
-          const tail = str(r?.phone_tail) ?? parsed.phone.slice(-2);
+          // by id alone the answer carries no digit of the mobile (a stranger typing an id learns nothing)
+          const tail = parsed.phone === null ? null : str(r?.phone_tail) ?? parsed.phone.slice(-2);
           if (!challengeId) throw new ClientHttpError("unavailable", "db_bad_shape");
           const phone = r?.matched === true ? str(r?.phone) : null;
           if (phone) {
