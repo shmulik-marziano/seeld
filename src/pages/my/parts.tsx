@@ -1,8 +1,52 @@
 // Shared pieces of the client area screens: the card with its focusable h2, a text field with the house error pattern
 // (aria-invalid + aria-describedby + p.sd-q-error[role=alert]), and small formatters. Ids are prefixed `my-`.
 import { useEffect, useRef, type ReactNode, type RefObject } from "react";
+import { Activity, Bandage, BriefcaseBusiness, Car, HandHeart, HeartPulse, House, Users, type LucideIcon } from "lucide-react";
 import { BrandIcon } from "@/components/brand/BrandIcon";
+import type { ProtectionKey } from "@/lib/client-area/api";
 import { MY_COPY as C } from "@/lib/client-area/copy";
+import type { Protection } from "@/lib/client-area/overview";
+import { COMPANIES, type Company } from "@/data/companies";
+
+/** The company a product's label names, when we hold its logo: the label starts with the company's name, followed by
+ *  nothing, a space or a dash ("כלל ביטוח" is כלל; "כללית" is not). */
+export function companyOf(label: string | null | undefined): Company | undefined {
+  const s = (label ?? "").trim();
+  return COMPANIES.find((c) => s === c.name || (s.startsWith(c.name) && /^[\s\-–]/.test(s.slice(c.name.length))));
+}
+
+/** The company's logo on a small white tile, or its first letter when we hold no logo. Decorative: the name is in the text. */
+export function CompanyMark({ label }: { label: string }) {
+  const c = companyOf(label);
+  if (!c) return <span className="ma-mono" aria-hidden="true">{label.trim().charAt(0) || "·"}</span>;
+  return <span className="ma-co" aria-hidden="true"><img src={c.logo} alt="" loading="lazy" decoding="async" /></span>;
+}
+
+const PROT_ICON: Record<ProtectionKey, LucideIcon> = {
+  health: HeartPulse, nursing: HandHeart, life: Users, disability: BriefcaseBusiness,
+  accidents: Bandage, critical: Activity, home: House, car: Car,
+};
+
+/** A protection's icon on its own soft colour (my.css .ma-pi.is-<key>). */
+export function ProtIcon({ k }: { k: ProtectionKey }) {
+  const I = PROT_ICON[k];
+  return <span className={`ma-pi is-${k}`} aria-hidden="true"><I size={18} strokeWidth={1.75} /></span>;
+}
+
+/** One protection row: its icon on its own colour and its name; when a live product proves it, where it comes from and the
+ *  company's logo; when not, the soft "not shown here" line (never "missing"). */
+export function ProtRow({ p }: { p: Protection }) {
+  return (
+    <li className={p.exists ? "is-ok" : "is-off"}>
+      <ProtIcon k={p.key} />
+      <span className="ma-protl-t">
+        <b>{C.protections[p.key]}</b>
+        <small>{p.exists ? C.home.from(`${p.from[0].type_label} · ${p.from[0].company_label}`, p.from.length - 1) : C.home.notShown}</small>
+      </span>
+      {p.exists && <CompanyMark label={p.from[0].company_label} />}
+    </li>
+  );
+}
 
 export function MyCard({ id, title, headingRef, children, aside }: {
   id: string; title: string; headingRef?: RefObject<HTMLHeadingElement>; children: ReactNode; aside?: ReactNode;

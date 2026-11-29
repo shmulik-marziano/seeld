@@ -8,14 +8,12 @@ import type { CoverLine, PortfolioProduct } from "@/lib/client-area/api";
 import { MY_COPY as C } from "@/lib/client-area/copy";
 import { buildOverview, frequencyOf, INSURANCE_KEYS } from "@/lib/client-area/overview";
 import { useArea } from "../context";
-import { amountOf, dateHe, plainPct, SecHead } from "../parts";
-
-const mono = (s: string) => s.trim().charAt(0) || "·";
+import { amountOf, CompanyMark, dateHe, plainPct, SecHead } from "../parts";
 
 function Head({ p, hidden }: { p: PortfolioProduct; hidden: boolean }) {
   return (
     <div className="ma-prod-head">
-      <span className="ma-mono" aria-hidden="true">{mono(p.company_label)}</span>
+      <CompanyMark label={p.company_label} />
       <span className="ma-prod-title"><b>{p.type_label}</b><small>{p.company_label}</small></span>
       {typeof p.premium === "number" && (
         <span className="ma-premium"><b>{amountOf(p.premium, hidden)}</b><small>{C.insurance.per[frequencyOf(p)]}</small></span>

@@ -231,6 +231,18 @@ describe("client area on the mock", () => {
     expect(row("ביטוח למקרה מוות")).toMatch(/ביטוח חיים · הראל ועוד 1/);
     expect(row("סיעוד")).toMatch(/לא מופיע אצלנו/);
     expect(row("בריאות")).not.toMatch(/לא מופיע אצלנו/);
+    // the company's logo when we hold it (כלל ביטוח -> כלל), none on a cover that does not appear
+    const logo = (name: string) => prot.getByText(name).closest("li")?.querySelector(".ma-co img")?.getAttribute("src");
+    expect(logo("בריאות")).toBe("/logos/clal.svg");
+    expect(logo("ביטוח דירה")).toBe("/logos/phoenix.svg");
+    expect(logo("סיעוד")).toBeUndefined();
+    // tiles under the picture: one per tab, in its area's colour, with a little data
+    const tiles = within(screen.getByRole("navigation", { name: "קיצורי דרך באזור האישי" }));
+    expect(tiles.getByRole("link", { name: /ביטוחים/ })).toHaveAttribute("href", "/my/insurance");
+    expect(tiles.getByRole("link", { name: /ביטוחים/ }).textContent).toMatch(/3 פוליסות פעילות/);
+    expect(tiles.getByRole("link", { name: /כסף/ })).toHaveClass("is-money");
+    expect(tiles.getByRole("link", { name: /פניות/ })).toHaveAttribute("href", "/my/requests");
+    expect(tiles.getByRole("link", { name: /מסמכים/ })).toHaveAttribute("href", "/my/documents");
     expect(screen.getByRole("heading", { name: "איך הכסף מתחלק" })).toBeInTheDocument();
     expect(screen.getByText(/^ביטוח דירה מסתיים ב־\d{2}\/\d{2}\/\d{4}$/)).toBeInTheDocument();
     expect(screen.getByText("קופות לא פעילות בלי יתרה: 1")).toBeInTheDocument();

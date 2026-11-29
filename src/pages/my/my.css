@@ -61,8 +61,8 @@
 /* ------------------------------------------------------------------ the app frame (2026-11-27). Prefix .ma-*.
    Its own surface: no site header / footer. Cream paper on a sage ground, navy ink, gold only for focus and notices.
    Phone first; from 720px the frame is a centered column. Light only. Logical properties (RTL). */
-.ma { --ma-ink: #203957; --ma-cream: #FCF8EF; --ma-gold: #AD833E; --ma-gold-d: #7C5C22; --ma-tint: #DFE9DC; --ma-muted: #4F6176;
-  --ma-line: rgba(32,57,87,.1); min-height: 100vh; background: #E7ECE4; color: var(--ma-ink); font-family: Rubik, Arial, sans-serif; font-size: 15px; line-height: 1.5; }
+.ma { --ma-ink: #203957; --ma-cream: #FFFCF6; --ma-gold: #AD833E; --ma-gold-d: #7C5C22; --ma-tint: #DFE9DC; --ma-muted: #4F6176;
+  --ma-line: rgba(32,57,87,.1); min-height: 100vh; background: #EEF3EC; color: var(--ma-ink); font-family: Rubik, Arial, sans-serif; font-size: 15px; line-height: 1.5; }
 .ma *, .ma *::before, .ma *::after { box-sizing: border-box; }
 .ma button { font-family: inherit; }
 .ma :focus-visible { outline: 2px solid var(--ma-gold); outline-offset: 2px; }
@@ -70,7 +70,7 @@
   box-shadow: 0 0 0 1px rgba(32,57,87,.06), 0 30px 60px -30px rgba(32,57,87,.35); }
 .ma-preview { margin: 0; padding: 6px 16px; text-align: center; font-size: 13px; font-weight: 600; color: var(--ma-gold-d); background: #F4EBDA; }
 .ma-top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  padding: calc(12px + env(safe-area-inset-top, 0px)) 18px 10px; background: rgba(252,248,239,.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--ma-line); }
+  padding: calc(12px + env(safe-area-inset-top, 0px)) 18px 10px; background: rgba(255,252,246,.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--ma-line); }
 .ma-brand { display: flex; align-items: center; gap: 10px; }
 .ma-logo { flex: none; display: block; width: auto; height: 36px; }
 .ma-logo-tile { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 14px; background: var(--ma-cream); }
@@ -302,7 +302,74 @@ ul.ma-card, ul.ma-rows { list-style: none; margin: 0; }
 .ma-out-lead { margin: 0; font-size: 15px; color: rgba(252,248,239,.78); }
 .ma-out-card { width: calc(100% - 24px); max-width: 520px; margin: -56px auto 32px; }
 
+/* ------------------------------------------------------------------ 2026-11-29: our design, a little brighter (owner):
+   company logos, tiles that show a little data, and a colour per area and per category so blocks never run together.
+   Area colours: insurance blue, money green, requests gold, documents sage; categories keep their bar colours (.ma-sec). */
+
+/* tiles under the picture: one per tab, a count where the data has one */
+.ma-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.ma-tile2 { --tone: var(--ma-ink); --tone-bg: #EEF2F7; display: flex; flex-direction: column; gap: 6px; min-height: 104px; padding: 12px 14px; border-radius: 20px;
+  background: #fff; border: 1px solid rgba(32,57,87,.1); border-top: 4px solid var(--tone); color: var(--ma-ink); text-decoration: none;
+  box-shadow: 0 1px 2px rgba(32,57,87,.05); transition: transform .08s, box-shadow .15s; }
+.ma-tile2:hover { box-shadow: 0 6px 16px -10px rgba(32,57,87,.4); }
+.ma-tile2:active { transform: scale(.985); }
+.ma-tile2-ic { width: 36px; height: 36px; border-radius: 11px; display: inline-flex; align-items: center; justify-content: center; background: var(--tone-bg); color: var(--tone); }
+.ma-tile2-t { font-size: 15px; font-weight: 700; line-height: 1.2; }
+.ma-tile2-d { font-size: 12.5px; line-height: 1.35; color: var(--ma-muted); }
+.ma-tile2-d b { font-size: 17px; font-weight: 700; color: var(--ma-ink); font-variant-numeric: tabular-nums; }
+.ma-tile2.is-ins { --tone: #4F72A8; --tone-bg: #E8EEF8; }
+.ma-tile2.is-money { --tone: #5E8F56; --tone-bg: #E7F1E4; }
+.ma-tile2.is-req { --tone: #A77A2F; --tone-bg: #F6EDDC; }
+.ma-tile2.is-docs { --tone: #4E8077; --tone-bg: #E3F0EE; }
+
+/* home cards in their area's colour: a coloured top edge and a mark before the heading */
+.ma-card.is-tone { border-top: 4px solid var(--tone); }
+.ma-card.is-tone > .ma-card-head .ma-h2 { display: inline-flex; align-items: center; gap: 8px; }
+.ma-card.is-tone > .ma-card-head .ma-h2::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--tone); }
+.ma-card.is-tone-ins { --tone: #4F72A8; }
+.ma-card.is-tone-money { --tone: #5E8F56; }
+
+/* protections: the icon on its own soft colour, the company's logo at the end of the row */
+.ma-protl li { min-height: 54px; }
+.ma-pi { flex: none; width: 34px; height: 34px; border-radius: 11px; display: inline-flex; align-items: center; justify-content: center; }
+.ma-pi.is-health { background: #FBE9EC; color: #B4475A; }
+.ma-pi.is-nursing { background: #E6F2EA; color: #3E7A55; }
+.ma-pi.is-life { background: #E8EEFB; color: #3D5A9E; }
+.ma-pi.is-disability { background: #FBF1E1; color: #94661C; }
+.ma-pi.is-accidents { background: #EEEAFB; color: #6250A8; }
+.ma-pi.is-critical { background: #FCE9E3; color: #A6503A; }
+.ma-pi.is-home { background: #E5F1F4; color: #2F6F80; }
+.ma-pi.is-car { background: #EEF0F3; color: #4F6176; }
+.ma-protl .is-off .ma-pi { background: transparent; border: 1.5px dashed rgba(32,57,87,.22); color: #9AA5B1; }
+.ma-protl-t { flex: 1; }
+
+/* company logo on a small white tile (the first letter when we hold no logo: .ma-mono) */
+.ma-co { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 68px; height: 34px; padding: 4px 6px; border-radius: 10px;
+  background: #fff; border: 1px solid rgba(32,57,87,.1); }
+.ma-co img { display: block; max-width: 100%; max-height: 24px; width: auto; height: auto; object-fit: contain; }
+.ma-prod-head .ma-co, .ma-sheet-head .ma-co { width: 60px; height: 40px; }
+.ma-note > .ma-co { align-self: flex-start; }
+
+/* notices: a colour edge by kind */
+.ma-note.is-gold { border-inline-start: 4px solid #C39A52; }
+.ma-note.is-blue { border-inline-start: 4px solid #6F8DB5; }
+
+/* category blocks: each kind on its own light tint, not one beige for all */
+.ma-sec.is-pension, .ma-sec.is-in { background: #EFF5EC; }
+.ma-sec.is-hishtalmut, .ma-sec.is-insurance_general { background: #F8F1E4; }
+.ma-sec.is-gemel, .ma-sec.is-insurance_life { background: #ECF1F8; }
+.ma-sec.is-savings { background: #F8F3E7; }
+.ma-sec.is-insurance_health { background: #F8EDEA; }
+.ma-sec.is-other, .ma-sec.is-off { background: #F1F2F4; }
+
+@media (min-width: 560px) {
+  .ma-tiles { grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); }
+}
+
 @media (min-width: 720px) {
   .ma-frame { margin-block: 24px; min-height: calc(100vh - 48px); border-radius: 28px; overflow: clip; }
   .ma-main { padding: 20px 28px 32px; }
 }
+
+/* a screen's heading takes focus on arrival for screen readers; it is not a control, so no ring (was a gold box, 2026-11-29) */
+.ma [tabindex="-1"]:focus-visible { outline: none; }

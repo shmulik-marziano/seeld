@@ -2,6 +2,9 @@
 // what is paid for insurance), then the protections with where each one comes from, then how the money splits; at most three
 // plain notices (each with one action) and the request card. Everything comes from GET /portfolio (shell context); nothing
 // here is computed beyond sums of reported figures (lib/client-area/overview.ts).
+// 2026-11-29 (owner: keep our design, a little brighter, company logos, buttons that show a little data, colour to tell areas
+// and categories apart): tiles under the picture (one per tab, with a count where the data has one), a coloured icon and the
+// company's logo on each protection, a colour edge per card and per notice.
 import { useEffect, useMemo, useRef } from "react";
 import { Link } from "react-router-dom";
 import { BrandIcon } from "@/components/brand/BrandIcon";
@@ -11,7 +14,7 @@ import { MY_ROUTE } from "@/lib/client-area/config";
 import { MY_COPY as C } from "@/lib/client-area/copy";
 import { buildOverview, frequencyOf } from "@/lib/client-area/overview";
 import { useArea } from "../context";
-import { amountOf, dateHe } from "../parts";
+import { amountOf, CompanyMark, dateHe, ProtRow } from "../parts";
 
 const SPLIT_COLOR: Record<string, string> = { pension: "#7FA877", hishtalmut: "#C39A52", gemel: "#6F8DB5", savings: "#D4B37E" };
 
@@ -61,29 +64,52 @@ export function Home() {
         </section>
       )}
 
+      {ov && ov.hasData && (
+        <nav className="ma-tiles" aria-label={C.home.tilesLabel}>
+          {ov.policiesActive > 0 && (
+            <Link to={`${MY_ROUTE}/insurance`} className="ma-tile2 is-ins">
+              <span className="ma-tile2-ic" aria-hidden="true"><BrandIcon name="shield" size={20} /></span>
+              <span className="ma-tile2-t">{C.common.nav.insurance}</span>
+              <span className="ma-tile2-d"><b>{ov.policiesActive}</b> {C.home.tiles.policies}</span>
+            </Link>
+          )}
+          {ov.savingsActive > 0 && (
+            <Link to={`${MY_ROUTE}/savings`} className="ma-tile2 is-money">
+              <span className="ma-tile2-ic" aria-hidden="true"><BrandIcon name="chart" size={20} /></span>
+              <span className="ma-tile2-t">{C.common.nav.savings}</span>
+              <span className="ma-tile2-d"><b>{ov.savingsActive}</b> {C.home.tiles.funds}</span>
+            </Link>
+          )}
+          {requestsEnabled && (
+            <Link to={`${MY_ROUTE}/requests`} className="ma-tile2 is-req">
+              <span className="ma-tile2-ic" aria-hidden="true"><BrandIcon name="message" size={20} /></span>
+              <span className="ma-tile2-t">{C.common.nav.requests}</span>
+              <span className="ma-tile2-d">{C.requests.lead}</span>
+            </Link>
+          )}
+          <Link to={`${MY_ROUTE}/documents`} className="ma-tile2 is-docs">
+            <span className="ma-tile2-ic" aria-hidden="true"><BrandIcon name="document" size={20} /></span>
+            <span className="ma-tile2-t">{C.common.nav.documents}</span>
+            <span className="ma-tile2-d">{C.home.tiles.docs}</span>
+          </Link>
+        </nav>
+      )}
+
       {ov && ov.hasData && prot.length > 0 && (
-        <section className="ma-card" aria-labelledby="ma-prot-h">
+        <section className="ma-card is-tone is-tone-ins" aria-labelledby="ma-prot-h">
           <div className="ma-card-head">
             <h3 id="ma-prot-h" className="ma-h2">{C.home.protectionsTitle}</h3>
             <Link to={`${MY_ROUTE}/insurance`} className="ma-more">{C.home.toInsurance}<BrandIcon name="arrow-left" size={15} /></Link>
           </div>
           <ul className="ma-protl" aria-labelledby="ma-prot-h">
-            {prot.map((p) => (
-              <li key={p.key} className={p.exists ? "is-ok" : "is-off"}>
-                <span className="ma-protl-ic" aria-hidden="true">{p.exists ? "✓" : ""}</span>
-                <span className="ma-protl-t">
-                  <b>{C.protections[p.key]}</b>
-                  <small>{p.exists ? C.home.from(`${p.from[0].type_label} · ${p.from[0].company_label}`, p.from.length - 1) : C.home.notShown}</small>
-                </span>
-              </li>
-            ))}
+            {prot.map((p) => <ProtRow key={p.key} p={p} />)}
           </ul>
           <p className="ma-fine">{C.home.protectionsNote}</p>
         </section>
       )}
 
       {ov && ov.split.length > 0 && (
-        <section className="ma-card" aria-labelledby="ma-money-h">
+        <section className="ma-card is-tone is-tone-money" aria-labelledby="ma-money-h">
           <div className="ma-card-head">
             <h3 id="ma-money-h" className="ma-h2">{C.home.moneyTitle}</h3>
             <Link to={`${MY_ROUTE}/savings`} className="ma-more">{C.home.toSavings}<BrandIcon name="arrow-left" size={15} /></Link>
@@ -103,16 +129,17 @@ export function Home() {
         <section className="ma-stack-s" aria-labelledby="ma-notes-h">
           <h3 id="ma-notes-h" className="ma-h2">{C.home.noticesTitle}</h3>
           {ov.notices.map((n) => n.kind === "ending" ? (
-            <article key={n.product.id} className="ma-note">
+            <article key={n.product.id} className="ma-note is-gold">
               <span className="ma-note-ic is-gold" aria-hidden="true"><BrandIcon name="calendar" size={20} /></span>
               <div className="ma-note-body">
                 <h4>{C.home.ending(n.product.type_label, dateHe(n.product.end))}</h4>
                 <p>{n.product.company_label}{typeof n.product.premium === "number" ? ` · ${amountOf(n.product.premium, hidden)} ${C.insurance.per[frequencyOf(n.product)]}` : ""}. {C.home.endingText}</p>
                 {requestsEnabled && <button type="button" className="ma-btn is-line is-s" onClick={() => openRequest("insurance")}>{C.home.askCta}</button>}
               </div>
+              <CompanyMark label={n.product.company_label} />
             </article>
           ) : (
-            <article key="inactive" className="ma-note">
+            <article key="inactive" className="ma-note is-blue">
               <span className="ma-note-ic" aria-hidden="true"><BrandIcon name="folder" size={20} /></span>
               <div className="ma-note-body">
                 <h4>{C.home.inactiveEmpty(n.count)}</h4>

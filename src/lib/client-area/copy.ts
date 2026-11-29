@@ -54,6 +54,8 @@ export const MY_COPY = {
     insuranceK: "משלמים על ביטוחים",
     perMonth: "לחודש",
     plusYearly: (amount: string) => `ועוד ${amount} בשנה`,
+    tilesLabel: "קיצורי דרך באזור האישי",
+    tiles: { policies: "פוליסות פעילות", funds: "קופות וקרנות פעילות", docs: "ייפויי כוח ומסמכים" },
     protectionsTitle: "ההגנות שלכם",
     toInsurance: "לפירוט הביטוחים",
     from: (first: string, more: number) => (more > 0 ? `${first} ועוד ${more}` : first),
