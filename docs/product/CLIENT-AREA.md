@@ -48,7 +48,14 @@ once (first pull of everyone) -> check `select kind, status, count(*) from ops.s
 
 ## Login
 
-1. `POST /login/start` with the national id and the mobile. The database looks for an active `crm.customers` row with that
+0. **By national id alone (since 20261129100000; the site's form once the frontend switches).** `POST /login/start` with
+   `national_id` and no `phone`. The mobile is the one we hold for that id: the Surense mirror first (newest row with an
+   Israeli mobile in `cellNumber`), else the `crm.customers` import; an `inactive` import row closes the id. A Surense
+   client with no import row gets a `crm.customers` row at that start (names and mobile from the mirror, the id encrypted).
+   The answer has `phone_tail: null` for a hit and a miss alike, so typing someone's id does not tell whether that person
+   is ours. Limits: 5 starts per id per hour (shared with the path below), 10 per id per day, 10 per client address per
+   hour. Everything after the start (challenge use, verify, session) is the same as below.
+1. `POST /login/start` with the national id and the mobile (the original path; still accepted). The database looks for an active `crm.customers` row with that
    national id (hmac) AND that mobile. Hit or miss, one `crm.client_login_challenges` row is written and the same answer
    comes back (`challenge_id`, `phone_tail` of the number typed, `expires_in_sec` 600); only on a hit the function sends a
    6-digit code to the mobile through Micropay (`type sms`, valid 10 minutes, 2 sends, 5 wrong tries, WebOTP line for
@@ -72,7 +79,7 @@ answers exactly like a hit, no "unknown customer".
 
 | Route | Body / header | 200 |
 |---|---|---|
-| `POST /login/start` | `{national_id, phone, turnstile_token?}` | `{challenge_id, phone_tail, expires_in_sec}` |
+| `POST /login/start` | `{national_id, phone?, turnstile_token?}` | `{challenge_id, phone_tail (null without phone), expires_in_sec}` |
 | `POST /login/verify` | `{challenge_id, code}` | `{token, expires_at, client: {first_name, last_name}}`; 400 `wrong_code` (+`tries_left`), `max_tries`, `expired` |
 | `GET /me` | Bearer | `{client: {first_name, last_name, agency_name}, data_as_of, summary: {products, categories: [{key, label, count}]}, session: {expires_at}}` |
 | `GET /portfolio` | Bearer | `{as_of, categories: [{key, label, products: [{id, type_code, type_label, company_label, policy_number_masked, source, status, active, plan?, balance?, premium?, premium_frequency?, coverage?, start?, end?, track?, ytd_return_pct?, fee_balance_pct?, fee_deposit_pct?, last_deposit?, covers?, cover_lines?, protects?, protects_unclear?, pension_cover?}]}]}` |
