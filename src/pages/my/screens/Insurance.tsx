@@ -3,13 +3,12 @@
 // the fund reports it, a managers' policy's covers). No recommendation and no promise of handling (owner 2026-11-27): one
 // action, a question to the agent.
 import { useEffect, useMemo, useRef } from "react";
-import { BrandIcon } from "@/components/brand/BrandIcon";
 import { CaError, CaLoading } from "@/components/sd/client";
 import type { CoverLine, PortfolioProduct } from "@/lib/client-area/api";
 import { MY_COPY as C } from "@/lib/client-area/copy";
 import { buildOverview, frequencyOf, INSURANCE_KEYS } from "@/lib/client-area/overview";
 import { useArea } from "../context";
-import { amountOf, CompanyMark, dateHe, plainPct, ProtRow, SecHead } from "../parts";
+import { amountOf, CompanyMark, dateHe, plainPct, SecHead } from "../parts";
 
 function Head({ p, hidden }: { p: PortfolioProduct; hidden: boolean }) {
   return (
@@ -61,38 +60,12 @@ export function Insurance() {
   const ov = useMemo(() => (portfolio.state === "ok" ? buildOverview(portfolio.data.categories, new Date()) : null), [portfolio]);
   const embedded = ov?.embedded ?? [];
   const shown = groups.length > 0 || embedded.length > 0;
-  const found = ov ? ov.protections.filter((p) => p.exists) : [];
-  const missing = ov ? ov.protections.filter((p) => !p.exists) : [];
 
   return (
     <div className="ma-stack">
       <div className="ma-greet">
         <h2 ref={heading} tabIndex={-1} className="ma-h1">{C.insurance.title}</h2>
       </div>
-      {ov && ov.hasData && ov.protections.length > 0 && (
-        <section className="ma-card" aria-labelledby="ma-cov-h">
-          <div className="ma-card-head"><h3 id="ma-cov-h" className="ma-h2">{C.insurance.statusTitle}</h3></div>
-          {found.length > 0 && (
-            <div className="ma-cov-grp">
-              <p className="ma-cov-k" id="ma-cov-found">{C.insurance.foundK}</p>
-              <ul className="ma-protl" aria-labelledby="ma-cov-found">{found.map((p) => <ProtRow key={p.key} p={p} />)}</ul>
-            </div>
-          )}
-          {missing.length > 0 && (
-            <div className="ma-cov-grp">
-              <p className="ma-cov-k" id="ma-cov-missing">{C.insurance.missingK}</p>
-              <ul className="ma-protl" aria-labelledby="ma-cov-missing">{missing.map((p) => <ProtRow key={p.key} p={p} />)}</ul>
-            </div>
-          )}
-          <details className="ma-legend-d">
-            <summary><BrandIcon name="search" size={16} />{C.insurance.legendTitle}<BrandIcon name="chevron-down" size={16} className="ma-acc-chev" /></summary>
-            <dl>
-              {C.insurance.legend.map(([term, text]) => <div key={term}><dt>{term}</dt><dd>{text}</dd></div>)}
-            </dl>
-          </details>
-          <p className="ma-fine">{C.home.protectionsNote}</p>
-        </section>
-      )}
       {ov && ov.policiesActive > 0 && (
         <section className="ma-card ma-sum" aria-label={C.insurance.title}>
           <p className="ma-big">{amountOf(ov.monthlyPremium, hidden)} <small>{C.insurance.per.month}</small>

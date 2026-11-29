@@ -33,17 +33,17 @@ export function ProtIcon({ k }: { k: ProtectionKey }) {
   return <span className={`ma-pi is-${k}`} aria-hidden="true"><I size={18} strokeWidth={1.75} /></span>;
 }
 
-/** One protection row: its icon and name; when a live product proves it, where it comes from and the company's logo;
- *  when not, the soft "not shown here" line (never "missing"). */
+/** One protection row: its icon on its own colour and its name; when a live product proves it, where it comes from and the
+ *  company's logo; when not, the soft "not shown here" line (never "missing"). */
 export function ProtRow({ p }: { p: Protection }) {
   return (
     <li className={p.exists ? "is-ok" : "is-off"}>
       <ProtIcon k={p.key} />
       <span className="ma-protl-t">
         <b>{C.protections[p.key]}</b>
-        {p.exists && <small>{C.home.from(`${p.from[0].type_label} · ${p.from[0].company_label}`, p.from.length - 1)}</small>}
+        <small>{p.exists ? C.home.from(`${p.from[0].type_label} · ${p.from[0].company_label}`, p.from.length - 1) : C.home.notShown}</small>
       </span>
-      {p.exists ? <CompanyMark label={p.from[0].company_label} /> : <span className="ma-pill">{C.home.notShown}</span>}
+      {p.exists && <CompanyMark label={p.from[0].company_label} />}
     </li>
   );
 }
