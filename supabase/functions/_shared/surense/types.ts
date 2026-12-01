@@ -80,6 +80,9 @@ export interface Customer {
   policiesProxySignDate?: string;
   policiesProxyExpiryDate?: string;
   lastE9100DataDate?: string;
+  /** the date of the customer's latest Har HaBituach load (live 2026-12-01: set on 87 of 256 customers); the pre-advice
+   *  portfolio attaches the Har HaBituach products only for this date (`hbValidityDate`) */
+  hbDataDate?: string;
   [personal: string]: unknown;
 }
 
