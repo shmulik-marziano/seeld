@@ -144,8 +144,21 @@ export const HANDLERS: Record<string, JobHandler> = {
       Object.assign(stats, { prodSnapshot: s.snapshotId ?? -1, prodProducts: s.products, prodBad: s.bad, month: t.productionMonth });
     }
     if (t.preAdvice) {
-      const s = await portfolio(d, { customerId: id, mode: "pre_advice", misparMislaka: t.preAdvice.misparMislaka, ...(t.preAdvice.validityDate ? { hbValidityDate: t.preAdvice.validityDate } : {}) });
-      Object.assign(stats, { preSnapshot: s.snapshotId ?? -1, preProducts: s.products, preBad: s.bad });
+      const { misparMislaka, hbValidityDate } = t.preAdvice;
+      try {
+        const s = await portfolio(d, {
+          customerId: id, mode: "pre_advice",
+          ...(misparMislaka ? { misparMislaka } : {}), ...(hbValidityDate ? { hbValidityDate } : {}),
+        });
+        Object.assign(stats, { preSnapshot: s.snapshotId ?? -1, preProducts: s.products, preBad: s.bad }, misparMislaka ? {} : { hbOnly: true });
+      } catch (e) {
+        // Har HaBituach only (no clearing-house request): whether Surense answers a pre-advice request without
+        // misparMislaka is not documented (2026-12-01). A permanent refusal is recorded in the job's stats and the job
+        // ends done (the production part, if any, is kept), so the first nightly run says which it is. Anything else
+        // (a transient failure, or any failure of a request that has misparMislaka) goes to the queue's handling as before.
+        if (misparMislaka || !(e instanceof SurenseError) || e.retryable || e.ambiguous || e.kind === "auth") throw e;
+        Object.assign(stats, { hbOnly: true, preRefused: safe(`surense_${e.status}_${e.code}`) });
+      }
     }
     return { result: "done", stats };
   },
