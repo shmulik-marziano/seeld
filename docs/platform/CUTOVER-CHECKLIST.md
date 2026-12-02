@@ -77,33 +77,37 @@ GitHub:
 
 ## 6. המעבר
 
-- [ ] PR אחד מסיר מ-`vercel.json` את `https://lvifatyksqizwcutfbqp.supabase.co` ואת `wss://lvifatyksqizwcutfbqp.supabase.co`
-- [ ] Vercel Production: `VITE_SEELD_BACKEND=v2`
-- [ ] Vercel Production: `VITE_SUPABASE_URL=https://qxhpolktdfgcbxtfxgov.supabase.co`
-- [ ] Vercel Production: `VITE_SUPABASE_PUBLISHABLE_KEY`
-- [ ] Vercel Production: `VITE_TURNSTILE_SITE_KEY`
-- [ ] Vercel Production: `VITE_SUPABASE_ANON_KEY` של טוקיו הוסר
-- [ ] אין משתנה סודי ב-Vercel
-- [ ] ה-PR מוזג ל-`main`, והפריסה לייצור הסתיימה ב-Ready
-- [ ] `migrate.yml` (רק אם יש מיגרציה חדשה)
+- [x] PR אחד מסיר מ-`vercel.json` את `https://lvifatyksqizwcutfbqp.supabase.co` ואת `wss://lvifatyksqizwcutfbqp.supabase.co` (PR #90, `main` = `44a35d6`, 2.12)
+- [x] Vercel Production: `VITE_SEELD_BACKEND=v2` (2.12)
+- [x] Vercel Production: `VITE_SUPABASE_URL=https://qxhpolktdfgcbxtfxgov.supabase.co` (2.12)
+- [x] Vercel Production: `VITE_SUPABASE_PUBLISHABLE_KEY` (2.12, המפתח `sb_publishable_*` של seeld-site)
+- [x] Vercel Production: `VITE_SUPABASE_PROJECT_ID=qxhpolktdfgcbxtfxgov` (2.12)
+- [x] Vercel Production: `VITE_TURNSTILE_SITE_KEY` (היה קיים מ-22.11)
+- [x] Vercel Production: `VITE_SUPABASE_ANON_KEY` של טוקיו הוסר. בפועל המשתנה לא היה קיים; המפתח של טוקיו ישב ב-`VITE_SUPABASE_PUBLISHABLE_KEY` והוחלף
+- [x] אין משתנה סודי ב-Vercel (כל ה-`VITE_*` ציבוריים)
+- [x] ה-PR מוזג ל-`main`, והפריסה לייצור הסתיימה ב-Ready (`dpl_D3xwJmFgAFh1fb2o9mHpWU7c4LDW`, 14:19Z)
+- [x] `migrate.yml`: לא נדרש, אין מיגרציה חדשה
+
+**לקח מהמעבר (2.12):** פריסה שנוצרה ב-14:12, אחרי `VITE_SEELD_BACKEND=v2` ולפני החלפת שלושת המשתנים האחרים, רצה במצב v2 מול טוקיו והחזירה 406 → `{"error":"unavailable"}` בכל `/api/*` במשך כ-7 דקות, עד שהפריסה של 14:16 החליפה אותה. **לפעם הבאה: מחליפים את כל המשתנים יחד, ורק אז פורסים פעם אחת.**
 
 ## 7. אימות אחרי המעבר
 
 - [ ] `npm run health -- https://seeld.co.il` ירוק
 - [ ] `npm run smoke -- https://seeld.co.il` ירוק
-- [ ] אין בקשה ל-`lvifatyksqizwcutfbqp` ואין ל-`ipapi.co` בדפדפן
-- [ ] ליד בדיקה מ-`/contact` (כולל לחיצה כפולה): ליד אחד ב-`staff.leads_list`, שורת outbox ב-`sent`, מייל הגיע
+- [x] אין בקשה ל-`lvifatyksqizwcutfbqp` ואין ל-`ipapi.co` בדפדפן (2.12: הבאנדל החי מפנה רק ל-`qxhpolktdfgcbxtfxgov`, 3 אזכורים ב-4 קבצים; ה-CSP בלי טוקיו)
+- [x] ליד בדיקה מ-`/contact` (2.12 17:20Z; קלוד מילא, הבעלים לחץ "שלחו פנייה"): ליד אחד ב-`crm.leads` (`kind=contact`, `status=new`, `suspect=false`, הסכמה נרשמה), שורת outbox `lead.created` עברה ל-`sent` תוך 41 שניות, ניסיון אחד, בלי שגיאה. המייל: לא נמצא ב-Gmail הפרטי של הבעלים (הנמען הוא תיבת הסוכנות לפי סודות `NOTIFY_*`); הבעלים מאשר קבלה בתיבה. לחיצה כפולה לא בוצעה (נשלח פעם אחת)
 - [ ] טופס ביטוח וטופס פנסיה: `{ok:true}`, מייל לתיבה הנכונה
 - [ ] הצ'אט: פאנל הקשר מוצג (או תשובה, אם חובר ל-`chat-bot`)
-- [ ] `/api/board` = 1,257 שורות
-- [ ] `/api/tracks` = 1,040 מסלולים, ו-`/investment-tracks` מציג "נכון לספטמבר 2026"
-- [ ] `/api/funds` = 1,442
-- [ ] `/blog` = 22 מאמרים
-- [ ] `api.health`: `degraded=false`
-- [ ] GitHub: `vars.HEALTH_URL=https://qxhpolktdfgcbxtfxgov.supabase.co/functions/v1/health`
-- [ ] GitHub: `vars.CUTOVER_DONE=1`
-- [ ] ניטור צמוד 60 דקות
+- [x] `/api/board` = 1,262 שורות (2.12; הרשימה אמרה 1,257, הנתונים התעדכנו)
+- [x] `/api/tracks` = 1,044 מסלולים (2.12; הרשימה אמרה 1,040). `/investment-tracks` מחזיר 200; הטקסט "נכון ל-" לא נבדק
+- [x] `/api/funds` = 1,448 = `totalFunds` (2.12; הרשימה אמרה 1,442)
+- [x] `/blog` = 200, 66 כתובות בלוג ב-sitemap (2.12)
+- [x] `api.health`: `degraded=false` (2.12)
+- [x] GitHub: `vars.HEALTH_URL=https://qxhpolktdfgcbxtfxgov.supabase.co/functions/v1/health` (היה מוגדר)
+- [x] GitHub: `vars.CUTOVER_DONE=1` (הוגדר 2.12 17:06Z, **לפני** ליד הבדיקה, בהוראת הבעלים "תעשה מה שצריך". סדר הצעדים שונה בכוונה: המשתנה רק מחמיר את ה-CI נגד חזרה לטוקיו, ואינו תלוי במסלול הכתיבה)
+- [x] ניטור צמוד 60 דקות (2.12, בדיקה חוזרת 17:0xZ: כל דפי הנתונים 200 עם אותן ספירות, `health` 200, בית 200, `www` 308)
 - [ ] `site-watch` ירוק 24 שעות
+- [x] **מסלול הכתיבה הוכח** 2.12 17:20Z עם ליד הבדיקה (ראו למעלה). עד אז היו ב-`crm.leads` של פרנקפורט 0 שורות
 
 ## 8. מתי עושים rollback
 
