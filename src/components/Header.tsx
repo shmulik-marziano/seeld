@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef, useCallback, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import { Link, useLocation } from "react-router-dom";
 import SeeIDLogo from "@/components/SeeIDLogo";
@@ -28,15 +28,14 @@ const mobileNavLinks = [
   { href: "/contact", label: "צור קשר" },
 ];
 
-const mobileSecondaryLinks = [
-  { href: CLIENT_ENTRY_ROUTE, label: "האזור האישי" },
-  { href: "/agents", label: "כניסה לסוכנים" },
-];
-
 const RowIcon = ({ link }: { link: ChromeLink }) =>
   link.icon ? (
     <img src={iconSrc(link.icon)} alt="" aria-hidden="true" width={30} height={30} className="sd-chrome-ico" draggable={false} />
   ) : null;
+
+// 29.11.2026 (owner): the phone menu takes over the whole screen and its rows come in one after another, like steps
+// (the same feel as the SEELD BOOKS menu). Each row's place in the order is a CSS variable; chrome.css turns it into a delay.
+const step = (i: number) => ({ "--i": i }) as CSSProperties;
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -287,9 +286,9 @@ const Header = () => {
               <motion.div
                 ref={drawerRef}
                 className="sd-chrome-drawer"
-                initial={{ x: "100%" }}
-                animate={{ x: 0 }}
-                exit={{ x: "100%" }}
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
                 transition={{ type: "tween", duration: reducedMotion ? 0 : 0.22, ease: "easeOut" }}
                 role="dialog"
                 aria-modal="true"
@@ -313,12 +312,12 @@ const Header = () => {
                 </div>
 
                 <nav className="sd-chrome-drawer-nav" aria-label="ניווט נייד">
-                  <Link to="/" aria-current={pathname === "/" ? "page" : undefined} className="sd-chrome-drawer-link" onClick={() => setIsMenuOpen(false)}>
+                  <Link to="/" aria-current={pathname === "/" ? "page" : undefined} className="sd-chrome-drawer-link sd-chrome-step" style={step(0)} onClick={() => setIsMenuOpen(false)}>
                     דף הבית
                   </Link>
 
-                  {hubs.map((hub) => (
-                    <div key={hub.id} className="sd-chrome-acc">
+                  {hubs.map((hub, i) => (
+                    <div key={hub.id} className="sd-chrome-acc sd-chrome-step" style={step(1 + i)}>
                       <button
                         type="button"
                         className="sd-chrome-drawer-link sd-chrome-acc-btn"
@@ -351,35 +350,25 @@ const Header = () => {
                     </div>
                   ))}
 
-                  {mobileNavLinks.slice(1).map((link) => (
+                  {mobileNavLinks.slice(1).map((link, i) => (
                     <Link
                       key={link.href}
                       to={link.href}
                       aria-current={isActive(link.href) ? "page" : undefined}
-                      className="sd-chrome-drawer-link"
+                      className="sd-chrome-drawer-link sd-chrome-step"
+                      style={step(1 + hubs.length + i)}
                       onClick={() => setIsMenuOpen(false)}
                     >
                       {link.label}
                     </Link>
                   ))}
 
-                  <div className="sd-chrome-drawer-sec">
-                    <p className="sd-chrome-sub-title">חשבון</p>
-                    {mobileSecondaryLinks.map((link) => (
-                      <Link key={link.href} to={link.href} onClick={() => setIsMenuOpen(false)}>{link.label}</Link>
-                    ))}
-                  </div>
-
-                  <div className="sd-chrome-drawer-foot">
+                  <div className="sd-chrome-drawer-foot sd-chrome-step" style={step(hubs.length + mobileNavLinks.length)}>
                     <div className="sd-chrome-quick-icons">
                       <ContactIcons tone="dark" onNavigate={() => setIsMenuOpen(false)} />
                     </div>
-                    <Link to="/contact" className="sd-chrome-cta sd-chrome-cta-block" onClick={() => setIsMenuOpen(false)}>
+                    <Link to="/contact" className="sd-chrome-ghost sd-chrome-cta-block" onClick={() => setIsMenuOpen(false)}>
                       צור קשר
-                    </Link>
-                    <Link to={CLIENT_ENTRY_ROUTE} className="sd-chrome-ghost sd-chrome-cta-block" onClick={() => setIsMenuOpen(false)}>
-                      <User size={18} strokeWidth={1.75} aria-hidden="true" />
-                      אזור אישי
                     </Link>
                     <button type="button" onClick={openChat} className="sd-chrome-chatlink" aria-label="פתיחת שיחה עם היועץ">
                       <i aria-hidden="true" />
@@ -390,6 +379,15 @@ const Header = () => {
                     </button>
                   </div>
                 </nav>
+
+                {/* 29.11.2026 (owner): the site speaks to clients, not to agents. The bottom of the menu is the clients'
+                    way in, always in view while the list above scrolls. */}
+                <div className="sd-chrome-drawer-bottom sd-chrome-step" style={step(hubs.length + mobileNavLinks.length + 1)}>
+                  <Link to={CLIENT_ENTRY_ROUTE} className="sd-chrome-cta sd-chrome-cta-block" onClick={() => setIsMenuOpen(false)}>
+                    <User size={18} strokeWidth={1.75} aria-hidden="true" />
+                    כניסה ללקוחות
+                  </Link>
+                </div>
               </motion.div>
             </div>
           )}

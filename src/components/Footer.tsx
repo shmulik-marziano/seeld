@@ -107,7 +107,6 @@ const Footer = () => {
                 </span>
               </li>
               <li><Link to={CLIENT_ENTRY_ROUTE} className="sd-chrome-foot-strong">לאזור האישי</Link></li>
-              <li><Link to="/agents">כניסה לסוכנים</Link></li>
             </ul>
             <ul className="sd-chrome-foot-social" aria-label="רשתות חברתיות">
               {SOCIAL_LINKS.map((s) => {

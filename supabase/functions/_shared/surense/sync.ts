@@ -355,25 +355,39 @@ export function historyMonth(h: PortfolioHistoryEntry | null | undefined): strin
 export interface PortfolioTargets {
   /** latest production month ("YYYY-MM"), null when the customer has no production entry */
   productionMonth: string | null;
-  /** latest pre-advice (clearing-house) snapshot: its request number and validity date; null when there is none */
-  preAdvice: { misparMislaka: string; validityDate: string | null } | null;
+  /** the pre-advice picture: the latest clearing-house request number (null when the customer has none) and the date the
+   *  Har HaBituach products are asked for (null when there is no date to ask with); null when neither exists */
+  preAdvice: { misparMislaka: string | null; hbValidityDate: string | null } | null;
 }
 
-/** What can be pulled for a customer, from GET /customers/{id}/portfolio/history. Verified live 2026-11-23: a production
- *  request needs `month` ("The month must be provided"), a pre-advice request needs `misparMislaka`; the same customer
- *  usually has both (production = the agency's own book incl. insurance policies, pre-advice = the full clearing-house
- *  picture), so the pull takes both and the product table keeps one row per product id. */
+/** "YYYY-MM-DD" of a date or date-time string; null for anything else */
+const isoDay = (v: unknown): string | null => (typeof v === "string" && /^\d{4}-\d{2}-\d{2}/.test(v) ? v.slice(0, 10) : null);
+
+/** What can be pulled for a customer, from GET /customers/{id}/portfolio/history and the customer record. Verified live
+ *  2026-11-23: a production request needs `month` ("The month must be provided"); a pre-advice request is built from
+ *  `misparMislaka`. The same customer usually has both (production = the agency's own book, pre-advice = the full
+ *  clearing-house and Har HaBituach picture), so the pull takes both and the product table keeps one row per product id.
+ *
+ *  2026-12-01: `hbValidityDate` is the date of the customer's Har HaBituach load (`hbDataDate` on the customer record), not
+ *  the clearing-house snapshot's date. Sending the clearing-house date (as before) brought back no Har HaBituach products
+ *  for 83 of the 87 customers who have them: only 41 of 663 stored pre-advice answers carried an `hbValidityDate`, all of
+ *  them for the 6 customers whose two dates happened to match. A customer with Har HaBituach data and no clearing-house
+ *  request (19 that day) is asked too, with the date alone; the clearing-house date stays the fallback when the record
+ *  has no Har HaBituach date (the behaviour that already worked for the clearing-house products). */
 export async function portfolioTargets(d: SyncDeps, customerId: string): Promise<PortfolioTargets> {
-  const hist = await d.api.customers.portfolioHistory(customerId);
+  const [hist, customer] = await Promise.all([d.api.customers.portfolioHistory(customerId), d.api.customers.get(customerId)]);
   const entries = Array.isArray(hist) ? hist.filter((h): h is PortfolioHistoryEntry => !!h && typeof h === "object") : [];
   const months = entries.filter((h) => h.production === true).map(historyMonth).filter((m): m is string => !!m).sort();
   const pre = entries
     .filter((h) => h.production !== true && typeof h.misparMislaka === "string" && /^[A-Za-z0-9_-]{1,64}$/.test(h.misparMislaka))
     .sort((a, b) => String(a.validityDate ?? "").localeCompare(String(b.validityDate ?? "")))
     .pop();
+  const hbValidityDate = isoDay(customer?.hbDataDate) ?? (pre ? isoDay(pre.validityDate) : null);
   return {
     productionMonth: months.length ? months[months.length - 1] : null,
-    preAdvice: pre ? { misparMislaka: pre.misparMislaka as string, validityDate: typeof pre.validityDate === "string" && /^\d{4}-\d{2}-\d{2}/.test(pre.validityDate) ? pre.validityDate.slice(0, 10) : null } : null,
+    preAdvice: pre || isoDay(customer?.hbDataDate)
+      ? { misparMislaka: pre ? (pre.misparMislaka as string) : null, hbValidityDate }
+      : null,
   };
 }
 

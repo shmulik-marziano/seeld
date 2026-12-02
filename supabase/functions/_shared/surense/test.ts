@@ -518,9 +518,11 @@ Deno.test("jobs: portfolio_pull stores the production snapshot and its product r
     { production: true, source: 1, validityDate: "2026-09-30", validityMonth: "2026-09" },
     { production: true, source: 1, validityDate: "2026-10-31", validityMonth: "2026-10" },
   ];
+  // the customer record has no Har HaBituach date here: the clearing-house snapshot's date stays the fallback
   const { d, rpc, f } = syncSetup((url) =>
     url.endsWith(`/customers/${CID}/portfolio/history`) ? json(HISTORY)
-      : url.endsWith(`/customers/${CID}/portfolio`) ? json(PORTFOLIO_BODY) : json({}, 404),
+      : url.endsWith(`/customers/${CID}/portfolio`) ? json(PORTFOLIO_BODY)
+      : url.endsWith(`/customers/${CID}`) ? json({ id: CID }) : json({}, 404),
     (fn) => (fn === "surense_portfolio_store" ? { snapshot_id: 77, products: 1 } : null));
   const job: JobRow = { id: 3, kind: "surense.portfolio_pull", params: { customer_id: CID.toUpperCase() }, event_id: null, event_type: null, payload: null, attempts: 1 };
   const out = await runJob(d, job, Date.now() + 60_000);
@@ -535,10 +537,12 @@ Deno.test("jobs: portfolio_pull stores the production snapshot and its product r
   const modes = rpc.calls.filter((c) => c.fn === "surense_portfolio_store").map((c) => c.args.p_mode);
   assert.deepEqual(modes, ["production", "pre_advice"]);
   // nothing in the history: skipped without a portfolio call; production only: one call
-  const none = syncSetup((url) => url.endsWith("/portfolio/history") ? json([{ production: false, validityDate: "2026-11-02" }]) : json({}, 404));
+  const none = syncSetup((url) => url.endsWith("/portfolio/history") ? json([{ production: false, validityDate: "2026-11-02" }])
+    : url.endsWith(`/customers/${CID}`) ? json({ id: CID }) : json({}, 404));
   assert.deepEqual(await runJob(none.d, job, Date.now() + 60_000), { result: "skipped", code: "no_portfolio_data" });
   assert.ok(!none.f.calls.some((c) => c.url.endsWith(`/${CID}/portfolio`)), "no portfolio call without a target");
-  const prodOnly = syncSetup((url) => url.endsWith("/portfolio/history") ? json([{ production: true, validityMonth: "2026-07" }]) : url.endsWith(`/${CID}/portfolio`) ? json(PORTFOLIO_BODY) : json({}, 404),
+  const prodOnly = syncSetup((url) => url.endsWith("/portfolio/history") ? json([{ production: true, validityMonth: "2026-07" }]) : url.endsWith(`/${CID}/portfolio`) ? json(PORTFOLIO_BODY)
+    : url.endsWith(`/customers/${CID}`) ? json({ id: CID }) : json({}, 404),
     (fn) => (fn === "surense_portfolio_store" ? { snapshot_id: 78, products: 1 } : null));
   const po = await runJob(prodOnly.d, job, Date.now() + 60_000);
   assert.deepEqual(po.stats, { prodSnapshot: 78, prodProducts: 1, prodBad: 1, month: "2026-07" });
@@ -550,6 +554,42 @@ Deno.test("jobs: portfolio_pull stores the production snapshot and its product r
   const gone = syncSetup((url) => url.endsWith("/portfolio/history") ? json(HISTORY) : json({ statusCode: 400, errors: [{ code: 40000, message: "zz no access" }] }, 400));
   const g = await runJob(gone.d, job, Date.now() + 60_000);
   assert.deepEqual([g.result, g.code], ["skipped", "surense_400_40000"], "no such customer: skipped, never retried");
+});
+
+// 2026-12-01: the Har HaBituach products come back only for the customer's own Har HaBituach load date (hbDataDate on the
+// record); the clearing-house date brought them back for 6 of 87 customers. A customer with Har HaBituach only is asked too.
+Deno.test("jobs: portfolio_pull asks the pre-advice picture with the customer's Har HaBituach date; Har HaBituach only is asked too", async () => {
+  const job: JobRow = { id: 4, kind: "surense.portfolio_pull", params: { customer_id: CID }, event_id: null, event_type: null, payload: null, attempts: 1 };
+  const store = (fn: string) => (fn === "surense_portfolio_store" ? { snapshot_id: 90, products: 1 } : null);
+  const preBodies = (f: { calls: { url: string; body: string }[] }) =>
+    f.calls.filter((c) => c.url.endsWith(`/${CID}/portfolio`)).map((c) => JSON.parse(c.body)).filter((b) => b.mode === 1);
+  // both: the clearing-house request number with the record's Har HaBituach date (a date-time is cut to the day)
+  const both = syncSetup((url) => url.endsWith("/portfolio/history") ? json([{ production: false, misparMislaka: "m-2", validityDate: "2026-10-05" }])
+    : url.endsWith(`/${CID}/portfolio`) ? json(PORTFOLIO_BODY)
+    : url.endsWith(`/customers/${CID}`) ? json({ id: CID, hbDataDate: "2026-11-26T00:00:00" }) : json({}, 404), store);
+  const b = await runJob(both.d, job, Date.now() + 60_000);
+  assert.deepEqual(b, { result: "done", stats: { preSnapshot: 90, preProducts: 1, preBad: 1 } });
+  assert.deepEqual(preBodies(both.f), [{ mode: 1, misparMislaka: "m-2", hbValidityDate: "2026-11-26" }]);
+  // Har HaBituach only: no clearing-house entry in the history, the date alone
+  const hbOnly = syncSetup((url) => url.endsWith("/portfolio/history") ? json([])
+    : url.endsWith(`/${CID}/portfolio`) ? json(PORTFOLIO_BODY)
+    : url.endsWith(`/customers/${CID}`) ? json({ id: CID, hbDataDate: "2026-11-26" }) : json({}, 404), store);
+  const h = await runJob(hbOnly.d, job, Date.now() + 60_000);
+  assert.deepEqual(h, { result: "done", stats: { preSnapshot: 90, preProducts: 1, preBad: 1, hbOnly: true } });
+  assert.deepEqual(preBodies(hbOnly.f), [{ mode: 1, hbValidityDate: "2026-11-26" }]);
+  // Surense refuses the date alone (undocumented): recorded in the stats, the job ends done, nothing retried
+  const refused = syncSetup((url, body) => url.endsWith("/portfolio/history") ? json([{ production: true, validityMonth: "2026-10" }])
+    : url.endsWith(`/${CID}/portfolio`) ? (JSON.parse(body).mode === 1 ? json({ statusCode: 400, errors: [{ code: 40001, message: "zz" }] }, 400) : json(PORTFOLIO_BODY))
+    : url.endsWith(`/customers/${CID}`) ? json({ id: CID, hbDataDate: "2026-11-26" }) : json({}, 404), store);
+  const r = await runJob(refused.d, job, Date.now() + 60_000);
+  assert.equal(r.result, "done");
+  assert.deepEqual(r.stats, { prodSnapshot: 90, prodProducts: 1, prodBad: 1, month: "2026-10", hbOnly: true, preRefused: "surense_400_40001" });
+  // a refusal of a request that has the clearing-house number is not swallowed: the queue's handling as before
+  const mislakaRefused = syncSetup((url) => url.endsWith("/portfolio/history") ? json([{ production: false, misparMislaka: "m-3", validityDate: "2026-10-05" }])
+    : url.endsWith(`/${CID}/portfolio`) ? json({ statusCode: 400, errors: [{ code: 40001, message: "zz" }] }, 400)
+    : url.endsWith(`/customers/${CID}`) ? json({ id: CID, hbDataDate: "2026-11-26" }) : json({}, 404), store);
+  const m = await runJob(mislakaRefused.d, job, Date.now() + 60_000);
+  assert.deepEqual([m.result, m.code], ["skipped", "surense_400_40001"]);
 });
 
 Deno.test("jobs: portfolio_sweep queues one pull per due customer (dedupe per customer) and hands over when cut", async () => {

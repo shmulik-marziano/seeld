@@ -164,16 +164,21 @@ const cspCheck = join(here, "check-csp-bundle.mjs");
 const realVercel = readFileSync(join(root, "vercel.json"), "utf8");
 const TOKYO_JS = 'const u="https://lvifatyksqizwcutfbqp.supabase.co";';
 const SITE_JS = 'const u="https://qxhpolktdfgcbxtfxgov.supabase.co";';
+// Both fixtures derive from the real vercel.json, so the cases hold before and after the cutover PR.
 const noTokyo = realVercel.replace(/ (https|wss):\/\/lvifatyksqizwcutfbqp\.supabase\.co/g, "");
+const withTokyo = noTokyo.replace(
+  "connect-src 'self'",
+  "connect-src 'self' https://lvifatyksqizwcutfbqp.supabase.co wss://lvifatyksqizwcutfbqp.supabase.co",
+);
 const cspCases = [
-  ["today: Tokyo bundle + CSP with Tokyo", realVercel, TOKYO_JS, {}, true],
+  ["before cutover: Tokyo bundle + CSP with Tokyo", withTokyo, TOKYO_JS, {}, true],
   ["after cutover: seeld-site bundle + CSP without Tokyo", noTokyo, SITE_JS, {}, true],
   ["after cutover with CUTOVER_DONE=1", noTokyo, SITE_JS, { CUTOVER_DONE: "1" }, true],
-  ["bundle moved off Tokyo but CSP still lists Tokyo", realVercel, SITE_JS, {}, false],
+  ["bundle moved off Tokyo but CSP still lists Tokyo", withTokyo, SITE_JS, {}, false],
   ["CSP drops Tokyo while the bundle still calls it", noTokyo, TOKYO_JS, {}, false],
-  ["CUTOVER_DONE=1 with Tokyo still in the CSP", realVercel, TOKYO_JS, { CUTOVER_DONE: "1" }, false],
-  ["ipapi.co back in the CSP", realVercel.replace("connect-src 'self'", "connect-src 'self' https://ipapi.co"), TOKYO_JS, {}, false],
-  ["bundle with no Supabase URL", realVercel, "console.log(1);", {}, false],
+  ["CUTOVER_DONE=1 with Tokyo still in the CSP", withTokyo, TOKYO_JS, { CUTOVER_DONE: "1" }, false],
+  ["ipapi.co back in the CSP", noTokyo.replace("connect-src 'self'", "connect-src 'self' https://ipapi.co"), SITE_JS, {}, false],
+  ["bundle with no Supabase URL", noTokyo, "console.log(1);", {}, false],
 ];
 cspCases.forEach(([name, vj, js, env, wantPass], i) => {
   const d = join(tmp, `csp${i}`);
@@ -186,7 +191,7 @@ cspCases.forEach(([name, vj, js, env, wantPass], i) => {
   });
   expect(`csp: ${name}`, r, wantPass);
 });
-if (noTokyo === realVercel || /lvifatyksqizwcutfbqp/.test(noTokyo)) { failures++; console.log("BAD  csp fixture did not remove Tokyo"); }
+if (withTokyo === noTokyo || /lvifatyksqizwcutfbqp/.test(noTokyo)) { failures++; console.log("BAD  csp fixtures: Tokyo not removed or not re-added"); }
 
 // ---- check-migration-history fixtures (migrate.yml preflight) ----
 const hist = join(here, "check-migration-history.mjs");
