@@ -1,15 +1,15 @@
 # רשימת סימון: מעבר האתר לפרויקט seeld-site
 
-מעודכן: 19.11.2026. הסדר וההסברים: `docs/platform/RUNBOOK.md` סעיף ה. פעולות הבעלים: `docs/platform/OWNER-STEPS.md`.
+מעודכן: 2.12.2026. הסדר וההסברים: `docs/platform/RUNBOOK.md` סעיף ה. פעולות הבעלים: `docs/platform/OWNER-STEPS.md`.
 מסמנים פריט רק אחרי שנבדק בפועל. פריט שסומן כבר מופיע עם [x].
 
 ## 1. תנאים מוקדמים: החלטות
 
-- [ ] הבעלים אישר שדף המסלולים יציג 1,040 מסלולים פעילים במקום 571.
-- [ ] הבעלים החליט על תיבת סכמה בטפסים (כל טופס, או רק טופס הפרישה כמו היום).
-- [ ] הבעלים החליט על תוכן מייל הליד לצוות: קישור בלבד, או `api.lead_notify_details` עם `NOTIFY_INCLUDE_PII=true`.
-- [ ] הבעלים החליט אם לידים מקבלים מייל אישור.
-- [ ] הבעלים אישר שקרא את גילוי אירוע הפרטיות (`DATA-MIGRATION.md` סעיף 2א). לא חוסם טכנית, אבל נסגר לפני ה-cutover.
+- [x] הבעלים אישר שדף המסלולים יציג 1,040 מסלולים פעילים במקום 571. (2.12: אושר. נכון ל-2.12 יש 1,044 מסלולים פעילים.)
+- [x] הבעלים החליט על תיבת סכמה בטפסים (כל טופס, או רק טופס הפרישה כמו היום). (2.12: כמו היום, רק טופס הפרישה.)
+- [x] הבעלים החליט על תוכן מייל הליד לצוות: קישור בלבד, או `api.lead_notify_details` עם `NOTIFY_INCLUDE_PII=true`. (2.12: קישור בלבד. `NOTIFY_INCLUDE_PII` לא מוגדר, וזו ברירת המחדל.)
+- [x] הבעלים החליט אם לידים מקבלים מייל אישור. (2.12: לא, בשלב הזה.)
+- [x] הבעלים אישר שקרא את גילוי אירוע הפרטיות (`DATA-MIGRATION.md` סעיף 2א). לא חוסם טכנית, אבל נסגר לפני ה-cutover. (2.12: קרא, והחליט למחוק את התמליל המקומי של סשן ההעתקה.)
 
 ## 2. סודות קיימים (שמות בלבד)
 
@@ -31,13 +31,13 @@ Supabase seeld-site, Vault:
 - [ ] עותקי נאמנות offline של `pii_enc_key` ו-`national_id_hmac_key`
 
 Vercel, Production (מוכנים לשלב 6, עוד לא מופעלים):
-- [ ] `VITE_SUPABASE_PUBLISHABLE_KEY` של seeld-site בהישג יד
-- [ ] `VITE_TURNSTILE_SITE_KEY`
+- [x] `VITE_SUPABASE_PUBLISHABLE_KEY` של seeld-site בהישג יד (אותו ערך שכבר נמצא ב-`VITE_SITE_SUPABASE_PUBLISHABLE_KEY`)
+- [x] `VITE_TURNSTILE_SITE_KEY`
 
 GitHub:
-- [ ] `vars.SMOKE_SUPABASE_PUBLISHABLE_KEY`
-- [ ] `secrets.VERCEL_AUTOMATION_BYPASS_SECRET`
-- [ ] Environment `production` עם `SUPABASE_DB_URL`, ו-`vars.PROD_MIGRATORS`
+- [x] `vars.SMOKE_SUPABASE_PUBLISHABLE_KEY` (2.12; גם בנייה ה-v2 ב-CI משתמשת בו)
+- [ ] `secrets.VERCEL_AUTOMATION_BYPASS_SECRET`: לא נדרש. Preview כבוי לפי כלל העלויות, והבעלים ויתר על `preview-smoke` (סעיף 4).
+- [x] Environment `production` עם `SUPABASE_DB_URL`, ו-`vars.PROD_MIGRATORS`
 
 ## 3. backend פועל
 
@@ -47,19 +47,19 @@ GitHub:
 - [x] פונקציות פרוסות: `lead-intake`, `notify-worker`, `chat-bot`, `health`, `fetch-cma-data`, `staff-invite`
 - [ ] SMTP של Resend ב-Auth, ודומיין השולח מאומת ב-Resend
 - [ ] CAPTCHA של Auth = Turnstile
-- [ ] `edge_cron_enabled=true`
-- [ ] `ops.job_runs` מראה `notify-worker` עם `ok=true` ו-`finished_at`
-- [ ] `select status, count(*) from ops.outbox group by status;` בלי `pending` ישנים ובלי `dead`
-- [ ] `api.health` מחזיר `degraded=false`
+- [x] `edge_cron_enabled=true` (2.12)
+- [x] `ops.job_runs` מראה `notify-worker` עם `ok=true` ו-`finished_at` (2.12)
+- [x] `select status, count(*) from ops.outbox group by status;` בלי `pending` ישנים ובלי `dead` (2.12: `sent` 112 ותו לא)
+- [x] `api.health` מחזיר `degraded=false` (2.12)
 - [ ] `GET /functions/v1/health` עם `x-cron-secret` מראה שכל שמות הסודות מסעיף 2 מוגדרים
-- [ ] ריצה ידנית אחת של `fetch-cma-data` הסתיימה ב-`ok=true`
+- [x] ריצה של `fetch-cma-data` הסתיימה ב-`ok=true` (ריצה מתוזמנת, 29.11)
 
 ## 4. שערים ירוקים
 
 - [x] `ci-ok` ירוק על `main`
-- [ ] הגנת ענף על `main` דורשת `ci-ok`
+- [x] הגנת ענף על `main` דורשת `ci-ok` (כלל `28297038`)
 - [ ] PR ה-cutover: `ci-ok` ירוק (כולל `scripts/ci/check-csp-bundle.mjs`)
-- [ ] `preview-smoke` ירוק על Preview של PR ה-cutover:
+- [ ] `preview-smoke` ירוק על Preview של PR ה-cutover. 2.12: הבעלים ויתר על השער הזה, כי Preview כבוי לפי כלל העלויות. האימות נעשה ישר בייצור, עם Instant Rollback מוכן. במקומו נבדק ב-2.12 מול seeld-site עם המפתח הציבורי: `cma_board` 1,262, `investment_tracks` 1,044, `cma_funds_latest` 1,448, `blog_posts` 22. preflight של CORS ל-`lead-intake` מ-`https://seeld.co.il` מחזיר 204. בנייה במצב v2 בלי אף אזכור של טוקיו, ו-`check-csp-bundle` עובר גם עם `CUTOVER_DONE=1`.
   - [ ] אורך `/api/funds` = `totalFunds` של `/api/fund-status` (1,442)
   - [ ] אף רשימה לא עוצרת בדיוק על 200 או 1,000
   - [ ] `/api/tracks` ו-`/api/board` מחזירים יותר מ-200 שורות

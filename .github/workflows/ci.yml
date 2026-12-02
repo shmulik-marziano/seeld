@@ -55,12 +55,17 @@ jobs:
       - name: Install browser for prerender
         run: npx playwright install --with-deps chromium
 
-      # VITE_* are deliberately NOT set here: the site keeps its built-in (Tokyo) defaults until the cutover.
-      # An empty repository variable would override them with "" and break the build.
+      # Cutover (CUTOVER-CHECKLIST §6): CI builds the same v2 bundle as Production, so the CSP gate below checks
+      # the bundle that will ship. The publishable key is public (it ships in the client bundle); an empty
+      # repository variable fails the v2 prerender loudly instead of falling back to Tokyo.
       - name: Build with strict prerender (writes dist/health.json)
         run: npm run build:seo
         env:
           PRERENDER_STRICT: "1"
+          VITE_SEELD_BACKEND: v2
+          VITE_SUPABASE_URL: https://qxhpolktdfgcbxtfxgov.supabase.co
+          VITE_SUPABASE_PROJECT_ID: qxhpolktdfgcbxtfxgov
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.SMOKE_SUPABASE_PUBLISHABLE_KEY }}
 
       - name: AEO check
         run: npm run check:aeo
