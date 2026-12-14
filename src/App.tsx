@@ -273,6 +273,7 @@ const DisabilityInsurance = lazy(() => import("@/pages/insurance/DisabilityInsur
 const ForeignWorkersInsurance = lazy(() => import("@/pages/insurance/ForeignWorkersInsurance"));
 const NursingInsurance = lazy(() => import("@/pages/insurance/NursingInsurance"));
 const NursingClalitInsurance = lazy(() => import("@/pages/insurance/NursingClalitInsurance"));
+const InsuranceReview = lazy(() => import("@/pages/insurance/InsuranceReview"));
 
 // Savings pages (lazy)
 const PensionFunds = lazy(() => import("@/pages/savings/PensionFunds"));
@@ -432,6 +433,7 @@ const App = () => (
                 <Route path="/insurance/foreign-workers" element={<ForeignWorkersInsurance />} />
                 <Route path="/insurance/nursing" element={<NursingInsurance />} />
                 <Route path="/insurance/nursing-clalit" element={<NursingClalitInsurance />} />
+                <Route path="/insurance/review" element={<InsuranceReview />} />
 
                 {/* Savings */}
                 <Route path="/savings/pension-funds" element={<PensionFunds />} />

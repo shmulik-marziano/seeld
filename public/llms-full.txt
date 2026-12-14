@@ -25,6 +25,13 @@
 
 ## ביטוח
 
+### בדיקת תיק ביטוחים
+
+- כתובת: https://seeld.co.il/insurance/review
+- תיאור: בדיקת תיק ביטוחים: עוברים על הפוליסות הקיימות, בודקים מה כל אחת מכסה, איפה יש חפיפה ומה אולי חסר, ומסבירים את המשמעות לפני כל החלטה. שיחת היכרות בלי התחייבות.
+- תקציר: 
+- עמודים קשורים: [כל סוגי הביטוח](https://seeld.co.il/insurances), [ביטוח בריאות פרטי](https://seeld.co.il/insurance/health), [ביטוח חיים](https://seeld.co.il/insurance/life), [אפיון צרכים](https://seeld.co.il/portfolio-review)
+
 ### ביטוח בריאות, חיים וסיעוד
 
 - כתובת: https://seeld.co.il/wellness

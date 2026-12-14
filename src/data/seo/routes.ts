@@ -59,6 +59,12 @@ export const ROUTES: RouteEntry[] = [
     related: ["/rights-extraction", "/insurances", "/savings", "/contact"],
   }),
   r({
+    path: "/insurance/review", kind: "service", group: "insurance", changefreq: "monthly", priority: 0.8, parent: "/insurances",
+    title: "בדיקת תיק ביטוחים | מה מכסה כל פוליסה, איפה יש חפיפה ומה חסר | SEELD",
+    description: "בדיקת תיק ביטוחים: עוברים על הפוליסות הקיימות, בודקים מה כל אחת מכסה, איפה יש חפיפה ומה אולי חסר, ומסבירים את המשמעות לפני כל החלטה. שיחת היכרות בלי התחייבות.",
+    related: ["/insurances", "/insurance/health", "/insurance/life", "/portfolio-review"],
+  }),
+  r({
     path: "/report", kind: "service", group: "about", changefreq: "monthly", priority: 0.7,
     title: "הפקת דוח אישי | קבצי מסלקה והר הביטוח בדוח מידע אחד | SEELD",
     description: "הפקת דוח אישי: מעלים קובץ מסלקה וקובץ הר הביטוח, והמידע מסודר בדוח אחד בעיצוב שילד. דוח מידע, לא ייעוץ. התהליך בהכנה.",
