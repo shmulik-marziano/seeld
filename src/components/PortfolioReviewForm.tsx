@@ -1,4 +1,4 @@
-import { CONTACTS, telHref } from "@/lib/contacts";
+import { CONTACTS, telHref, type ContactDept } from "@/lib/contacts";
 import { useState } from "react";
 import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
@@ -47,9 +47,29 @@ interface Props {
   idPrefix?: string;
   /** Where the lead came from; goes into the message for the agency */
   source?: string;
+  /** Lead kind; "insurance" routes the notification to the insurance desk. Default: portfolio_review. */
+  kind?: "portfolio_review" | "insurance";
+  /** Fixed topic. When set, the subject select is hidden and this topic is sent. */
+  fixedTopic?: string;
+  /** Which desk's phone the form shows. Default: general. */
+  desk?: ContactDept;
+  /** Submit button text. */
+  submitLabel?: string;
+  /** Text shown after a successful send. */
+  successNext?: string;
 }
 
-export const PortfolioReviewForm = ({ className = "", idPrefix = "lead", source = "אפיון צרכים" }: Props) => {
+export const PortfolioReviewForm = ({
+  className = "",
+  idPrefix = "lead",
+  source = "אפיון צרכים",
+  kind = "portfolio_review",
+  fixedTopic,
+  desk = "general",
+  submitLabel = "שלחו ונתחיל בבדיקה",
+  successNext = "נחזור אליכם ביום העסקים הבא לתיאום הבדיקה.",
+}: Props) => {
+  const phoneContact = CONTACTS[desk];
   const [form, setForm] = useState({ name: "", phone: "", subject: "" });
   const [errors, setErrors] = useState<{ name?: string; phone?: string }>({});
   const [submitting, setSubmitting] = useState(false);
@@ -67,10 +87,10 @@ export const PortfolioReviewForm = ({ className = "", idPrefix = "lead", source 
     setSubmitting(true);
     if (IS_V2) {
       const result = await intake.submit({
-        kind: "portfolio_review",
+        kind,
         name: form.name,
         phone: form.phone,
-        topic: form.subject || "אפיון צרכים",
+        topic: fixedTopic ?? (form.subject || "אפיון צרכים"),
         message: `[${source}]`,
         consent: true,
         sourcePage: typeof window !== "undefined" ? window.location.pathname : "/portfolio-review",
@@ -110,14 +130,14 @@ export const PortfolioReviewForm = ({ className = "", idPrefix = "lead", source 
       setSent(true);
       setForm({ name: "", phone: "", subject: "" });
     } catch {
-      toast.error(`השליחה לא עברה. נסו שוב, או חייגו ${CONTACTS.general.phone}.`);
+      toast.error(`השליחה לא עברה. נסו שוב, או חייגו ${phoneContact.phone}.`);
     } finally {
       setSubmitting(false);
     }
   };
 
   if (sent) {
-    return <FormSuccess className={className} next="נחזור אליכם ביום העסקים הבא לתיאום הבדיקה." onReset={() => setSent(false)} />;
+    return <FormSuccess className={className} next={successNext} onReset={() => setSent(false)} />;
   }
 
   const id = (s: string) => `${idPrefix}-${s}`;
@@ -155,7 +175,7 @@ export const PortfolioReviewForm = ({ className = "", idPrefix = "lead", source 
           />
           <FieldError id={id("phone-err")}>{errors.phone}</FieldError>
         </div>
-        <div className="sm:col-span-2">
+        {!fixedTopic && <div className="sm:col-span-2">
           <FieldLabel htmlFor={id("subject")}>במה נתחיל?</FieldLabel>
           <select
             id={id("subject")}
@@ -168,23 +188,23 @@ export const PortfolioReviewForm = ({ className = "", idPrefix = "lead", source 
               <option key={s} value={s}>{s}</option>
             ))}
           </select>
-        </div>
+        </div>}
       </div>
       {IS_V2 && intake.guard}
       {/* Phone: the button spans the form like the fields above it */}
       <div className="mt-6 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-4 sm:gap-5">
         <button type="submit" disabled={submitting} className="btn-primary w-full sm:w-auto sm:min-w-[200px]">
-          {submitting ? <Loader2 className="w-5 h-5 animate-spin" aria-hidden="true" /> : "שלחו ונתחיל בבדיקה"}
+          {submitting ? <Loader2 className="w-5 h-5 animate-spin" aria-hidden="true" /> : submitLabel}
         </button>
         <span className="text-[15px]" style={{ color: MUTED }}>
           או חייגו{" "}
           <a
-            href={telHref(CONTACTS.general)}
+            href={telHref(phoneContact)}
             className="inline-flex min-h-[44px] items-center font-bold border-b border-[#203957]/30 hover:border-[#203957] transition-colors tabular-nums whitespace-nowrap"
             style={{ color: GREEN }}
             dir="ltr"
           >
-            {CONTACTS.general.phone}
+            {phoneContact.phone}
           </a>
         </span>
       </div>
