@@ -26,4 +26,13 @@ describe("standalone comparison tool", () => {
     expect(html).not.toMatch(/רישיו?ן\s+\d{4,}/);
     expect(html).toContain('id="touchSlider"');
   });
+  it("pairs providers with the official track IDs and uses a neutral date label", () => {
+    const html = read("public/calculator/index.html");
+    expect(html).toContain('id="dataSource">נתונים עד 11/2026');
+    expect(html).toContain('data-track-id="${f.id}"');
+    expect(html).toContain("trackKeys(selected())");
+    expect(html).toContain("שם ומספר המסלול");
+    expect(html).not.toMatch(/(?:גמל|פנסיה)[־ -]*נט/);
+    expect(read("src/pages/Calculators.tsx")).not.toMatch(/(?:גמל|פנסיה)[־ -]*נט/);
+  });
 });
