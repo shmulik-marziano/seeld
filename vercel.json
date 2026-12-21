@@ -38,6 +38,7 @@
     }
   ],
   "rewrites": [
+    { "source": "/calculator", "destination": "/calculator/index.html" },
     { "source": "/assets/:path*", "destination": "/api/asset-miss" },
     { "source": "/app/:path*", "destination": "/_shell.html" },
     { "source": "/report/start", "destination": "/_shell.html" },

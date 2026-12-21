@@ -55,6 +55,19 @@ const Calculators = () => {
 
         <SdBand tone="cream" id="tools" className="!pt-8 sm:!pt-12">
           <div className="sd-wrap">
+            <a
+              href="/calculator"
+              className="mb-6 flex flex-col gap-4 rounded-3xl px-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
+              style={{ backgroundColor: "#e5def1", color: "#302e49", textDecoration: "none" }}
+            >
+              <span>
+                <strong className="block text-xl font-bold sm:text-2xl">השוואת קופות ודמי ניהול</strong>
+                <span className="mt-1 block text-base">בחרו חברות ומסלול, השוו תשואות מגמלנט ובדקו איך דמי הניהול ישפיעו על החיסכון שלכם.</span>
+              </span>
+              <span className="inline-flex min-h-[46px] shrink-0 items-center justify-center gap-3 rounded-2xl px-5 py-3 font-bold" style={{ backgroundColor: "#60598b", color: "#fff" }}>
+                למחשבון ההשוואה <span aria-hidden="true">←</span>
+              </span>
+            </a>
             <div className="sd-pub-panel">
               <Tabs defaultValue="mortgage" dir="rtl">
                 <TabsList className="flex w-full flex-wrap justify-start gap-x-6 gap-y-1 sm:gap-x-8 h-auto bg-transparent p-0 mb-8 border-b rounded-none" style={{ borderColor: LINE }}>
