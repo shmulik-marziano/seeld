@@ -53,7 +53,15 @@ describe("standalone comparison tool", () => {
       source("const eligiblePeers=", "const missingNumber="),
       "const W = {}; let selection = []; const routeFunds = () => selection;",
       source("function readyToCompare(", "function routeTitle("),
-      "({ db, reportMatch, eligiblePeers, valid(route, ids) {",
+      "const products = [...new Set(db.map(f => f.p))];",
+      source("const sideCompany=", "function pairConflict("),
+      source("function pairValid(", "function modeBar("),
+      "({ db, reportMatch, eligiblePeers, phase(ids, step, patch) {",
+      "  W.route = 'pair'; selection = ids.map(reportMatch);",
+      "  W.sides = selection.map(f => ({ p:f.p, c:f.c, id:f.id, text:String(f.id) }));",
+      "  Object.assign(W.sides[1], patch);",
+      "  return [pairValid(step), canSwitchToCompanies()]",
+      "}, valid(route, ids) {",
       "W.route = route; selection = ids.map(reportMatch); return readyToCompare() } })",
     ].join("\n"), {}, { timeout: 2000 });
     expect(api.db.length).toBeGreaterThan(700);
@@ -69,5 +77,16 @@ describe("standalone comparison tool", () => {
     expect(api.valid("pair", [8522, 12537])).toBe(false);
     expect(api.valid("pair", [8522, 8522])).toBe(false);
     expect(api.valid("pair", [8522, 999999])).toBe(false);
+
+    // Each step only accepts choices available for that product.
+    const pending = { c: "", id: null, text: "" };
+    expect(api.phase([8522, 763], 0, pending)[0]).toBe(true);
+    expect(api.phase([8522, 763], 1, pending)[0]).toBe(false);
+    expect(api.phase([8522, 763], 1, { ...pending, c: "הראל" })[0]).toBe(true);
+    expect(api.phase([8522, 763], 2, { ...pending, c: "הראל" })[0]).toBe(false);
+    expect(api.phase([8522, 763], 2, {})).toEqual([true, false]);
+    expect(api.phase([8522, 763], 2, { c: "מור" })[0]).toBe(false);
+    expect(api.phase([8522, 12537], 0, {})).toEqual([false, true]);
+    expect(api.phase([8522, 8522], 0, {})).toEqual([false, false]);
   });
 });
