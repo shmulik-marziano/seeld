@@ -65,7 +65,7 @@ const Calculators = () => {
             >
               <span>
                 <strong className="block text-xl font-bold sm:text-2xl">השוואת קרנות פנסיה, קופות ודמי ניהול</strong>
-                <span className="mt-1 block text-base">בחרו חברות ומסלול לפי שם ומספר, השוו תשואות ובדקו איך דמי הניהול ישפיעו על החיסכון שלכם.</span>
+                <span className="mt-1 block text-base">חפשו מסלול לפי המספר בדוח או השוו בין שני מוצרים. בדקו איך התשואות ודמי הניהול משפיעים על החיסכון שלכם.</span>
               </span>
               <span className="inline-flex min-h-[46px] shrink-0 items-center justify-center gap-3 rounded-2xl px-5 py-3 font-bold" style={{ backgroundColor: "#60598b", color: "#fff" }}>
                 למחשבון ההשוואה <span className="sr-only">(נפתח בחלון חדש)</span><span aria-hidden="true">↖</span>
