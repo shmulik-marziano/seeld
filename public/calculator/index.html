@@ -496,6 +496,10 @@ tbody th:first-child{background:var(--surf)}thead th,thead th:first-child{backgr
  #report table.values th:first-child{min-width:25mm}
  #report .printID{font-weight:600;white-space:nowrap}
 }
+@media print{
+ #report .trNum{line-height:inherit}
+ #report.compact article:has(tbody tr:nth-child(10)) .scrollTable :is(th,td){padding-block:3px}
+}
 </style></head>
 <body>
 <svg aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
