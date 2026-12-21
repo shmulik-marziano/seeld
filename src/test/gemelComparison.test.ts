@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
+import { runInNewContext } from "node:vm";
 import { join } from "node:path";
 
 const read = (file: string) => readFileSync(join(__dirname, "..", "..", file), "utf8");
@@ -34,5 +35,39 @@ describe("standalone comparison tool", () => {
     expect(html).toContain("שם ומספר המסלול");
     expect(html).not.toMatch(/(?:גמל|פנסיה)[־ -]*נט/);
     expect(read("src/pages/Calculators.tsx")).not.toMatch(/(?:גמל|פנסיה)[־ -]*נט/);
+  });
+
+  it("resolves full report IDs, filters peers and keeps product comparisons distinct", () => {
+    const html = read("public/calculator/index.html");
+    const source = (start: string, end: string) => {
+      const from = html.indexOf(start);
+      const to = html.indexOf(end, from);
+      expect(from).toBeGreaterThan(-1);
+      expect(to).toBeGreaterThan(from);
+      return html.slice(from, to);
+    };
+    const api = runInNewContext([
+      source("const db=", ",logos=") + ";",
+      "const index = new Map(db.map(f => [f.id, f]));",
+      source("function reportMatch(", "const trackIcon="),
+      source("const eligiblePeers=", "const missingNumber="),
+      "const W = {}; let selection = []; const routeFunds = () => selection;",
+      source("function readyToCompare(", "function routeTitle("),
+      "({ db, reportMatch, eligiblePeers, valid(route, ids) {",
+      "W.route = route; selection = ids.map(reportMatch); return readyToCompare() } })",
+    ].join("\n"), {}, { timeout: 2000 });
+    expect(api.db.length).toBeGreaterThan(700);
+    expect(api.db.every((f: { id: number }) => api.reportMatch(String(f.id)) === f)).toBe(true);
+    expect(api.reportMatch(" 8522 ")).toMatchObject({ c: "הראל", p: "גמל להשקעה", t: "מניות" });
+    expect(api.reportMatch("8522-763")).toBeNull();
+    expect(api.reportMatch("00000")).toBeNull();
+    expect(api.eligiblePeers(api.reportMatch("8522"))).toContainEqual(api.reportMatch("12537"));
+    expect(api.valid("lookup", [8522, 12537])).toBe(true);
+    expect(api.valid("lookup", [8522, 763])).toBe(false);
+    expect(api.valid("pair", [8522, 763])).toBe(true);
+    expect(api.valid("pair", [12537, 2184])).toBe(true);
+    expect(api.valid("pair", [8522, 12537])).toBe(false);
+    expect(api.valid("pair", [8522, 8522])).toBe(false);
+    expect(api.valid("pair", [8522, 999999])).toBe(false);
   });
 });

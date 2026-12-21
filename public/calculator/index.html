@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="השוואת קרנות פנסיה, קופות גמל וקרנות השתלמות לפי מסלולים, תשואות, דמי ניהול והפקדות. תחזית אישית וחישוב נקודת איזון בין חברות.">
 <link rel="canonical" href="https://seeld.co.il/calculator">
 <meta name="theme-color" content="#003D30">
@@ -500,6 +500,141 @@ tbody th:first-child{background:var(--surf)}thead th,thead th:first-child{backgr
  #report .trNum{line-height:inherit}
  #report.compact article:has(tbody tr:nth-child(10)) .scrollTable :is(th,td){padding-block:3px}
 }
+
+/* The report search and product-to-product route share the same calculator. */
+#journeyNav.shortNav{grid-template-columns:repeat(4,minmax(0,1fr));max-width:740px;margin-inline:auto}
+.entryPanel{border-bottom:1px solid var(--line);padding-bottom:19px;margin-bottom:20px}
+.entryLine{display:flex;align-items:flex-end;gap:12px}
+.entrySearch{flex:1;min-width:0}
+.entrySearch label{display:block;font-size:15px;font-weight:500;margin:0 2px 6px}
+.idBox{display:flex;gap:9px;align-items:center;background:white;border:1px solid #c9c8d0;min-height:48px;padding-inline:13px 5px;color:var(--violet);border-radius:13px}
+.idBox:focus-within{border-color:#716991;box-shadow:0 0 0 3px #ddd9ed99}
+.idBox input{min-width:0;flex:1;font-size:17px;height:46px;color:#252b39;text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
+.idBox input::placeholder{color:#686b74;font-size:16px;font-weight:400;letter-spacing:normal}
+.idBox button{width:39px;height:40px;border-radius:11px;color:#524f60}
+.idBox button:hover{background:#f1eff6}
+.entryLine #pairStart{font-size:15px;gap:8px;min-height:48px;line-height:1.25;background:#e7e2f2;border:1px solid #c9bfdf;color:#494371;padding-inline:17px;border-radius:13px}
+.entryLine #pairStart:not(:disabled):hover{background:#dbd3ed;border-color:#978bbb}
+.hasQuery .normalChoice,.hasQuery .flowFoot{display:none}
+.hasQuery .entryPanel{padding-bottom:0;border-bottom:none}
+.matchBox,.lockSource{margin-block:15px 4px;display:flex;align-items:center;justify-content:space-between;gap:15px;border:1px solid #c7dbd3;border-radius:16px;padding:16px;background:#e9f3ed}
+.lockSource{margin:0 0 17px}.lockSource>div:last-child{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.lockSource button,.sideMatch button{font-size:14px;min-height:35px;padding:4px 6px}
+.matchBox .primary,.matchBox>p{min-height:46px;flex-shrink:0}.matchBox>p{max-width:46%;margin:0}
+.matched{display:flex;align-items:center;gap:12px;min-width:0;text-align:right}
+.matched .foundLogo{background:#fff;border-radius:12px;padding:8px;flex:none}
+.matched .mark{height:30px;width:70px}
+.matched>div:last-child{flex:1;min-width:0;display:grid;gap:2px;color:#363947;line-height:1.4;font-size:14px;overflow-wrap:anywhere}
+.matched strong{font-size:16px;display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.matched small,.peerList small{font-size:13px;color:var(--muted);font-weight:400}
+.matched .trNum{background:#fff;border:1px solid #dcd9e3;color:#423b6e;font-size:14px}
+.idMessage,.pairAlert{color:#803f22;font-size:14px;line-height:1.55;margin:12px 0 0}
+.peerTitle{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px}
+.peerTitle span{color:#545074;font-size:14px}
+.peerList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.peerList button{justify-content:flex-start;text-align:right;padding:11px 13px;gap:10px;background:#fff;border-radius:15px;border:1px solid #d6d4da;min-height:68px}
+.peerList button>span{display:flex;align-items:center;flex-wrap:wrap;gap:5px;line-height:1.35;font-size:14px}
+.peerList button b{font-weight:500}
+.peerList .mark{width:58px}
+.peerList button i{display:grid;place-items:center;flex:none;margin-inline-start:auto;height:20px;width:20px;border:1px solid #c6c6cf;border-radius:7px;color:transparent}
+.peerList button i .ic{width:15px;height:15px;stroke-width:2.5}
+.peerList button[aria-pressed=true]{border-color:var(--violet);background:#eeecf7;box-shadow:inset 0 0 0 1px var(--violet)}
+.peerList button[aria-pressed=true] i{color:white;background:var(--violet);border-color:var(--violet)}
+.peerList button[aria-pressed=true] .trNum{background:#fff}
+.peerList button:hover{border-color:var(--violet)}
+.sideStack,.productKeys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;min-width:0}
+.sideCard{border-radius:18px;min-width:0;border:1px solid #d5d0e2;background:linear-gradient(165deg,#ece7f6 0%,#faf9fc 68%);padding:18px;align-self:start}
+.sideCard:nth-child(2){background:linear-gradient(165deg,#deeee7 0%,#f7fbf9 66%);border-color:#c4d9ce}
+.sideCard h3{display:flex;align-items:center;gap:9px;font-weight:550;font-size:18px;margin-bottom:13px}
+.sideCard h3>span{display:grid;place-items:center;min-width:28px;height:28px;border-radius:9px;color:white;background:var(--violet);font-size:15px}
+.sideCard:nth-child(2) h3>span{background:#3c735f}
+.sideDetails label{display:block;margin-top:10px;font-size:14px;font-weight:500}
+.sideDetails .select{margin-top:4px;max-width:100%;border-radius:11px}
+.sideDetails .select select{min-width:0;font-size:16px;min-height:44px}
+.sideDetails .textBtn{min-height:40px;margin-top:5px;font-size:14px}
+.sideMatch{padding-top:12px}
+.sideMatch .matched .mark{width:51px;height:26px}
+.sideDetails .altOr{margin-block:14px 8px;display:flex;align-items:center;gap:10px;font-size:13px;color:#595b67}
+.altOr:before,.altOr:after{content:'';height:1px;flex:1;background:#d8d5dc}
+.pairAlert{border-radius:12px;padding:12px 14px;background:#faeddc}
+.productWarning{font-size:14px;display:flex;gap:8px;align-items:flex-start;line-height:1.48;margin-block:13px 7px;color:#634b2e;max-width:98ch}
+.productWarning .ic{margin-top:1px;width:18px;height:18px}
+.productKeys{margin:12px 0}
+.productKeys>div{padding:11px 14px;border-radius:14px;background:#ede9f6;border:1px solid #d6d1e1;display:flex;align-items:center;gap:11px}
+.productKeys>div+div{background:#e5f1ea;border-color:#c8d8d0}
+.productKeys>div>span{display:grid;gap:3px;line-height:1.4;font-size:14px;min-width:0;overflow-wrap:anywhere}
+.productKeys .trNum{background:white;display:inline-block;vertical-align:baseline}
+.productKeys .mark{width:62px;height:28px;mix-blend-mode:multiply}
+.productKeys b{font-size:16px}
+.pairUI .feeItem .coRow>div{min-width:0}
+.feeProduct,.cardProduct{display:block;font-size:14px;font-weight:500;color:#44405e;margin-top:3px;line-height:1.4}
+.pairUI .feeBox,.pairUI .fr{min-width:0}
+.pairUI .baseControl label{display:block}
+.pairUI .baseControl .select{margin-top:5px}
+.pairUI .baseControl select{min-width:0;width:100%}
+.pairUI #base{font-size:14px}
+.pairUI .scaleBar .nameLine{overflow-wrap:anywhere;line-height:1.35}
+.pairBreakdown{margin:15px 0;padding:12px 20px}
+.pairBreakdown summary{cursor:pointer;font-size:15px;color:var(--violet);font-weight:500;padding:6px 0}
+.pairUI .feeGrid .ident span{flex-wrap:wrap}
+.pairUI .nameLine .trNum{white-space:nowrap}
+.pairUI .valueCard .cardProduct{font-size:13px}
+@media(max-width:1080px) and (min-width:951px){
+ .peerList button{padding:9px;gap:7px}.peerList .mark{width:43px}
+ .sideCard{padding:12px}.sideStack{gap:10px}.pairUI .wFees .fr{width:105px}
+}
+@media(max-width:695px){
+ .entryPanel{margin-bottom:15px;padding-bottom:14px}
+ .entryLine{gap:8px}.entrySearch label{font-size:14px;margin-bottom:5px}
+ .entryLine #pairStart{flex-basis:31%;font-size:13px;padding-inline:7px;min-height:48px;gap:4px}
+ .entryLine #pairStart .ic{width:17px;height:17px}
+ .idBox{padding-inline:10px 3px;gap:6px}.idBox .ic{width:18px;height:18px}
+ .idBox input{font-size:16px}.idBox input::placeholder{font-size:14px}
+ .matchBox,.lockSource{display:grid;grid-template-columns:minmax(0,1fr);padding:12px;gap:10px}
+ .matchBox>p{max-width:none}
+ .lockSource>div:last-child{flex-direction:row;justify-content:space-between;gap:6px;flex-wrap:wrap;border-top:1px solid #c2d6cb;padding-top:5px}
+ .lockSource button{font-size:13px;min-height:41px;padding:2px}
+ .peerList{gap:7px}.peerList button{position:relative;flex-direction:column;align-items:flex-start;gap:7px;padding:11px}
+ .peerList button i{position:absolute;inset-inline-end:9px;top:12px}
+ .peerList button>span{font-size:13px;gap:3px 6px}.peerList .mark{height:24px;width:60px}
+ .peerTitle h3{font-size:16px}.peerTitle span{font-size:13px}
+ .sideStack,.productKeys{grid-template-columns:minmax(0,1fr);gap:9px}
+ .sideCard{padding:14px;border-radius:15px}.sideCard h3{font-size:16px;margin-bottom:10px}
+ .sideDetails label{font-size:14px;margin-top:6px}
+ .sideDetails .altOr{margin:10px 0 4px}
+ .sideMatch{padding-top:9px}.sideMatch .textBtn{padding:2px 5px;margin-top:3px}
+ .matched .mark{width:54px;height:27px}.matched>div:last-child{font-size:14px;line-height:1.28}
+ .matched strong{font-size:15px}.matched{gap:9px}
+ .pairUI .wFees.dep .feeItem .coRow>div{display:flex;flex-wrap:wrap;gap:2px 7px;min-width:0}
+ .feeProduct{flex-basis:100%;font-size:13px}
+ .productKeys>div{padding:9px 10px}.productKeys>div>span{font-size:13px;gap:2px}
+ .productKeys b{font-size:15px}.productKeys .mark{width:52px}
+ .productWarning{font-size:13px;margin-top:10px}
+ .pairUI .valueCard .nameLine{align-items:start}
+ .pairUI #base{font-size:16px}
+ .pairBreakdown{padding:9px 12px}
+}
+@media(max-width:365px){
+ .entryLine #pairStart{flex-basis:31%;font-size:13px;min-width:80px}
+ .entryLine #pairStart .ic{display:none}
+ .idBox input::placeholder{font-size:13px}
+ .sideCard{padding:12px}
+ .lockSource button{font-size:12px}.peerList button{padding:9px}
+ .pairUI .trNum{font-size:12px}
+}
+@media print{
+ #report.pairReport article{min-height:239mm}
+ #report.pairReport .printHead{padding-bottom:9px;margin-bottom:12px}
+ #report.pairReport .reportProduct{font-size:12px;margin-top:4px;line-height:1.35}
+ #report.pairReport .printHead img{max-width:92px}
+ #report.pairReport .printLegal{font-size:10.5px;line-height:1.42}
+ #report.pairReport .printedChart{max-width:550px}
+ #report.pairReport article p{font-size:11.5px;margin-block:8px}
+ #report.pairReport article h3{margin:12px 0 7px}
+ #report.pairReport .scrollTable{margin:9px 0}
+ #report.pairReport :is(td,th){padding:6px 4px}
+}
+
 </style></head>
 <body>
 <svg aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
@@ -632,25 +767,31 @@ function feeHint(f,fromDeposit){
  if(val==null)return 'נדרש ערך';
  if(Object.hasOwn(fromDeposit?W.depfees:W.fees,f.id))return 'הזנה אישית';
  if(isPension(f.p))return 'ממוצע הקרן';
- return fromDeposit?'לכל הפקדה':'ממוצע הקופה'
+ return fromDeposit?(W.route==='pair'?'הנחת 0%':'לכל הפקדה'):'ממוצע הקופה'
 }
 function labelDeposit(f){
- return !isPension(f.p)?'להפקדה':getDep(f)==null?'חסר שיעור':Object.hasOwn(S.df,f.id)?'הזנה ידנית':'ממוצע הקרן'
+ return getDep(f)==null?'חסר שיעור':Object.hasOwn(S.df,f.id)?'הזנה ידנית':isPension(f.p)?'ממוצע הקרן':S.pair?'הנחת 0%':'להפקדה'
 }
 const palette=['#00634f','#c45b2a','#3865b0','#9268ac','#a9851d','#0e8c99','#9a425b','#687d40','#815539','#6655c3','#334960','#c13c82'];
 const months=['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
 const periodList=[[1,'חודש'],[11,'מתחילת השנה'],[12,'שנה'],[36,'3 שנים'],[60,'5 שנים'],[120,'10 שנים']];
 const periodName=n=>periodList.find(p=>p[0]===n)?.[1]||((n/12)+' שנים');
-const fresh=()=>({p:products[0],t:'מניות',ids:[],base:null,fees:{},includePast:false,df:{},personal:[],amount:100000,monthly:0,years:10,rate:6,period:60,mode:'past',deposit:false,chart:'value',annual:false});
+const fresh=()=>({pair:false,lookup:null,p:products[0],t:'מניות',ids:[],base:null,fees:{},includePast:false,df:{},personal:[],amount:100000,monthly:0,years:10,rate:6,period:60,mode:'past',deposit:false,chart:'value',annual:false});
 // Local copies store optional JSON. Rebuild it from validated identifiers and numbers only.
 function readComparison(){
  try{
   const a=JSON.parse($('initial').textContent);
   if(!a||!Array.isArray(a.ids)||a.ids.length<2||a.ids.length>companies.length)return null;
   const fs=a.ids.map(id=>index.get(id)),first=fs[0];
-  if(fs.some(f=>!f||f.p!==first.p||f.t!==first.t)||new Set(fs.map(f=>f.c)).size!==fs.length)return null;
+  if(fs.some(f=>!f)||new Set(a.ids).size!==fs.length)return null;
+  if(a.pair===true){
+   if(fs.length!==2||fs[0].p===fs[1].p||a.lookup!=null)return null
+  }else{
+   if(fs.some(f=>f.p!==first.p||f.t!==first.t)||new Set(fs.map(f=>f.c)).size!==fs.length)return null;
+   if(a.lookup!=null&&first.id!==a.lookup)return null
+  }
   const s=fresh();s.ids=fs.map(f=>f.id);s.base=(fs.find(f=>f.id===a.base)||first).id;
-  s.p=first.p;s.t=first.t;
+  s.p=first.p;s.t=first.t;s.pair=a.pair===true;s.lookup=a.lookup??null;
   for(const [k,min,max] of [['amount',0,1e10],['monthly',0,1e8],['rate',-99,100],['years',1,50],['period',1,120]]){
    if(!(a[k]===null||Number.isFinite(a[k])&&a[k]>=min&&a[k]<=max))return null;
    s[k]=a[k]===null?null:Number(a[k])
@@ -667,6 +808,7 @@ function readComparison(){
   s.chart=a.chart==='diff'?'diff':'value';
   s.mode=a.mode==='scale'?'scale':a.mode==='future'?'future':'past';
   for(const k of ['annual','deposit','includePast'])s[k]=a[k]===true;
+  if(s.pair||fs.some(f=>isPension(f.p)))s.deposit=true;
   return s
  }catch{return null}
 }
@@ -685,7 +827,7 @@ const opt=(arr,value)=>arr.map(([id,label])=>`<option value="${esc(id)}" ${id==v
 const names=v=>v.map(x=>[x,x]);
 const funds=()=>db.filter(f=>f.p===S.p&&f.t===S.t);
 const selected=()=>S.ids.map(id=>index.get(id));
-const fundName=f=>f.c+(selected().filter(g=>g.c===f.c).length>1?' · '+f.id:'');
+const fundName=f=>S.pair?pairCaption(f):f.c+(selected().filter(g=>g.c===f.c).length>1?' · '+f.id:'');
 const color=f=>palette[S.ids.indexOf(f.id)%palette.length];
 const dot=f=>`<i class="dot" style="background:${color(f)}"></i>`;
 const dateAt=(back,short=false)=>{const x=2026*12+10-back;return short?String(x%12+1).padStart(2,'0')+'/'+String(Math.floor(x/12)).slice(2):months[x%12]+' '+Math.floor(x/12)};
@@ -753,7 +895,7 @@ function field(f,dep=false){
  return `<div class="feeBox ${val==null?'missing':''}"><input id="${dep?'df':'fee'}-${f.id}" data-${dep?'df':'fee'}="${f.id}" aria-label="דמי ניהול ${dep?'מהפקדה':'מצבירה'} ${esc(fundName(f))}" type="number" min="0" max="${dep?99:10}" dir="ltr" inputmode="decimal" step="any" placeholder="הזנה" value="${val==null?'':val}"><span>%</span></div>`
 }
 function controls(){
- $('brief').textContent=S.p+' · '+S.t+' · '+S.ids.length+' קופות · '+money(S.amount);
+ $('brief').textContent=routeTitle()+' · '+S.ids.length+' מסלולים · '+money(S.amount);
  $('product').innerHTML=opt(names(products),S.p);
  $('track').innerHTML=opt(names([...new Set(db.filter(f=>f.p===S.p).map(f=>f.t))]),S.t);
  $('amount').value=S.amount==null?'':num(S.amount);
@@ -761,20 +903,23 @@ function controls(){
  chips('amounts',[100000,250000,500000,1000000],S.amount,'amount',num);
  chips('rates',[2,4,6,8,10],S.rate,'rate',n=>n+'%');
  $$('.tabs button').forEach(el=>el.setAttribute('aria-pressed',el.dataset.view===S.mode));
- $('forward').hidden=isPast();$('futureHint').textContent='ההפקדה בסוף כל חודש. התשואה זהה לכל החברות כדי לבודד את השפעת דמי הניהול.';
- const dep=isPension(S.p)||(!isPast()||S.includePast)&&S.deposit,ls=selected();
- $('resultsFilters').innerHTML=`<div class="rFilters"><button data-jump="1">${esc(S.p)} ${ic('tune')}</button><button data-jump="2">${esc(S.t)} ${ic('tune')}</button></div>`;
+ $('forward').hidden=isPast();$('futureHint').textContent='ההפקדה בסוף כל חודש. התשואה זהה לכל המסלולים כדי לבודד את השפעת דמי הניהול.';
+ const dep=S.pair||isPension(S.p)||(!isPast()||S.includePast)&&S.deposit,ls=selected();
+ $('settings').querySelector('.head button[data-jump="0"]').textContent=S.pair?'בחירת מוצרים':S.lookup?'בחירת חלופות':'בחירת חברות';
+ $('settings').querySelector('.head button[data-jump="0"]').previousElementSibling.textContent=S.pair?'מוצרים ודמי ניהול':'חברות ודמי ניהול';
+ $('resultsFilters').innerHTML=S.pair?'':`<div class="rFilters"><button data-jump="1">${esc(S.p)} ${ic('tune')}</button><button data-jump="2">${esc(S.t)} ${ic('tune')}</button></div>`;
  $('fees').className=dep?'withDep':'';
  $('fees').innerHTML=`<div class="feeGrid caption"><span>חברה ומסלול</span><span>מצבירה לשנה</span>${dep?'<span>מהפקדה</span>':''}</div>`+ls.map(f=>`<div class="feeGrid row">
- <button data-fund="${f.id}" class="ident" title="${esc(f.n)}">${logo(f)}<span><strong>${esc(f.c)}</strong><small>${shortId(f)}</small></span></button>
+ <button data-fund="${f.id}" class="ident" title="${esc(f.n)}">${logo(f)}<span><strong>${esc(f.c)}</strong><small>${S.pair?esc(pairCaption(f)):shortId(f)}</small></span></button>
  <div>${field(f)}<small id="lbl-${f.id}">${feeType(f)}</small></div>${dep?`<div>${field(f,true)}<small>${labelDeposit(f)}</small></div>`:''}
- <button class="delete" data-remove="${f.id}" ${ls.length<=2?'disabled':''} aria-label="הסרת ${esc(fundName(f))}">${ic('cross')}</button>
+ <button class="delete" data-remove="${f.id}" ${ls.length<=2||f.id===S.lookup?'disabled':''} aria-label="הסרת ${esc(fundName(f))}">${ic('cross')}</button>
  </div>`).join('');
- $('feeMore').innerHTML=isPension(S.p)?'<p class="micro">אפשר לערוך את שני שיעורי דמי הניהול. דמי ניהול מהפקדה יחולו רק על הפקדות שנכללו בחישוב.</p>':`${(!isPast()||S.includePast)?`<label class="check"><input type="checkbox" id="depToggle" ${dep?'checked':''}> דמי ניהול גם מההפקדה</label>`:''}<p class="micro">${S.p==='חיסכון לכל ילד'?'יש להזין את דמי הניהול שנגבים בפועל מהחיסכון. הסימולציה אינה מוסיפה מענקים או בודקת זכאות.':'אפשר לעדכן כל שיעור לפי ההצעה שקיבלתם. הממוצע המדווח מתייחס לקופה כולה.'}</p>`;
- $('baseControl').innerHTML=`<label>חברת בסיס להשוואה<span class="select"><select id="base">${opt(ls.map(f=>[f.id,fundName(f)]),S.base)}</select></span></label>`
+ $('feeMore').innerHTML=S.pair||isPension(S.p)?'<p class="micro">אפשר לערוך את שני שיעורי דמי הניהול. דמי ניהול מהפקדה יחולו רק על הפקדות שנכללו בחישוב.</p>':`${(!isPast()||S.includePast)?`<label class="check"><input type="checkbox" id="depToggle" ${dep?'checked':''}> דמי ניהול גם מההפקדה</label>`:''}<p class="micro">${S.p==='חיסכון לכל ילד'?'יש להזין את דמי הניהול שנגבים בפועל מהחיסכון. הסימולציה אינה מוסיפה מענקים או בודקת זכאות.':'אפשר לעדכן כל שיעור לפי ההצעה שקיבלתם. הממוצע המדווח מתייחס לקופה כולה.'}</p>`;
+ $('baseControl').innerHTML=`<label>${S.pair?'מוצר הבסיס':'חברת בסיס להשוואה'}<span class="select"><select id="base">${opt(ls.map(f=>[f.id,S.pair?fullChoice(f):fundName(f)]),S.base)}</select></span></label>`
 }
 function rebuild(msg=''){controls();$('notice').innerHTML=msg?note(msg):'';results()}
 function changeFilter(p,t){
+ if(routeView())return;
  const prev=selected(),ref=index.get(S.base),tracks=[...new Set(db.filter(f=>f.p===p).map(f=>f.t))];
  S.p=p;S.t=tracks.includes(t)?t:tracks[0];const pool=funds(),find=f=>pool.find(g=>f.id===g.id)||pool.find(g=>f.c===g.c);
  let chosen=[...new Set(prev.map(find).filter(Boolean))];const lost=prev.filter(f=>!find(f));
@@ -783,7 +928,7 @@ function changeFilter(p,t){
  const msg=[t!==S.t?'המסלול הקודם אינו זמין במוצר זה. נבחר '+S.t+'.':'',lost.length?'ללא קופה מקבילה במסלול זה — '+lost.map(f=>f.c).join(', ')+'.':'',added.length?'נוספו להשוואה '+added.join(', ')+'.':'',pool.length===1?'במסלול זה מופיעה קופה אחת במאגר שנבחר.':''].filter(Boolean).join(' ');
  rebuild(esc(msg))
 }
-function updateSelection(ids){S.ids=[...ids];if(!S.ids.includes(S.base))S.base=S.ids[0];rebuild()}
+function updateSelection(ids){if(S.pair||S.lookup&&!ids.includes(S.lookup))return;S.ids=[...ids];if(!S.ids.includes(S.base))S.base=S.ids[0];rebuild()}
 function inputValue(el){
  const v=el.value.trim();if(!v||!/^[-+]?(?:\d+\.?\d*|\.\d+)$/.test(v.replace(/,/g,'')))return null;
  if(v.includes(',')&&!/^\d{1,3}(,\d{3})+(\.\d*)?$/.test(v))return null;
@@ -809,16 +954,16 @@ function edit(el){
 function summary(m){
  const {ok,base,rival}=m;
  if(!m.paid)return note('הצבירה וההפקדות בתקופה הן אפס. כדי לחשב פער כספי, יש להזין סכום.');
- if(!rival||base.total==null)return note(ok.length<2?'נדרשות שתי קופות עם נתונים מלאים. ניתן להחליף תקופה, לבחור חברות או להשלים דמי ניהול.':'יש לבחור חברת בסיס עם נתונים מלאים.');
+ if(!rival||base.total==null)return note(ok.length<2?'נדרשים שני מסלולים עם נתונים מלאים. ניתן להחליף תקופה, לבחור מסלולים או להשלים דמי ניהול.':'יש לבחור מסלול בסיס עם נתונים מלאים.');
  const d=rival.diff,ref=fundName(base.f),other=fundName(rival.f),winner=d>0?other:ref,loser=d>0?ref:other;
- const caption=Math.abs(d)<.5?'שווי זהה בשתי החברות':`פער לטובת ${esc(winner)}`;
+ const caption=Math.abs(d)<.5?'שווי זהה בשני המסלולים':`פער לטובת ${esc(winner)}`;
  return `<div class="gapBand"><div><span>${caption}</span><b>${cell(money(d))}</b></div><div class="gapDetail">${Math.abs(d)<.5?`${esc(ref)} ו${esc(other)} · לאחר עיגול`:`מול ${esc(loser)} · ${isPast()?'אחרי דמי ניהול':`בתשואה של ${cell(num(S.rate)+'%')} לשנה`}`}${m.rows.length>2?'<small>השוואת הבסיס לחלופה עם השווי הגבוה ביותר מבין השאר</small>':''}</div></div>`
 }
 function cards(m){
  if(m.rows.length>3)return '';
  return `<div class="cards" style="--count:${m.rows.length}">${m.rows.map(r=>`<div class="valueCard" style="--clr:${color(r.f)}">
  <div class="nameLine">${dot(r.f)} <strong>${numberedName(r.f)}</strong>${r.f.id===S.base?'<span class="tag">בסיס</span>':''}${logo(r.f)}</div>
- <div class="bigNum">${cell(money(r.total))}</div>
+ ${S.pair?`<div class="cardProduct">${esc(r.f.p)}</div>`:''}<div class="bigNum">${cell(money(r.total))}</div>
  <div class="light">${isPast()&&r.g!=null?`${cell(pct(r.g))} ברוטו <span>·</span> ${r.net==null?'חסרים דמי ניהול':cell(pct(r.net))+' אחרי דמי ניהול'}`:r.reason||`דמי ניהול שנגבו ${cell(money(r.fees))}`}</div></div>`).join('')}</div>`
 }
 function difference(m){
@@ -849,15 +994,15 @@ function scalePanel(m){
  const {base,others}=m,r=others[0],available=r&&r.goal!=null&&base.total!=null&&m.paid;
  const df=available?precision(r.goal-S.rate):0;
  const short=available?`<div class="balance">
- <div class="scaleHero"><div><span>תשואת האיזון של ${esc(fundName(r.f))}</span><strong>${cell(pct(r.goal,3))}</strong><span>ברוטו לשנה</span></div><div class="scaleText">${df===0?'בשיעורי העלות שהוזנו שתי החברות זקוקות לאותה תשואה.':df>0?`כדי להגיע לאותה יתרה, ${esc(fundName(r.f))} צריכה להשיג תשואה שנתית גבוהה ב־${cell(fixed(df,3))} נקודות אחוז מזו של ${esc(fundName(base.f))}.`:`${esc(fundName(r.f))} יכולה להשיג תשואה שנתית נמוכה ב־${cell(fixed(-df,3))} נקודות אחוז מזו של ${esc(fundName(base.f))} ועדיין להגיע לאותה יתרה.`}</div></div>
- <div class="baseLine"><span>יעד האיזון של ${esc(fundName(base.f))} בתשואה של ${cell(num(S.rate)+'%')}</span><b>${cell(money(base.total))}</b></div></div>`:note('כדי לחשב נקודת איזון יש לבחור לפחות שתי חברות, להשלים דמי ניהול ולהזין צבירה או הפקדה חודשית.');
+ <div class="scaleHero"><div><span>תשואת האיזון של ${esc(fundName(r.f))}</span><strong>${cell(pct(r.goal,3))}</strong><span>ברוטו לשנה</span></div><div class="scaleText">${df===0?'בשיעורי העלות שהוזנו נדרשת אותה תשואה בשני המסלולים.':df>0?`כדי להגיע לאותה יתרה, נדרשת ב${esc(fundName(r.f))} תשואה שנתית גבוהה ב־${cell(fixed(df,3))} נקודות אחוז מזו של ${esc(fundName(base.f))}.`:`ב${esc(fundName(r.f))} מספיקה תשואה שנתית נמוכה ב־${cell(fixed(-df,3))} נקודות אחוז מזו של ${esc(fundName(base.f))} ועדיין להגיע לאותה יתרה.`}</div></div>
+ <div class="baseLine"><span>יעד האיזון של ${esc(fundName(base.f))} בתשואה של ${cell(num(S.rate)+'%')}</span><b>${cell(money(base.total))}</b></div></div>`:note('כדי לחשב נקודת איזון יש לבחור לפחות שני מסלולים, להשלים דמי ניהול ולהזין צבירה או הפקדה חודשית.');
  const plot=!available?'':`<div class="scalePlot">${[base,...others].map(a=>`<div class="scaleBar"><div class="nameLine">${dot(a.f)}${esc(fundName(a.f))}</div><div class="trackBar"><i style="width:${Math.abs(a.goal)/Math.max(.001,...m.ok.map(o=>Math.abs(o.goal)))*100}%;background:${color(a.f)}"></i></div>${cell(pct(a.goal,3))}</div>`).join('')}</div>`;
- return `<section class="panel block"><div class="head"><h2>איזו תשואה נדרשת כדי להשתוות?</h2></div><p class="sub">אותה צבירה סופית אחרי דמי ניהול בתום ${S.years===1?'שנה':S.years+' שנים'}</p>${short}${available&&m.ok.every(a=>a.goal>=0)?plot:''}${m.rows.length>2?'<p class="micro">ההסבר מתייחס לחלופה עם היתרה הגבוהה ביותר מבין החלופות שאינן הבסיס, בהנחת תשואה זהה. כל יתר החלופות מופיעות בטבלה.</p>':''}</section><section class="panel block"><h2>סף האיזון בכל חברה</h2><p class="sub">הפער הכספי מחושב כשכולן מניבות ${cell(num(S.rate)+'%')} לשנה.</p>${table(m)}<p class="micro">תשואת האיזון היא תוצאה מתמטית לתרחיש שנבחר. היא אינה תחזית לביצועי חברה.</p></section>`
+ return `<section class="panel block"><div class="head"><h2>איזו תשואה נדרשת כדי להשתוות?</h2></div><p class="sub">אותה צבירה סופית אחרי דמי ניהול בתום ${S.years===1?'שנה':S.years+' שנים'}</p>${short}${available&&m.ok.every(a=>a.goal>=0)?plot:''}${m.rows.length>2?'<p class="micro">ההסבר מתייחס לחלופה עם היתרה הגבוהה ביותר מבין החלופות שאינן הבסיס, בהנחת תשואה זהה. כל יתר החלופות מופיעות בטבלה.</p>':''}</section><section class="panel block"><h2>סף האיזון בכל מסלול</h2><p class="sub">הפער הכספי מחושב כשכולן מניבות ${cell(num(S.rate)+'%')} לשנה.</p>${table(m)}<p class="micro">תשואת האיזון היא תוצאה מתמטית לתרחיש שנבחר. היא אינה תחזית לביצועי חברה.</p></section>`
 }
 function results(){
  requestAnimationFrame(scrollHints);
  renderIntro();
- $('brief').textContent=S.p+' · '+S.t+' · '+S.ids.length+' קופות · '+money(S.amount);
+ $('brief').textContent=routeTitle()+' · '+S.ids.length+' מסלולים · '+money(S.amount);
  const m=model=compute(),o=$('out');
  if(m.error){o.innerHTML=note('יש להשלים ערך תקין. צבירה עד 10 מיליארד ₪, הפקדה חודשית עד 100 מיליון ₪, תקופה של 1–50 שנים שלמות ותשואה בין ‎−99% ל־100%.','warn');return}
  const missing=m.rows.filter(r=>r.reason);
@@ -876,6 +1021,7 @@ function results(){
  <div class="plotBox"><div id="plot"></div><div id="tip" hidden></div></div><div id="touchGraph" hidden></div>
  <div class="legend">${m.rows.filter(r=>r.line&&(S.chart!=='diff'||r!==m.base)).map(r=>`<span>${dot(r.f)}${numberedName(r.f)}</span>`).join('')}</div>
  </section>
+ ${isPast()&&S.pair?`<details class="panel pairBreakdown"><summary>פירוט השווי והפערים</summary>${table(m)}</details>`:''}
  ${isPast()?difference(m)+`<section class="panel block"><div class="head"><h2>תשואות מצטברות ברוטו</h2><button class="textBtn" data-action="annual">${S.annual?'פחות תקופות':'לפי שנים'} ${ic('down')}</button></div><p class="sub">לפני דמי ניהול. בירוק התשואה הגבוהה בכל תקופה עם שתי תוצאות לפחות.</p>${grossTable(m.rows,S.annual)}<p class="micro">קו מפריד מציין נתון חסר לתקופה. בחלק מהמסלולים השתנו שם או מדיניות ההשקעה לאורך השנים.</p></section>`:`<section class="panel block"><div class="head"><h2>עלות דמי הניהול לאורך התקופה</h2></div><p class="sub">הפער בשווי משקף את דמי הניהול וגם את התשואה שהייתה נצברת עליהם.</p>${!wideTable?table(m):''}${costs(m)}</section>`}
  <button data-view="${isPast()?'future':'scale'}" class="next primary">${isPast()?'מעבר לתחזית קדימה':'חישוב תשואת האיזון'}${ic(isPast()?'future':'scale')}</button>`;
  for(const b of o.querySelectorAll('.bigNum bdi')){
@@ -983,7 +1129,7 @@ function info(){
  <p>החישוב לפני מס, ללא הצמדה, מענקים, מגבלות הפקדה או בדיקת זכאות. התוצאות מעוגלות בתצוגה בלבד. ייתכנו הבדלי עיגול של שקל בסכומים.</p></div>`)
 }
 function fundView(f){
- openModal(isPension(f.p)?'פרטי מסלול הפנסיה':'פרטי הקופה',`<div class="details fundView">${logo(f)}<h3>${esc(f.n)} ${numberBadge(f)}</h3><p>${esc(f.t)} · ${shortId(f)}</p>${isPension(f.p)?`<p>קרן ${esc(f.cn)} · ${f.cid}</p>`:''}<p>דמי ניהול ממוצעים שדווחו<br>מהצבירה לשנה ${cell(pct(f.f))}${isPension(f.p)?' · מהפקדה '+cell(pct(f.d)):''}</p>${grossTable([{f}],true)}</div>`,`<button class="outline" data-base="${f.id}">בחירה כבסיס</button>${f.f!=null&&S.p!==products[3]?`<button class="primary" data-avg="${f.id}">שימוש בממוצע המדווח</button>`:''}`)
+ openModal(isPension(f.p)?'פרטי מסלול הפנסיה':'פרטי הקופה',`<div class="details fundView">${logo(f)}<h3>${esc(f.n)} ${numberBadge(f)}</h3><p>${esc(f.t)} · ${shortId(f)}</p>${isPension(f.p)?`<p>קרן ${esc(f.cn)} · ${f.cid}</p>`:''}<p>דמי ניהול ממוצעים שדווחו<br>מהצבירה לשנה ${cell(pct(f.f))}${isPension(f.p)?' · מהפקדה '+cell(pct(f.d)):''}</p>${grossTable([{f}],true)}</div>`,`<button class="outline" data-base="${f.id}">בחירה כבסיס</button>${f.f!=null&&f.p!==products[3]?`<button class="primary" data-avg="${f.id}">שימוש בממוצע המדווח</button>`:''}`)
 }
 function save(){
  const page=document.documentElement.cloneNode(true);
@@ -999,11 +1145,11 @@ function save(){
  page.querySelector('#initial').textContent=JSON.stringify(copy).replace(/</g,'\\u003c');
  const html='<!doctype html>\n'+page.outerHTML;
  const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
- const a=document.createElement('a');a.download='SeelD-השוואה-'+S.p+'-'+S.t.replace(/[\\/:*?"<>|]/g,'')+'.html';a.href=url;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+ const a=document.createElement('a');a.download='SeelD-השוואה-'+(S.pair?'מוצרים-'+S.ids.join('-'):S.p+'-'+S.t).replace(/[\\/:*?"<>|]/g,'')+'.html';a.href=url;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
  toast('נוצר קובץ השוואה אינטראקטיבי לפתיחה בדפדפן')
 }
 function saveMenu(){
- openModal('שמירת ההשוואה',`<p class="sub">${esc(S.p)} · ${esc(S.t)} · ${S.ids.length} מסלולים</p>${trackKeys(selected())}
+ openModal('שמירת ההשוואה',`<p class="sub">${esc(routeTitle())} · ${S.ids.length} מסלולים</p>${S.pair?pairDetails(selected()):trackKeys(selected())}
  <button class="choice" data-action="download">${ic('save')}<span><b>הורדת מחשבון אישי</b><small>קובץ HTML עם הבחירות והסכומים הנוכחיים. נפתח בדפדפן ומאפשר לשנות את ההנחות.</small></span></button>
  <button class="choice" data-action="print">${ic('print')}<span><b>דוח ללקוח / PDF</b><small>דוח להדפסה הכולל נתונים, תשואות, תחזית ונקודת איזון. יש לבחור שמירה כקובץ PDF בחלון ההדפסה.</small></span></button>
  <p class="micro">הקובץ נוצר במכשיר שלך. אין שליחה אוטומטית ללקוח. יש לבדוק את דמי הניהול ואת ההנחות לפני שיתוף.</p>`)
@@ -1021,8 +1167,8 @@ function report(){if(inFlow())return;
  const modes=['past','future','scale'].map(v=>{S.mode=v;return compute()});S.mode=old;
  if(modes.some(m=>m.error)){toast('יש להשלים נתונים תקינים לפני הדפסה');return}
  const [a,b,c]=modes,rows=a.rows;
- const brand=`<div class="printHead"><img src="${esc(document.querySelector('.brand img').src)}" alt="שילד"><div><h1>${esc(S.p)} · ${esc(S.t)}</h1><p>נתונים עד נובמבר 2026 · חברת בסיס ${esc(fundName(a.base.f))}</p></div></div>`;
- const legal=`<div class="printLegal">שילד ביטוח ופיננסים<br>${isPension(S.p)?pensionNote+' ':''}${esc(document.querySelector('footer p').textContent)}</div>`;
+ const brand=`<div class="printHead"><img src="${esc(document.querySelector('.brand img').src)}" alt="שילד"><div>${reportHeading(selected())}<p>נתונים עד נובמבר 2026 · בסיס להשוואה ${esc(fundName(a.base.f))}</p></div></div>`;
+ const legal=`<div class="printLegal">שילד ביטוח ופיננסים<br>${S.pair?pairCaution(selected())+' ':''}${hasPens(selected())?pensionNote+' ':''}${esc(document.querySelector('footer p').textContent)}</div>`;
  const nohist=rows.some(r=>r.total==null)?'<p>קו מפריד מציין נתון חסר. ההשוואה הכספית כוללת רק קופות עם תקופה מלאה ודמי ניהול.</p>':'';
  const dups=rows.length>3;S.mode='past';
  const page1=`<article>${brand}<h2>תשואות עבר · ${periodName(S.period)}</h2>
@@ -1038,10 +1184,10 @@ function report(){if(inFlow())return;
  const tail=table(c,true)+`<p>הנחת תשואה אפקטיבית קבועה. דמי ניהול מהצבירה מדי חודש, לאחר התשואה. ההפקדה מתווספת בסוף החודש לאחר הפחתת דמי ניהול מהפקדה. הסכומים לפני מס וללא תקרות, הצמדה או מענקים. תשואת האיזון היא תוצאה מתמטית בלבד.</p>${legal}</article>`;
  S.mode=old;
  const list=`<article>${brand}<h2>המסלולים ודמי הניהול בחישוב</h2>
- <table><thead><tr><th>חברה</th><th>שם ומספר המסלול</th><th>מצבירה לשנה</th><th>מהפקדה</th><th>מקור שיעור הצבירה</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${logo(r.f)}</td><td>${esc(r.f.n)} <bdi dir="ltr" class="printID">(${r.f.id})</bdi>${isPension(r.f.p)?' · קרן '+r.f.cid:''}</td><td>${cell(pct(r.fee,3))}</td><td>${cell(pct(getDep(r.f),3))}${isPension(r.f.p)?'<br><small>'+labelDeposit(r.f)+'</small>':''}</td><td>${feeType(r.f)}</td></tr>`).join('')}</tbody></table>
+ <table><thead><tr><th>חברה</th><th>שם ומספר המסלול</th><th>מצבירה לשנה</th><th>מהפקדה</th><th>מקור שיעור הצבירה</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${logo(r.f)}</td><td>${esc(r.f.n)} <bdi dir="ltr" class="printID">(${r.f.id})</bdi>${isPension(r.f.p)?' · קרן '+r.f.cid:''}</td><td>${cell(pct(r.fee,3))}</td><td>${cell(pct(getDep(r.f),3))}${S.pair||isPension(r.f.p)?'<br><small>'+labelDeposit(r.f)+'</small>':''}</td><td>${feeType(r.f)}</td></tr>`).join('')}</tbody></table>
  <p>דמי ניהול ממוצעים מתייחסים לכל הקופה. יש לבדוק את ההצעה האישית ואת זמינות המסלול. שיעורי דמי הניהול בחישוב קבועים לאורך כל התקופה.</p>
- <p><a href="${isPension(S.p)?'https://data.gov.il/he/datasets/cma/pensia-net':'https://data.gov.il/dataset/gemelnet'}">נתוני רשות שוק ההון · נובמבר 2026</a></p><h3>אופן החישוב</h3><p>התשואה החודשית השקולה נגזרת מהתשואה השנתית בריבית דריבית. מדמי הניהול השנתיים מהצבירה מנוכה בכל חודש חלק של 1/12. העלויות בפועל עשויות להשתנות. ההשוואה אינה כוללת מס, הצמדה, זכאות להפקדה או מענקים.</p>${legal}</article>`;
- $('report').className=dups?'compact':'';$('report').innerHTML=page1+page2+tail+list
+ <p>נתוני רשות שוק ההון · נובמבר 2026 · ${reportLinks()}</p><h3>אופן החישוב</h3><p>התשואה החודשית השקולה נגזרת מהתשואה השנתית בריבית דריבית. מדמי הניהול השנתיים מהצבירה מנוכה בכל חודש חלק של 1/12. העלויות בפועל עשויות להשתנות. ההשוואה אינה כוללת מס, הצמדה, זכאות להפקדה או מענקים.</p>${legal}</article>`;
+ $('report').className=S.pair?'pairReport':dups?'compact':'';$('report').innerHTML=page1+page2+tail+list
 }
 function printNow(){if($('modal').open)$('modal').close();report();if($('report').innerHTML)window.print()}
 window.addEventListener('beforeprint',report);
@@ -1054,7 +1200,7 @@ document.addEventListener('change',e=>{
  const el=e.target;
  
  
- if(el.id==='base'){S.base=+el.value;results()}
+ if(el.id==='base'&&S.ids.includes(+el.value)){S.base=+el.value;results()}
  if(el.id==='depToggle'){S.deposit=el.checked;rebuild()}
 });
 document.addEventListener('click',e=>{
@@ -1068,8 +1214,8 @@ document.addEventListener('click',e=>{
  if(d.amount||d.rate){const key=d.amount?'amount':'rate';S[key]=+d[key];$(key).classList.remove('missing');$(key).removeAttribute('aria-invalid');$(key).parentElement.classList.remove('missing');rebuild();return}
  if(d.fund){fundView(index.get(+d.fund));return}
  if(d.base){S.base=+d.base;close();rebuild();return}
- if(d.avg){const id=+d.avg;if(isPension(S.p))delete S.df[id];delete S.fees[id];S.personal=S.personal.filter(v=>v!==id);close();rebuild();return}
- if(d.remove){if(S.ids.length>2)updateSelection(S.ids.filter(x=>x!==+d.remove));return}
+ if(d.avg){const id=+d.avg;if(isPension(index.get(id).p))delete S.df[id];delete S.fees[id];S.personal=S.personal.filter(v=>v!==id);close();rebuild();return}
+ if(d.remove){if(S.ids.length>2&&+d.remove!==S.lookup)updateSelection(S.ids.filter(x=>x!==+d.remove));return}
  if(d.pick){const id=+d.pick;draft=draft.includes(id)?draft.filter(x=>x!==id):draft.concat(id);syncPicks();return}
  switch(d.action){
  case 'fold':{
@@ -1100,13 +1246,190 @@ function scrollHints(){
 window.addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(()=>{draw();scrollHints()},130)});
 
 
+
+// A report number must identify one complete track. Never resolve a prefix by guessing.
+function reportMatch(raw){
+ const n=String(raw??'').trim().replace(/[\u200e\u200f\u061c]/g,'');
+ if(!/^[0-9]{1,5}$/.test(n))return null;
+ return index.get(Number(n))||null
+}
+const trackIcon='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m15.6 15.6 5 5"/></svg>';
+const pairIcon='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="8" height="15" rx="2"/><rect x="14" y="3" width="8" height="18" rx="2"/><path d="M5 10h2m10-3h2"/></svg>';
+const mixedNote='ההשוואה מציגה צבירה לפני מס לפי סכומים זהים. היא אינה משקללת הטבות מס, נזילות, תקרות הפקדה, מענקים או זכאות למוצר.';
+const routeFlow=()=>W.route==='pair'||W.route==='lookup';
+const routeView=()=>!!(S.pair||S.lookup);
+const pairCaution=fs=>mixedNote+(fs[0]?.t!==fs[1]?.t?' המסלולים שונים ורמות הסיכון עשויות להיות שונות.':' גם כששם המסלול זהה, הרכב ההשקעות עשוי להיות שונה.');
+const hasPens=fs=>fs.some(f=>isPension(f.p));
+const eligiblePeers=f=>db.filter(g=>g.c!==f.c&&g.p===f.p&&g.t===f.t);
+const missingNumber=v=>/^\d{1,2}$/.test(v.trim())?'השלימו את מספר המסלול.':!/^\d+$/.test(v.trim())?'יש להזין מספר מסלול אחד בספרות בלבד.':'המספר לא נמצא במאגר. ודאו שהזנתם מספר מסלול ולא מספר חשבון או קרן.';
+const fullChoice=f=>f.c+' · '+f.p+' · '+f.id;
+const shortProduct=f=>['גמל להשקעה','השתלמות','קופת גמל','חיסכון לכל ילד','פנסיה מקיפה','פנסיה כללית'][products.indexOf(f.p)]||f.p;
+const pairCaption=f=>shortProduct(f)+' · '+f.id;
+const formatChoice=f=>`<div class="matched"><div class="foundLogo">${logo(f)}</div><div><strong>${numberedName(f)}</strong><span>${esc(f.p)}</span><span>${esc(f.t)}</span>${optionsFor(f.c,f.p,f.t).length>1?`<small>${esc(f.n)}</small>`:''}</div></div>`;
+function idBox(id,txt,value,k){
+ const extra=k==null?'':`data-side-input="${k}"`;
+ return `<div class="idBox">${trackIcon}<input id="${id}" ${extra} type="text" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="${esc(txt)}" placeholder="${k==null?'מספר מסלול מהדוח':'מספר מסלול'}" value="${esc(value)}" dir="rtl" enterkeyhint="${k==null?'search':'done'}"><button type="button" ${k==null?'id="clearTrack"':`data-side-clear="${k}"`} aria-label="ניקוי ${esc(txt)}" ${value?'':'hidden'}>${ic('cross')}</button></div>`
+}
+function entryPanel(){
+ return `<div class="entryPanel">
+ <div class="entryLine"><div class="entrySearch"><label for="trackSearch">חיפוש לפי מספר מסלול</label>${idBox('trackSearch','מספר מסלול מהדוח',W.search||'',null)}</div>
+ <button id="pairStart" type="button">${pairIcon}<span>השוואת מוצרים</span></button></div>
+ <div id="trackHit" aria-live="polite" aria-atomic="true"></div></div>`
+}
+function syncSearch(){
+ const field=$('trackSearch'),q=field.value.trim(),f=reportMatch(q);
+ W.search=field.value;
+ $('clearTrack').hidden=!field.value;
+ $('pairStart').disabled=!!q&&!f;
+ $('journey').classList.toggle('hasQuery',!!q);
+ $('trackHit').innerHTML=!q?'':!f?`<p role="status" class="idMessage">${missingNumber(q)}</p>`:
+ `<div class="matchBox">${formatChoice(f)}
+ ${eligiblePeers(f).length?`<button class="primary" id="useTrack">השוואה מול חברות</button>`:'<p class="idMessage">אין מסלול מקביל בחברה אחרת במאגר. אפשר לבחור בהשוואת מוצרים.</p>'}</div>`;
+ if(q&&f)$('pairStart').querySelector('span').textContent='השוואה למוצר אחר';
+ else $('pairStart').querySelector('span').textContent='השוואת מוצרים';
+ $('wGo').disabled=!!q||!!wValidate()
+}
+const sideFrom=f=>({text:f?String(f.id):'',id:f?.id??null,p:f?.p||'',c:f?.c||'',manual:!f});
+function newRoute(route,f){
+ const keep={fees:W.fees,depfees:W.depfees,amount:W.amount,monthly:W.monthly,years:W.years,yearBack:W.yearBack,rate:W.rate,includePast:W.includePast};
+ const next={...blankFlow(),...keep,route,pos:2,baseId:f?.id??null};
+ if(route==='lookup'){
+  if(!f||!eligiblePeers(f).length)return;
+  next.lookup=f.id;next.peers=[];next.product=f.p;next.track=f.t;next.deposit=isPension(f.p);
+ }else{
+  next.sides=[sideFrom(f),sideFrom(null)];next.deposit=true
+ }
+ W=next;wRender()
+}
+function routeHome(edit=false){
+ const keep={amount:W.amount,monthly:W.monthly,years:W.years,yearBack:W.yearBack,rate:W.rate,includePast:W.includePast};
+ const search=edit?String(W.lookup||''):'';
+ W={...blankFlow(),...keep,search};wRender();
+ if(edit){$('trackSearch').focus({preventScroll:true});$('trackSearch').select()}
+}
+function peerBody(){
+ const f=index.get(W.lookup),peers=eligiblePeers(f);
+ return wIntro('מול מי להשוות?','בחרו חברה אחת או יותר. כאן מופיעים רק מסלולים מקבילים באותו מוצר.')+
+ `<div class="lockSource">${formatChoice(f)}<div><button class="textBtn" id="changeTrack">שינוי מספר</button><button id="pairStart" class="textBtn">${pairIcon}השוואה למוצר אחר</button></div></div>
+ <div class="peerTitle"><h3>מסלולים מקבילים</h3><span id="peerCount" role="status"></span></div>
+ <div class="peerList">${peers.map(g=>`<button type="button" data-peer="${g.id}" aria-pressed="${W.peers.includes(g.id)}">${logo(g)}<span><b>${esc(g.c)}</b> ${numberBadge(g)}${peers.filter(z=>z.c===g.c).length>1?`<small>${esc(g.n)}</small>`:''}</span><i>${ic('check')}</i></button>`).join('')}</div>
+ ${peers.length>new Set(peers.map(g=>g.c)).size?'<p class="help">לחברה עם כמה מספרים בוחרים מסלול אחד. בחירת מספר אחר באותה חברה מחליפה את הקודם.</p>':''}`
+}
+function pairMenu(k){
+ const s=W.sides[k],other=index.get(W.sides[1-k].id);
+ const ps=products.filter(p=>p!==other?.p||s.p===p);
+ const cs=companies.filter(c=>db.some(f=>f.c===c&&f.p===s.p));
+ const fs=db.filter(f=>f.p===s.p&&f.c===s.c);
+ const sel=(key,label,list,value,empty)=>`<label>${label}<span class="select"><select data-part="${key}" data-side="${k}" id="pair-${key}-${k}" ${!list.length?'disabled':''} aria-label="${label} במוצר ${k?'השני':'הראשון'}"><option value="">${empty}</option>${opt(list,value)}</select></span></label>`;
+ return `<div class="altOr">או בחירה ידנית</div>
+ ${sel('p','מוצר',names(ps),s.p,'בחירת מוצר')}
+ ${s.p?sel('c','חברה',names(cs),s.c,'בחירת חברה'):''}
+ ${s.c?sel('id','מסלול',fs.map(f=>[f.id,f.t+' · '+f.id]),s.id,'בחירת מסלול'):''}`
+}
+function sideDetails(k){
+ const s=W.sides[k],f=index.get(s.id);
+ if(!s.manual&&!f)return `<p class="idMessage">${missingNumber(s.text)}</p><button class="textBtn" data-side-clear="${k}">לבחירה ידנית</button>`;
+ return (s.manual?pairMenu(k):'')+(f?`<div class="sideMatch">${formatChoice(f)}${s.manual?'':`<button class="textBtn" data-side-clear="${k}">בחירה ידנית</button>`}</div>`:'')
+}
+function pairBody(){
+ return wIntro('אילו מוצרים להשוות?','בחרו שני מוצרים שונים, באותה חברה או בחברות שונות. אפשר להקליד מספר מהדוח או לבחור ידנית.')+
+ `<div class="sideStack">${W.sides.map((s,k)=>`<section class="sideCard" data-card="${k}"><h3><span>${k?'ב':'א'}</span>${k?'מוצר שני':'מוצר ראשון'}</h3>
+ ${idBox('pairId'+k,'מספר מסלול במוצר '+(k?'השני':'הראשון'),s.text,k)}
+ <div id="sideDetails${k}" class="sideDetails" aria-live="polite">${sideDetails(k)}</div></section>`).join('')}</div>
+ <div id="pairNotice" aria-live="polite"></div>`
+}
+function pairSync(){
+ const [a,b]=activeFunds(),ok=a&&b&&a.p!==b.p;
+ const msg=!a||!b?'':a.id===b.id?'זה אותו מספר מסלול. בחרו מוצר אחר באחד הצדדים.':a.p===b.p?'שני המסלולים שייכים לאותו מוצר. כאן בוחרים שני מוצרים שונים.':'';
+ $('pairNotice').innerHTML=msg?`<p class="pairAlert">${msg}</p>`:ok?`<p class="productWarning">${ic('info')}<span>${pairCaution([a,b])}</span></p>`:'';
+ for(let k=0;k<2;k++)$('pairId'+k).setAttribute('aria-invalid',!!msg||!!(W.sides[k].text&&!W.sides[k].id))
+}
+function updateSide(k,field){
+ const value=field.value,old=W.sides[k],part=field.dataset.part;
+ if(part==='p')W.sides[k]={...sideFrom(null),p:value};
+ else if(part==='c')W.sides[k]={...sideFrom(null),p:old.p,c:value};
+ else if(part==='id'){
+  const f=index.get(+value);
+  W.sides[k]=f&&f.p===old.p&&f.c===old.c?{...sideFrom(f),manual:true}:{...sideFrom(null),p:old.p,c:old.c}
+ }else{
+  const f=reportMatch(value);
+  W.sides[k]={...sideFrom(f),text:value,manual:!value.trim()}
+ }
+ for(const i of [0,1]){
+  const s=W.sides[i];
+  if(i===k&&part)$('pairId'+i).value=s.text;
+  document.querySelector('.idBox [data-side-clear="'+i+'"]').hidden=!s.text;
+  if(i===k||s.manual)$('sideDetails'+i).innerHTML=sideDetails(i)
+ }
+ if(part){
+  const next=part==='p'?'c':part==='c'?'id':null;
+  const target=(value&&next?$('pair-'+next+'-'+k):null)||$('pair-'+part+'-'+k);
+  if(target)target.focus({preventScroll:true})
+ }
+ wSync()
+}
+function routeClick(b){
+ const d=b.dataset;
+ if(b.id==='useTrack'){newRoute('lookup',reportMatch($('trackSearch').value));return true}
+ if(b.id==='clearTrack'){$('trackSearch').value='';syncSearch();$('trackSearch').focus();return true}
+ if(b.id==='pairStart'){newRoute('pair',W.lookup?index.get(W.lookup):reportMatch($('trackSearch')?.value));return true}
+ if(b.id==='changeTrack'||b.id==='homeChoice'){routeHome(b.id==='changeTrack');return true}
+ if(d.sideClear!==undefined){const k=+d.sideClear,inp=$('pairId'+k);inp.value='';updateSide(k,inp);inp.focus();return true}
+ if(d.peer!==undefined){
+  const id=+d.peer,f=index.get(id);
+  if(!f||!eligiblePeers(index.get(W.lookup)).includes(f))return true;
+  const on=W.peers.includes(id);
+  W.peers=W.peers.filter(x=>index.get(x).c!==f.c);
+  if(!on)W.peers.push(id);
+  wSync();return true
+ }
+ return false
+}
+function routeFunds(){
+ return W.route==='pair'?W.sides.map(x=>index.get(x.id)):[W.lookup,...W.peers].map(id=>index.get(id))
+}
+function readyToCompare(){
+ const fs=routeFunds();
+ if(fs.length<2||fs.some(f=>!f))return false;
+ if(W.route==='pair')return fs.length===2&&fs[0].p!==fs[1].p;
+ return fs.every(f=>f.p===fs[0].p&&f.t===fs[0].t)&&new Set(fs.map(f=>f.c)).size===fs.length
+}
+function routeTitle(){
+ return S.pair?'השוואת מוצרים':S.p+' · '+S.t
+}
+function pairDetails(fs){
+ return `<div class="productKeys">${fs.map(f=>`<div>${logo(f)}<span><b>${esc(f.p)}</b><span>${esc(f.c)} · ${esc(f.t)} ${numberBadge(f)}</span></span></div>`).join('')}</div>`
+}
+function routeSummary(){
+ if(W.pos===2)return '';
+ return `<div class="trail"><button data-jump="2">${W.route==='pair'?'שינוי המוצרים':esc(W.product)+' · '+esc(W.track)} ${ic('tune')}</button>${W.pos===4?`<button data-jump="3">${money(W.amount)} ${ic('tune')}</button>`:''}</div>`+
+ (W.pos===4?(W.route==='pair'?pairDetails(activeFunds()):trackKeys(activeFunds())):'')
+}
+function restoreRoute(){
+ const f=index.get(S.ids[0]);
+ W={...blankFlow(),route:S.pair?'pair':'lookup',baseId:S.base,fees:{...S.fees},depfees:{...S.df},amount:S.amount,monthly:S.monthly,years:S.years,yearBack:S.period>=12?S.period/12:1,rate:S.rate,includePast:S.includePast,deposit:S.pair||S.deposit,product:f.p,track:f.t};
+ if(S.pair)W.sides=selected().map(sideFrom);
+ else {W.lookup=S.lookup;W.peers=S.ids.filter(i=>i!==S.lookup)}
+}
+function pairGuide(){
+ return `<aside class="guide" data-pos="1"><div class="guideInner"><h3>מה משווים?</h3><p>מתחילים מאותה צבירה ומאותה הפקדה חודשית. לכל מוצר מזינים את דמי הניהול שלו.</p><img class="guideArt" src="${logos.compareArt}" alt=""><div class="guideExtra"><div>${ic('info')}<span>כדי לבודד את השפעת העלויות, התחזית משתמשת באותה הנחת תשואה לשני המוצרים. ההשוואה אינה קובעת אם ניתן להעביר ביניהם כספים.</span></div></div></div></aside>`
+}
+function reportHeading(fs){
+ return S.pair?`<h1>השוואת מוצרים</h1>${fs.map(f=>`<div class="reportProduct">${esc(f.c)} · ${esc(f.p)} · ${esc(f.t)} <bdi dir="ltr">(${f.id})</bdi></div>`).join('')}`:`<h1>${esc(routeTitle())}</h1>`
+}
+function reportLinks(){
+ const types=new Set(selected().map(f=>isPension(f.p)));
+ return [...types].map(pen=>`<a href="${pen?'https://data.gov.il/he/datasets/cma/pensia-net':'https://data.gov.il/dataset/gemelnet'}">${pen?'קרנות פנסיה':'גמל והשתלמות'}</a>`).join(' · ')
+}
+
+
 const stepLabels=['חברות','מוצר','מסלול','סכומים','תקופות','תוצאות'];
-const blankFlow=()=>({pos:0,cos:[],product:null,track:null,base:null,choices:{},fees:{},depfees:{},amount:null,monthly:0,yearBack:5,years:10,rate:6,deposit:false,includePast:false,fromResult:false});
+const blankFlow=()=>({pos:0,route:'normal',search:'',lookup:null,peers:[],sides:[],baseId:null,cos:[],product:null,track:null,base:null,choices:{},fees:{},depfees:{},amount:null,monthly:0,yearBack:5,years:10,rate:6,deposit:false,includePast:false,fromResult:false});
 let W=blankFlow();
 const inFlow=()=>!$('journey').hidden;
 const optionsFor=(c,p=W.product,t=W.track)=>db.filter(f=>f.c===c&&f.p===p&&f.t===t);
 const common=p=>[...new Set(db.filter(f=>f.p===p).map(f=>f.t))].filter(t=>W.cos.every(c=>optionsFor(c,p,t).length));
-const activeFunds=()=>W.cos.map(c=>{const a=optionsFor(c);return a.find(f=>f.id===W.choices[c])||a[0]});
+const activeFunds=()=>routeFlow()?routeFunds():W.cos.map(c=>{const a=optionsFor(c);return a.find(f=>f.id===W.choices[c])||a[0]});
 const sourceFee=f=>f.p===products[3]?null:f.f;
 const estFee=f=>Object.hasOwn(W.fees,f.id)?W.fees[f.id]:sourceFee(f);
 const depFee=f=>Object.hasOwn(W.depfees,f.id)?W.depfees[f.id]:defaultDep(f);
@@ -1116,17 +1439,22 @@ const hasHistory=f=>history(f,backN())!=null&&(!W.includePast||!!windowRates(f,b
 function historyCaption(){return S.includePast&&S.monthly?'צבירה ראשונית והפקדה חודשית של '+cell(money(S.monthly)):'צבירה חד־פעמית ללא הפקדות'}
 function wprogress(){
  const active=inFlow()?W.pos:5;
- $('journeyNav').innerHTML=stepLabels.map((s,i)=>`<button type="button" data-jump="${i}" class="${i===active?'current':i<active?'done':''}" ${i>active||i===active?'disabled':''} ${i===active?'aria-current="step"':''}><span>${i<active?ic('check'):i===5?ic('bars'):i+1}</span><b>${s}</b></button>`).join('');
+ const special=inFlow()?routeFlow():routeView(),pair=inFlow()?W.route==='pair':S.pair;
+ const labels=special?[pair?'מוצרים':'חלופות',...stepLabels.slice(3)]:stepLabels;
+ $('journeyNav').classList.toggle('shortNav',special);
+ document.body.classList.toggle('pairUI',pair);
+ $('journeyNav').innerHTML=labels.map((s,step)=>{const i=step+(special?2:0);return `<button type="button" data-jump="${i}" class="${i===active?'current':i<active?'done':''}" ${i>active||i===active?'disabled':''} ${i===active?'aria-current="step"':''}><span>${i<active?ic('check'):i===5?ic('bars'):step+1}</span><b>${s}</b></button>`}).join('');
  document.body.classList.toggle('choosing',inFlow());
 }
-function wIntro(title,help){return `<div class="prompt"><p>שלב ${W.pos+1} מתוך 5</p><h2 tabindex="-1" id="stepTitle">${title}</h2><div>${help}</div></div>`}
+function wIntro(title,help){return `<div class="prompt"><p>שלב ${routeFlow()?W.pos-1:W.pos+1} מתוך ${routeFlow()?3:5}</p><h2 tabindex="-1" id="stepTitle">${title}</h2><div>${help}</div></div>`}
 function wSummary(){
+ if(routeFlow())return routeSummary();
  if(!W.pos)return '';
  const items=[[0,W.cos.length>3?W.cos.length+" חברות":W.cos.join(' · ')],[1,W.product],[2,W.track],[3,W.amount==null?'':money(W.amount)+(W.monthly?' + '+money(W.monthly)+' לחודש':'')]];
  return `<div class="trail">${items.filter(([i,t])=>i<W.pos&&t).map(([i,t])=>`<button data-jump="${i}">${esc(t)} ${ic('tune')}</button>`).join('')}</div>`+(W.pos===4?trackKeys(activeFunds()):'')
 }
 function wFooter(){
- return `<div class="flowFoot"><div class="statusMsg" id="wMsg" role="status"></div><div class="stepActions">${W.pos===0?'<span class="privacy">'+ic('check')+' החישוב נשאר במכשיר שלכם</span>':'<button type="button" class="outline" data-jump="'+(W.pos-1)+'">חזרה</button>'}<button class="primary" id="wGo">${['בחירת מוצר','בחירת מסלול','הזנת סכומים','בחירת תקופות','הצגת התוצאות'][W.pos]}</button></div></div>`
+ return `<div class="flowFoot"><div class="statusMsg" id="wMsg" role="status"></div><div class="stepActions">${routeFlow()&&W.pos===2?'<button type="button" id="homeChoice" class="outline">להתחלה</button>':W.pos===0?'<span class="privacy">'+ic('check')+' החישוב נשאר במכשיר שלכם</span>':'<button type="button" class="outline" data-jump="'+(W.pos-1)+'">חזרה</button>'}<button class="primary" id="wGo">${['בחירת מוצר','בחירת מסלול','הזנת סכומים','בחירת תקופות','הצגת התוצאות'][W.pos]}</button></div></div>`
 }
 function wChips(key,vals,fmt){return `<div class="chips wChips">${vals.map(v=>`<button data-wkey="${key}" data-wval="${v}" aria-pressed="${W[key]===v}">${fmt(v)}</button>`).join('')}</div>`}
 function wField(key,name,prefix,min,max,extra=''){
@@ -1135,10 +1463,11 @@ function wField(key,name,prefix,min,max,extra=''){
 }
 function wFeeField(f,isDep=false){
  const v=isDep?depFee(f):estFee(f),k=isDep?'d':'f';
- return `<div class="fr"><label for="wf-${k}${f.id}">${isDep?'מההפקדה':'מהצבירה לשנה'}</label><div class="feeBox"><input id="wf-${k}${f.id}" data-wfee="${f.id}" data-kind="${k}" type="number" inputmode="decimal" dir="ltr" min="0" max="${isDep?99:10}" step="any" autocomplete="off" aria-label="${isDep?'דמי ניהול מהפקדה':'דמי ניהול מצבירה'} ${esc(f.c)}" value="${v??''}" placeholder="הזנה"><span>%</span></div><small id="fee-origin-${k}${f.id}">${feeHint(f,isDep)}</small></div>`
+ return `<div class="fr"><label for="wf-${k}${f.id}">${isDep?'מההפקדה':'מהצבירה לשנה'}</label><div class="feeBox"><input id="wf-${k}${f.id}" data-wfee="${f.id}" data-kind="${k}" type="number" inputmode="decimal" dir="ltr" min="0" max="${isDep?99:10}" step="any" autocomplete="off" aria-label="${isDep?'דמי ניהול מהפקדה':'דמי ניהול מצבירה'} ${esc(W.route==='pair'?fullChoice(f):f.c)}" value="${v??''}" placeholder="הזנה"><span>%</span></div><small id="fee-origin-${k}${f.id}">${feeHint(f,isDep)}</small></div>`
 }
 function wBody(){
- if(W.pos===0)return companyChoice();
+ if(W.pos===0)return entryPanel()+'<div class="normalChoice">'+companyChoice()+'</div>';
+ if(W.pos===2&&routeFlow())return W.route==='pair'?pairBody():peerBody();
  if(W.pos===1){
  const pictures=['future','doc','bars','scale'];
  const desc=['קופות גמל להשקעה','קרנות השתלמות לשכירים ולעצמאים','קופות גמל לחיסכון פנסיוני','קופות במסגרת חיסכון לכל ילד'];
@@ -1152,20 +1481,26 @@ function wBody(){
  +(!W.track?'':W.cos.map(c=>{let fs=optionsFor(c);if(fs.length<2)return '';return `<label class="variant">ל${esc(c)} יש כמה מסלולים בשם זה. בחרו לפי מספר<span class="select"><select data-variant="${esc(c)}"><option value="">בחירת מספר מסלול</option>${opt(fs.map(f=>[f.id,f.id+' · '+f.n]),W.choices[c])}</select></span></label>`}).join(''))
  }
  if(W.pos===3){
- return wIntro('כמה כסף יש בחיסכון?','הסכום ההתחלתי וההפקדות זהים בכל החברות. אפשר להזין גם אפס באחד השדות.'+(isPension(W.product)?' '+pensionNote:''))+
+ const fs=activeFunds(),pair=W.route==='pair',pens=hasPens(fs),child=fs.some(f=>f.p===products[3]);
+ return wIntro('כמה כסף יש בחיסכון?','הסכום ההתחלתי וההפקדות זהים '+(pair?'לשני המוצרים':'לכל החברות')+'. אפשר להזין גם אפס באחד השדות.'+(pens?' '+pensionNote:''))+
  `<div class="wPairs">${wField('amount','צבירה נוכחית','₪',0,1e10,wChips('amount',[0,100000,250000,500000],num))}${wField('monthly','הפקדה חודשית','₪',0,1e8,wChips('monthly',[0,500,1000,2000],num))}</div>
- <div class="wFeeTitle"><h3>דמי ניהול בכל חברה</h3>${isPension(W.product)?'':`<label class="check"><input type="checkbox" id="wDeposit" ${W.deposit?'checked':''}>גם מההפקדה</label>`}</div>
- <p class="help">${isPension(W.product)?'הזינו את דמי הניהול מהצבירה ומההפקדה. כשיש דיווח, מוצגים ממוצעי הקרן. אפשר לערוך כל ערך.':W.product===products[3]?'הזינו את השיעור שנגבה בפועל מהחיסכון. בחישוב אין מענקים נוספים.':'הזינו את ההצעה האישית שלכם. כשיש נתון זמין, מוצג תחילה הממוצע שדווח לקופה.'}</p>
- <div class="wFees ${W.deposit?'dep':''}">${activeFunds().map(f=>`<div class="feeItem"><div class="coRow">${logo(f)}<div><b>${esc(f.c)}</b><small>${shortId(f)}</small></div></div>${wFeeField(f)}${W.deposit?wFeeField(f,true):''}</div>`).join('')}</div>
- <label class="variant">חברת הבסיס להשוואה<span class="select"><select id="wBase">${opt(names(W.cos),W.base)}</select></span></label>`
+ <div class="wFeeTitle"><h3>דמי ניהול בכל ${pair?'מוצר':'חברה'}</h3>${pair||pens?'':`<label class="check"><input type="checkbox" id="wDeposit" ${W.deposit?'checked':''}>גם מההפקדה</label>`}</div>
+ <p class="help">${pair?'אפשר לעדכן לכל מוצר את דמי הניהול מהצבירה ומההפקדה. כשאין נתון על הפקדות במוצר שאינו פנסיה מוצגת הנחת אפס, וניתן לשנות אותה.'+(child?' בחיסכון לכל ילד יש להזין דמי ניהול מהצבירה. מענקים אינם נכללים.':''):pens?'הזינו את דמי הניהול מהצבירה ומההפקדה. כשיש דיווח, מוצגים ממוצעי הקרן. אפשר לערוך כל ערך.':W.product===products[3]?'הזינו את השיעור שנגבה בפועל מהחיסכון. בחישוב אין מענקים נוספים.':'הזינו את ההצעה האישית שלכם. כשיש נתון זמין, מוצג תחילה הממוצע שדווח לקופה.'}</p>
+ <div class="wFees ${W.deposit?'dep':''}">${fs.map(f=>`<div class="feeItem"><div class="coRow">${logo(f)}<div><b>${esc(f.c)}</b><small>${shortId(f)}</small>${pair?`<span class="feeProduct">${esc(f.p)} · ${esc(f.t)}</span>`:''}</div></div>${wFeeField(f)}${W.deposit?wFeeField(f,true):''}</div>`).join('')}</div>
+ <label class="variant">${pair?'מוצר הבסיס להשוואה':'חברת הבסיס להשוואה'}<span class="select"><select id="wBase">${routeFlow()?opt(fs.map(f=>[f.id,pair?fullChoice(f):f.c+' · '+f.id]),W.baseId):opt(names(W.cos),W.base)}</select></span></label>`
  }
- return wIntro('מה נבדוק לאורך השנים?','תשואות העבר מבוססות על הדיווחים החודשיים והתקופתיים. לתחזית נשתמש בתשואה זהה בכל החברות כדי לבודד את השפעת דמי הניהול.')+
+ return wIntro('מה נבדוק לאורך השנים?','תשואות העבר מבוססות על הדיווחים החודשיים והתקופתיים. לתחזית נשתמש בתשואה זהה בכל המסלולים כדי לבודד את השפעת דמי הניהול.')+
  `<div class="wPairs ranges">
  <div class="timebox"><h3>${ic('past')} מבט לאחור</h3>${wField('yearBack','תקופת הבדיקה','שנים',1,10,wChips('yearBack',[1,3,5,10],fmtYear))}<p class="help">עד נובמבר 2026 · אפשר להזין 1–10 שנים</p>${W.monthly>0?`<label class="check"><input id="pastDeposit" type="checkbox" ${W.includePast?'checked':''}>לכלול גם בעבר הפקדה חודשית של ${cell(money(W.monthly))}</label>`:''}<div id="wCoverage" aria-live="polite"></div></div>
  <div class="timebox"><h3>${ic('future')} תחזית קדימה</h3>${wField('years','תקופת החיסכון','שנים',1,50,wChips('years',[5,10,15,20],fmtYear))}${wField('rate','הנחת תשואה שנתית ברוטו','%',-99,100,wChips('rate',[2,4,6,8,10],v=>cell(v+'%')))}<p class="help">אפשר להזין גם תשואה אחרת. ההפקדות מתווספות בסוף כל חודש.</p></div>
  </div>`
 }
 function wValidate(){
+ if(routeFlow()){
+  if(!readyToCompare())return W.route==='pair'?'בחרו שני מוצרים שונים':'בחרו לפחות מסלול אחד להשוואה';
+  if(W.pos===2)return ''
+ }
+ if(W.pos===0&&W.search?.trim())return 'בחרו כיצד להשוות';
  if(W.pos===0)return W.cos.length<2?'בחרו לפחות שתי חברות':'';
  if(W.pos===1)return !W.product?'בחרו מוצר כדי להמשיך':'';
  if(W.pos===2){
@@ -1175,7 +1510,7 @@ function wValidate(){
  if(W.pos===3){
  if(W.amount==null||W.monthly==null)return 'יש למלא צבירה והפקדה חודשית בסכומים שאינם שליליים';
  if(W.amount+W.monthly===0)return 'יש להזין צבירה או הפקדה חודשית גדולה מאפס';
- if(activeFunds().some(f=>estFee(f)==null||W.deposit&&depFee(f)==null&&(W.monthly>0||!isPension(W.product))))return 'השלימו את דמי הניהול החסרים. אפשר להזין גם 0%.';
+ if(activeFunds().some(f=>estFee(f)==null||W.deposit&&depFee(f)==null&&(W.monthly>0||!isPension(f.p))))return 'השלימו את דמי הניהול החסרים. אפשר להזין גם 0%.';
  }
  if(W.pos===4){
  if(W.yearBack==null||W.years==null)return 'בחרו 1–10 שנים אחורה ו־1–50 שנים קדימה, בשנים שלמות';
@@ -1186,6 +1521,14 @@ function wValidate(){
 function wSync(){
  const invalid=wValidate();
  $('wGo').disabled=!!invalid;$('wMsg').textContent=W.pos>2||W.pos===2&&W.track?invalid:'';
+ if(W.pos===2&&routeFlow()){
+  $('wMsg').textContent='';
+  if(W.route==='pair')pairSync();
+  else{
+   $$('[data-peer]').forEach(el=>el.setAttribute('aria-pressed',W.peers.includes(+el.dataset.peer)));
+   $('peerCount').textContent=W.peers.length?'נבחרו '+W.peers.length:'בחירה אחת לפחות'
+  }
+ }
  if(W.pos===0){
   $$('[data-co]').forEach(b=>b.setAttribute('aria-pressed',W.cos.includes(companies[b.dataset.co])));
   const pool=W.pensionFilter?pensionCompanies:companies;
@@ -1194,23 +1537,25 @@ function wSync(){
  }
  if(W.pos===4){
   const missing=W.yearBack?activeFunds().filter(f=>!hasHistory(f)):[];
-  $('wCoverage').innerHTML=!W.yearBack?'':missing.length?note('אין היסטוריה מלאה ל'+esc(missing.map(f=>f.c).join(', '))+'. אפשר לקצר את התקופה או להמשיך לתחזית.','warn'):`<div class="enough">${ic('check')}קיימים נתונים לכל התקופה</div>`;
+  $('wCoverage').innerHTML=!W.yearBack?'':missing.length?note('אין היסטוריה מלאה ל'+esc(missing.map(f=>W.route==='pair'?fullChoice(f):f.c).join(', '))+'. אפשר לקצר את התקופה או להמשיך לתחזית.','warn'):`<div class="enough">${ic('check')}קיימים נתונים לכל התקופה</div>`;
  }
  $$('[data-wkey]').forEach(b=>b.setAttribute('aria-pressed',W[b.dataset.wkey]===+b.dataset.wval))
 }
 function wRender(reposition=true){
+ $('journey').classList.remove('hasQuery');
  $('journey').dataset.step=W.pos;
  $('journey').hidden=false;$('outputs').hidden=true;$('introResults').hidden=true;
- wprogress();$('journey').innerHTML='<div class="stepContent'+(reposition?'':' steady')+'">'+wSummary()+wBody()+wFooter()+'</div>'+wGuide();wSync();
+ wprogress();$('journey').innerHTML='<div class="stepContent'+(reposition?'':' steady')+'">'+wSummary()+wBody()+wFooter()+'</div>'+wGuide();wSync();if(W.pos===0)syncSearch();
  if(reposition){window.scrollTo(0,0);if(W.pos)$('stepTitle').focus({preventScroll:true})}
 }
 function jumpStep(i){
- if(!inFlow()){
+ if(!inFlow()&&routeView())restoreRoute();
+ else if(!inFlow()){
  const cos=[...new Set(selected().map(f=>f.c))];
  W={...blankFlow(),fromResult:true,cos,base:index.get(S.base).c,product:S.p,track:S.t,choices:Object.fromEntries(selected().map(f=>[f.c,f.id])),fees:{...S.fees},depfees:{...S.df},amount:S.amount,monthly:S.monthly,years:S.years,yearBack:S.period>=12?S.period/12:1,rate:S.rate,deposit:S.deposit,includePast:S.includePast};
  if(cos.length<2)i=0
  }
- W.pos=i;wRender()
+ W.pos=routeFlow()?Math.max(2,i):i;wRender()
 }
 function showResults(){
  $('journey').hidden=true;$('journey').replaceChildren();$('outputs').hidden=false;$('introResults').hidden=false;
@@ -1220,6 +1565,12 @@ function showResults(){
 }
 function goStep(){
  if(wValidate())return;
+ if(routeFlow()&&W.pos===2){
+  const fs=activeFunds();
+  if(!fs.some(f=>f.id===W.baseId))W.baseId=fs[0].id;
+  W.product=fs[0].p;W.track=fs[0].t;
+  W.deposit=W.route==='pair'||hasPens(fs)||W.deposit
+ }
  if(W.pos===0){
   if(!W.cos.includes(W.base))W.base=W.cos[0];
   if(W.product&&!common(W.product).length){W.product=null;W.deposit=false;W.choices={}}
@@ -1228,8 +1579,10 @@ function goStep(){
  if(W.pos<4){W.pos++;wRender();return}
  const fs=activeFunds(),ids=fs.map(f=>f.id);
  const subset=o=>Object.fromEntries(Object.entries(o).filter(([key])=>ids.includes(+key)));
- const mode=(!W.amount&&!W.includePast)||fs.filter(hasHistory).length<2||!fs.some(f=>f.c===W.base&&hasHistory(f))?'future':'past';
- S={...fresh(),p:W.product,t:W.track,ids,base:fs.find(f=>f.c===W.base).id,fees:subset(W.fees),df:W.deposit?subset(W.depfees):{},personal:ids.filter(id=>W.fees[id]!=null),amount:W.amount,monthly:W.monthly,years:W.years,period:backN(),rate:W.rate,includePast:!!(W.monthly&&W.includePast),deposit:W.deposit,mode};
+ const base=routeFlow()?W.baseId:fs.find(f=>f.c===W.base).id;
+ if(!ids.includes(base))return;
+ const mode=(!W.amount&&!W.includePast)||fs.filter(hasHistory).length<2||!fs.some(f=>f.id===base&&hasHistory(f))?'future':'past';
+ S={...fresh(),pair:W.route==='pair',lookup:W.lookup,p:W.product,t:W.track,ids,base,fees:subset(W.fees),df:W.deposit?subset(W.depfees):{},personal:ids.filter(id=>W.fees[id]!=null),amount:W.amount,monthly:W.monthly,years:W.years,period:backN(),rate:W.rate,includePast:!!(W.monthly&&W.includePast),deposit:W.deposit,mode};
  showResults()
 }
 function begin(){
@@ -1239,6 +1592,8 @@ function begin(){
  wRender()
 }
 function wEdit(el){
+ if(el.id==='trackSearch'){syncSearch();return}
+ if(el.dataset.sideInput!==undefined){updateSide(+el.dataset.sideInput,el);return}
  let key=el.dataset.wfield,v=inputValue(el),fee=el.dataset.wfee;
  if(!key&&!fee)return;
  if(v==null||v<Number(el.min)||v>Number(el.max)||['yearBack','years'].includes(key)&&!Number.isInteger(v))v=null;
@@ -1247,8 +1602,18 @@ function wEdit(el){
  if(fee){let d=el.dataset.kind==='d';(d?W.depfees:W.fees)[fee]=v;$('fee-origin-'+el.dataset.kind+fee).textContent=v==null?'נדרש ערך':'הזנה אישית'}
  wSync()
 }
+$('journey').addEventListener('keydown',e=>{
+ if(e.key!=='Enter'||e.isComposing)return;
+ if(e.target.id==='trackSearch'){e.preventDefault();$('useTrack')?.click()}
+ else if(e.target.dataset.sideInput!==undefined){
+  e.preventDefault();if(!wValidate())goStep();else if(e.target.id==='pairId0'&&W.sides[0].id)$('pairId1').focus()
+ }
+});
 $('journey').addEventListener('change',e=>{
  const t=e.target;
+ if(t.id==='trackSearch'||t.dataset.sideInput!==undefined)return;
+ if(t.dataset.part){updateSide(+t.dataset.side,t);return}
+ if(t.id==='wBase'&&routeFlow()&&activeFunds().some(f=>f.id===+t.value))W.baseId=+t.value;
  if(t.id==='wBase'&&W.cos.includes(t.value))W.base=W.cos.find(c=>c===t.value);
  if(t.dataset.variant){
   W.choices[t.dataset.variant]=+t.value;
@@ -1264,6 +1629,7 @@ $('journey').addEventListener('change',e=>{
 $('journey').addEventListener('focusin',e=>{let t=e.target;if(t.tagName==='INPUT'&&t.type==='text')t.select()});
 $('journey').addEventListener('focusout',e=>{let t=e.target;if(t.type==='text'&&W[t.dataset.wfield]!=null)t.value=num(W[t.dataset.wfield])});
 function flowClick(b){
+ if(routeClick(b))return;
  const d=b.dataset;
  if(d.jump!==undefined){jumpStep(+d.jump);return}
  if(b.id==='wGo'){goStep();return}
@@ -1283,21 +1649,22 @@ function flowClick(b){
 }
 function renderIntro(){
  if(inFlow())return;
- $('introResults').innerHTML=`<div class="rHeadline"><h2>${esc(S.p)} · ${esc(S.t)}</h2><button class="textBtn" data-jump="3">${ic('tune')}עריכת ההשוואה</button></div>
- ${trackKeys(selected())}
- <div class="rStats">${[['צבירה התחלתית',money(S.amount)],['הפקדה בחודש',money(S.monthly)],['בדיקה לאחור',periodName(S.period)],['תחזית קדימה',S.years?fmtYear(S.years):'—'],['תשואה משוערת',S.rate==null?'—':num(S.rate)+'%']].map(([key,value])=>`<div><small>${key}</small><strong>${esc(value)}</strong></div>`).join('')}</div>${isPension(S.p)?`<p class="pensionNote">${ic('info')}${pensionNote}</p>`:''}`
+ $('introResults').innerHTML=`<div class="rHeadline"><h2>${esc(routeTitle())}</h2><button class="textBtn" data-jump="3">${ic('tune')}עריכת ההשוואה</button></div>
+ ${S.pair?pairDetails(selected()):trackKeys(selected())}
+ <div class="rStats">${[['צבירה התחלתית',money(S.amount)],['הפקדה בחודש',money(S.monthly)],['בדיקה לאחור',periodName(S.period)],['תחזית קדימה',S.years?fmtYear(S.years):'—'],['תשואה משוערת',S.rate==null?'—':num(S.rate)+'%']].map(([key,value])=>`<div><small>${key}</small><strong>${esc(value)}</strong></div>`).join('')}</div>${S.pair?`<p class="productWarning">${ic('info')}<span>${pairCaution(selected())}</span></p>`:''}${hasPens(selected())?`<p class="pensionNote">${ic('info')}${pensionNote}</p>`:''}`
 }
 if(loaded)showResults();else begin();
 
 
 
 function wGuide(){
+ if(W.pos===2&&W.route==='pair')return pairGuide();
  const content=[
  ['מה משפיע על החיסכון שלכם?','נבדוק כמה כסף היה מצטבר בכל חברה, וכמה תשואה נוספת נדרשת כדי לכסות את פער דמי הניהול.','אפשר להשוות את החברה שלכם מול כמה חלופות באותו מסלול.'],
  ['מתחילים באותו מוצר','לכל מוצר יש מאפיינים משלו. כדי להשוות בצורה עקבית, נבדוק את אותן חברות במוצר אחד.','שם המוצר מופיע בדוח השנתי שקיבלתם מהחברה.'],
  ['מה משווים בתוך המסלול?','אפשר לזהות את המסלול לפי המספר שמופיע בדוח התקופתי של החברה.','גם במסלולים בעלי שם דומה, הרכב ההשקעות עשוי להיות שונה.'],
  ['המספרים שלכם','דמי הניהול האישיים מופיעים בדוח התקופתי. אפשר לעדכן אותם בנפרד לכל חברה.','גם פער קטן באחוזים מצטבר לאורך השנים. נציג את ההשפעה שלו בשקלים.'],
- ['מהעבר אל העתיד','בחישוב לאחור נשתמש בתשואות שדווחו בפועל. בחישוב קדימה אתם קובעים את הנחת התשואה.',isPension(W.product)?pensionNote:'כל תרחיש מתחיל מאותה צבירה. תשואות העבר אינן מבטיחות תשואה עתידית.']
+ ['מהעבר אל העתיד','בחישוב לאחור נשתמש בתשואות שדווחו בפועל. בחישוב קדימה אתם קובעים את הנחת התשואה.',(W.pos===4&&hasPens(activeFunds()))?pensionNote:'כל תרחיש מתחיל מאותה צבירה. תשואות העבר אינן מבטיחות תשואה עתידית.']
  ][W.pos];
  return `<aside class="guide" data-pos="${W.pos}"><div class="guideInner"><h3>${content[0]}</h3><p>${content[1]}</p><img class="guideArt" src="${logos.compareArt}" alt=""><div class="guideExtra"><div>${ic('info')}<span>${content[2]}</span></div></div></div></aside>`
 }
