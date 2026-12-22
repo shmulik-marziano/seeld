@@ -15,7 +15,7 @@ type Tool = {
 } & ({ href: string; action: string } | { status: string });
 
 // Only publish a link after a signed-out visit confirms the customer destination.
-// The staff editions of Inscomp and INSPRICE do not belong in this directory.
+// The staff editions of Inscomp and Insprice do not belong in this directory.
 const tools: Tool[] = [
   {
     brand: "SeelD Comp",
@@ -53,12 +53,13 @@ const tools: Tool[] = [
     status: "עדיין לא פתוח לציבור",
   },
   {
-    brand: "INSPRICE",
+    brand: "Insprice",
     title: "סימולטור מחירי ביטוח",
-    description: "כמה עשוי לעלות ביטוח חיים? הערכת מחיר לפי גיל וסכום הביטוח.",
+    description: "השוו מחירי ביטוח חיים, ביטוח למשכנתה, מחלות קשות ובריאות לפי פרטי המבוטחים.",
     art: "insprice",
     tone: "butter",
-    status: "עדיין לא פתוח לציבור",
+    action: "להשוואת מחירי ביטוח",
+    href: "https://seeld.co.il/insprice",
   },
 ];
 

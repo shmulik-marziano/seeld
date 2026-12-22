@@ -9,6 +9,7 @@ export const INSURANCE_GROUPS: { title: string; links: ChromeLink[] }[] = [
     title: "חיים ובריאות",
     links: [
       { href: "/insurance/life", icon: "family", label: "ביטוח חיים" },
+      { href: "/insprice", icon: "coins", label: "השוואת מחירי ביטוח חיים" },
       { href: "/insurance/mortgage", icon: "key", label: "ביטוח משכנתא" },
       { href: "/insurance/health", icon: "heart", label: "ביטוח בריאות" },
       { href: "/insurance/critical-illness", icon: "shield", label: "מחלות קשות" },

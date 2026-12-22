@@ -64,7 +64,7 @@ const Footer = () => {
             <h3>ביטוחים</h3>
             <ul>
               {insuranceLinks.map((l) => (
-                <li key={l.href}><Link to={l.href}>{l.label}</Link></li>
+                <li key={l.href}><Link to={l.href} reloadDocument={l.href === "/insprice"}>{l.label}</Link></li>
               ))}
             </ul>
           </nav>

@@ -98,8 +98,9 @@ const LifeInsurance = () => {
       heroCategory="ביטוחי חיים"
       heroTitle={<>להגן על <span className="text-[#b91c1c]">מי שחשוב לכם</span></>}
       heroDescription="ביטוח חיים נועד לעזור למשפחה שלכם להישאר מוגנת כלכלית, גם ברגע שאף אחד לא רוצה לחשוב עליו."
-      heroCTAText="קבלו הצעה מותאמת"
-      heroSecondaryCTA={{ text: "סוגי כיסויים", href: "#coverage" }}
+      heroCTAText="השוואת מחירי ביטוח חיים"
+      heroCTAHref="/insprice"
+      heroSecondaryCTA={{ text: "קבלו הצעה מותאמת", href: "#contact-form" }}
       breadcrumbLabel="ביטוח חיים"
       keyPoints={keyPoints}
       coverageCategories={coverageCategories}
