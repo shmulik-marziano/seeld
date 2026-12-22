@@ -27,7 +27,7 @@ describe("SeelD Tools", () => {
       ["SeelD Plan", "https://seeld-plan.higgsfield.app/#calculators"],
       ["SeelD Info", "https://seeld.info/"],
       ["Inscomp", null],
-      ["INSPRICE", null],
+      ["Insprice", "https://seeld.co.il/insprice"],
     ]);
     for (const [brand, destination] of destinations) {
       const card = main.getByText(brand).closest("li")!;

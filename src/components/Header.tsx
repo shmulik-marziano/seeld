@@ -209,7 +209,7 @@ const Header = () => {
                         <ul>
                           {g.links.map((l) => (
                             <li key={l.href}>
-                              <Link to={l.href} tabIndex={openMenu === hub.id ? 0 : -1}><RowIcon link={l} /><span>{l.label}</span></Link>
+                              <Link to={l.href} reloadDocument={l.href === "/insprice"} tabIndex={openMenu === hub.id ? 0 : -1}><RowIcon link={l} /><span>{l.label}</span></Link>
                             </li>
                           ))}
                         </ul>
@@ -337,7 +337,7 @@ const Header = () => {
                                 <div key={g.title}>
                                   <p className="sd-chrome-sub-title">{g.title}</p>
                                   {g.links.map((l) => (
-                                    <Link key={l.href} to={l.href} onClick={() => setIsMenuOpen(false)}><RowIcon link={l} /><span>{l.label}</span></Link>
+                                    <Link key={l.href} to={l.href} reloadDocument={l.href === "/insprice"} onClick={() => setIsMenuOpen(false)}><RowIcon link={l} /><span>{l.label}</span></Link>
                                   ))}
                                 </div>
                               ))

@@ -71,6 +71,19 @@ const Calculators = () => {
                 למחשבון ההשוואה <span className="sr-only">(נפתח בחלון חדש)</span><span aria-hidden="true">↖</span>
               </span>
             </a>
+            <a
+              href="/insprice"
+              className="mb-6 flex flex-col gap-4 rounded-3xl px-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
+              style={{ backgroundColor: "#e1f0e9", color: "#183d36", textDecoration: "none" }}
+            >
+              <span>
+                <strong className="block text-xl font-bold sm:text-2xl">השוואת מחירי ביטוח חיים</strong>
+                <span className="mt-1 block text-base">בחרו סכום ביטוח וקבלו אומדן לתשלום החודשי בחברות השונות. אפשר להשוות גם ביטוח למשכנתה, מחלות קשות ובריאות.</span>
+              </span>
+              <span className="inline-flex min-h-[46px] shrink-0 items-center justify-center gap-2 rounded-2xl px-5 py-3 font-bold" style={{ backgroundColor: "#175546", color: "#fff" }}>
+                למחשבון <bdi dir="ltr">INSPRICE</bdi>
+              </span>
+            </a>
             <div className="sd-pub-panel">
               <Tabs defaultValue="mortgage" dir="rtl">
                 <TabsList className="flex w-full flex-wrap justify-start gap-x-6 gap-y-1 sm:gap-x-8 h-auto bg-transparent p-0 mb-8 border-b rounded-none" style={{ borderColor: LINE }}>
