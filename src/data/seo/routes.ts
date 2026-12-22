@@ -392,6 +392,12 @@ export const ROUTES: RouteEntry[] = [
 
   // ───────── Tools & data ─────────
   r({
+    path: "/seeld-plan", reviewed: "2026-12-22", kind: "tool", group: "tools", changefreq: "monthly", priority: 0.9, pageType: "CollectionPage",
+    title: "SeelD Plan | תכנון פיננסי ומחשבוני חיסכון, הלוואות ופרישה | שילד",
+    description: "חשבו את צמיחת החיסכון, ההחזר החודשי וההכנסה בפרישה. אפשר לבחון את השפעת דמי הניהול, לשמור תרחישים ולהשוות ביניהם במכשיר שלכם.",
+    related: ["/seeld-tools", "/calculators", "/savings/financial-planning"],
+  }),
+  r({
     path: "/seeld-tools", reviewed: "2026-12-22", kind: "hub", group: "tools", changefreq: "weekly", priority: 0.9, pageType: "CollectionPage",
     title: "מרכז הכלים של שילד | השוואת ביטוחים, קופות ומחשבונים | SeelD Tools",
     description: "השוואת קופות גמל, פנסיה וקרנות השתלמות, מחשבונים לתרגול, חדשות ועדכונים ומידע על הזמינות של כלי השוואת ביטוחים ומחירים.",

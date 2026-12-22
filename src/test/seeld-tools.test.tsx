@@ -26,7 +26,7 @@ describe("SeelD Tools", () => {
     expect(cards).toHaveLength(5);
     const destinations = new Map([
       ["SeelD Comp", "https://seeld.co.il/calculator"],
-      ["SeelD Plan", "https://seeld-plan.higgsfield.app/#calculators"],
+      ["SeelD Plan", "https://seeld.co.il/seeld-plan"],
       ["SeelD Info", "https://seeld.info/"],
       ["Inscomp", null],
       ["Insprice", "https://seeld.co.il/insprice"],
@@ -40,6 +40,6 @@ describe("SeelD Tools", () => {
         expect(card).toHaveTextContent("עדיין לא פתוח לציבור");
       }
     }
-    expect(main.getByText("SeelD Plan").closest("li")).toHaveTextContent("לתרגול בלבד");
+    expect(main.getByText("SeelD Plan").closest("li")).toHaveTextContent("להמחשה בלבד");
   });
 });
