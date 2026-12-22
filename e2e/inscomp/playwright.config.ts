@@ -10,7 +10,8 @@ export default defineConfig({
   timeout: 32_000,
   expect: { timeout: 6_000 },
   use: {
-    baseURL: "http://127.0.0.1:4184", locale: "he-IL", serviceWorkers: "block",
+    ignoreHTTPSErrors: true, // Only the isolated local server below is allowed.
+    baseURL: "https://127.0.0.1:4184", locale: "he-IL", serviceWorkers: "block",
     screenshot: "off", trace: "off", video: "off", actionTimeout: 8_000,
   },
   projects: [
@@ -19,9 +20,10 @@ export default defineConfig({
     {name: "iphone", use: { ...devices["iPhone 13"], viewport: { width: 375, height: 812 } }},
   ],
   webServer: {
-    command: "npm run preview -- --host 127.0.0.1 --port 4184 --strictPort",
+    command: "node e2e/inscomp/preview.mjs",
+    ignoreHTTPSErrors: true, // ephemeral loopback test certificate
     cwd: process.cwd(),
-    url: "http://127.0.0.1:4184/inscomp/index.html",
+    url: "https://127.0.0.1:4184/inscomp/index.html",
     timeout: 45_000,
     reuseExistingServer: false,
   },

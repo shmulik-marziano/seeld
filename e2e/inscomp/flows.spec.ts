@@ -76,33 +76,34 @@ async function compare(page: Page, title: string) {
   await fits(page)
 }
 
+const errorLog = new WeakMap<Page,string[]>()
 test.describe('Inscomp', () => {
+    test.afterEach(async ({page})=>{ expect(errorLog.get(page) || []).toEqual([]) })
     test.beforeEach(async ({ page }) => {
       const errors: string[] = []
-      page.on('pageerror', error => errors.push(error.message))
+      errorLog.set(page,errors)
+      page.on('pageerror', error => { errors.push(error.message); console.log('app error', error.message.slice(0,200)) })
+      page.on('requestfailed', req => {
+        const url=new URL(req.url())
+        if (url.pathname.startsWith('/inscomp/')) console.log('local asset failed', url.pathname, req.failure()?.errorText)
+      })
       page.on('response', response => {
         if (new URL(response.url()).pathname.startsWith('/inscomp/') && response.status() >= 400)
           errors.push(response.status() + ' ' + new URL(response.url()).pathname)
       })
       await page.route('**/*', async route => {
         const url = new URL(route.request().url())
-        if (url.origin !== 'http://127.0.0.1:4184') return route.abort()
-        if (url.pathname === '/inscomp/data/catalog.json') {
-          expect(route.request().method()).toBe('GET')
-          return route.fulfill({ path: fixture('test-catalog.json'), contentType: 'application/json' })
-        }
-        if (url.pathname === '/inscomp') {
-          return route.fulfill({
-            path: resolve('dist/inscomp/index.html'), contentType: 'text/html; charset=utf-8',
-            headers: { 'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://qxhpolktdfgcbxtfxgov.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests" },
-          })
-        }
+        if (url.origin !== 'https://127.0.0.1:4184') return route.abort()
         if (url.pathname.startsWith('/inscomp/')) expect(route.request().method()).toBe('GET')
         return route.continue()
       })
       await page.goto('/inscomp')
-      expect(errors).toEqual([])
-      await expect(heading(page)).toContainText('איזה ביטוח')
+      try {
+        await expect(heading(page)).toContainText('איזה ביטוח')
+      } catch (err) {
+        console.log('entry failure', await page.title(), (await page.locator('body').innerText()).slice(0,120), errors)
+        throw err
+      }
       await fits(page)
     })
 
@@ -115,6 +116,23 @@ test.describe('Inscomp', () => {
         await expect(heading(page)).toContainText('איזה ביטוח')
         await expect(page.locator('button[data-category]')).toHaveCount(3)
       }
+    })
+
+    test('invalid, expired and mixed-insured reports are rejected, then a valid report works', async ({ page }) => {
+      await button(page, /יש לכם דוח/).click()
+      const input = page.getByLabel('בחירת קובץ הר הביטוח')
+      await input.setInputFiles({ name: 'bad.xlsx', mimeType: 'application/octet-stream', buffer: Buffer.from('invalid') })
+      await expect(page.locator('.cc-import-error')).toBeVisible()
+      const csv = (data: string) => ({ name: 'test.csv', mimeType: 'text/csv', buffer: Buffer.from('מזהה מבוטח,חברה,סוג ביטוח,מצב פוליסה\n' + data) })
+      await input.setInputFiles(csv('A,הראל,חיים,פעיל\nB,כלל,חיים,פעיל'))
+      await expect(page.locator('.cc-import-error')).toContainText('כמה מבוטחים')
+      await input.setInputFiles(csv('A,הראל,חיים,בוטל'))
+      await expect(page.locator('.cc-import-rows button')).toHaveCount(0)
+      await expect(page.getByText(/שורות שסומנו/)).toBeVisible()
+      await button(page, /הסרת הקובץ/).click()
+      await input.setInputFiles(fixture('har.xlsx'))
+      await expect(page.locator('.cc-import-rows button')).toHaveCount(3)
+      await fits(page)
     })
 
     test('manual life, required questions, smoker, and reset', async ({ page }) => {
