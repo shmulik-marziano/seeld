@@ -2,21 +2,24 @@ import "./ToolsWordmark.css";
 
 export default function ToolsWordmark() {
   return (
-    <div className="st-wordmark" lang="en" dir="ltr">
-      <svg className="st-glyph" aria-hidden="true" viewBox="0 0 48 48" fill="none" strokeLinecap="round" strokeLinejoin="round">
-        <g className="st-traces" stroke="currentColor" strokeWidth="2.6">
-          <path d="M6 24h5l9-9V9M24 42v-5l9-9h6" />
-          <circle cx="20" cy="6" r="2.7" />
-          <circle cx="42" cy="28" r="2.7" />
-        </g>
-        <path fill="#ddf4fc" stroke="#003d30" strokeWidth="3.1"
-          d="M33.1 5.2a10.2 10.2 0 0 0-8.3 13.2L6.4 34.2a5.4 5.4 0 1 0 7.5 7.6l15.9-18.4A10.3 10.3 0 0 0 43 14.3l-6.7 4.2-5.9-3.3-.3-5.4 5.6-4.5a10.3 10.3 0 0 0-2.6-.1Z" />
-        <circle cx="10.1" cy="38" r="2.1" fill="currentColor" />
-        <path d="m16 32 8-8" stroke="currentColor" strokeWidth="2.2" />
-        <path d="M6.7 12.2h6m-3-3v6" stroke="currentColor" strokeWidth="2.4" />
-      </svg>
+    <h1 className="st-wordmark" lang="en" dir="ltr">
       <span className="st-seeld">SeelD</span>{" "}
       <span className="st-tools">Tools</span>
-    </div>
+      <svg className="st-glyph" aria-hidden="true" viewBox="0 0 48 48" fill="none">
+        <defs>
+          <linearGradient id="st-core" x1="0" y1="0" x2="1" y2="1">
+            <stop stopColor="#38c8f3" />
+            <stop offset="1" stopColor="#087cae" />
+          </linearGradient>
+        </defs>
+        <g stroke="currentColor" strokeWidth="3" strokeLinecap="round">
+          <path d="M16 4v6m8-7v7m8-6v6M16 38v6m8-6v7m8-7v6" />
+          <path d="M4 16h6m-7 8h7m-6 8h6M38 16h6m-6 8h7m-7 8h6" />
+        </g>
+        <rect x="9" y="9" width="30" height="30" rx="7" fill="#003d30" />
+        <rect x="13" y="13" width="22" height="22" rx="4" fill="url(#st-core)" />
+        <path fill="#fff" d="M24 15.5C25 21 27 23 32.5 24 27 25 25 27 24 32.5 23 27 21 25 15.5 24 21 23 23 21 24 15.5Z" />
+      </svg>
+    </h1>
   );
 }

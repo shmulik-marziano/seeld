@@ -69,10 +69,7 @@ export default function SeeldTools() {
     <div className="sd min-h-screen" dir="rtl">
       <Header />
       <main id="main" className="sd-wrap st-portal">
-        <div className="st-heading">
-          <ToolsWordmark />
-          <h1 className="sd-h1">מה תרצו לבדוק היום?</h1>
-        </div>
+        <ToolsWordmark />
         <ul className="st-grid" aria-label="כלי ביטוח, חיסכון וחדשות">
           {tools.map((tool) => (
             <li key={tool.brand} className="st-tile" style={tintStyle(tool.tone)}>

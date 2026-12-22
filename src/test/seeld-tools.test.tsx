@@ -10,7 +10,9 @@ describe("SeelD Tools", () => {
     const { container } = render(<MemoryRouter initialEntries={["/seeld-tools"]}><SeeldTools /></MemoryRouter>);
     expect(container.querySelector('header a[href="/seeld-tools"]')).toHaveAttribute("aria-current", "page");
     expect(container.querySelector('footer a[href="/seeld-tools"]')).toBeInTheDocument();
-    expect(container.querySelector('main [lang="en"][dir="ltr"]')).toHaveTextContent("SeelD Tools");
+    const title = container.querySelector('main h1[lang="en"][dir="ltr"]')!;
+    expect(title).toHaveTextContent(/^SeelD Tools$/);
+    expect(title.lastElementChild?.matches('svg[aria-hidden="true"]')).toBe(true);
     expect(container.querySelectorAll("h1")).toHaveLength(1);
     expect(container.querySelector("main form, main input, main button, main iframe")).toBeNull();
     expect(ROUTE_BY_PATH["/seeld-tools"].pageType).toBe("CollectionPage");
