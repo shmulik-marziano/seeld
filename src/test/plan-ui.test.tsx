@@ -110,6 +110,19 @@ describe("SeelD Plan user journeys", () => {
     expect(main().getByLabelText("סכום ההלוואה")).toHaveValue("100,000");
   });
 
+  it("displays the same monetary precision in the result, legend and last data row", () => {
+    visit("future");
+    enter("הפקדה חודשית", "1000");
+    enter("תקופת החישוב", "1");
+    enter("ריבית שנתית", "12");
+    press("אפקטיבית");
+    expect(output().getByRole("status")).toHaveTextContent("124,646.5 ₪");
+    expect(output().getByRole("slider")).toHaveAttribute("aria-valuetext", expect.stringContaining("124,646.5 ₪"));
+    press("טבלה");
+    press("לעמוד הבא");
+    expect(output().getByRole("row", { name: "12 124,646.5 112,000" })).toBeVisible();
+  });
+
   it("compares two saved alternatives in selection order and shows the changed assumption", () => {
     visit("future");
     enter("הון התחלתי", "1000");
