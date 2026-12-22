@@ -1,3 +1,4 @@
+import { INSCOMP_PATH } from "@/lib/inscomp";
 import { Link } from "react-router-dom";
 import { BrandIcon } from "@/components/brand/BrandIcon";
 import { SdPic, SdIcon, useSdFont } from "@/components/sd/primitives";
@@ -16,7 +17,7 @@ import { CLIENT_AREA_ENABLED, CLIENT_ENTRY_ROUTE } from "@/lib/client-area/confi
 const doors = [
   { icon: "shield", t: "בדיקת התיק הביטוחי", s: "מיפוי הביטוחים שיש לכם היום, ושיחה על מה שחסר או כפול.", to: "/portfolio-review", tone: "sky" },
   { icon: "compass", t: "תכנון פיננסי", s: "פנסיה, חיסכון ומטרות לעתיד, בתמונה אחת ובקצב שלכם.", to: "/savings/financial-planning", tone: "butter" },
-  { icon: "search", t: "השוואת ביטוחים", s: "בדקו את מחיר ביטוח החיים והשוו כיסויי בריאות ומחלות קשות, בלי הרשמה.", to: "/inscomp", tone: "ink", badge: "Inscomp" },
+  { icon: "search", t: "השוואת ביטוחים", s: "בדקו את מחיר ביטוח החיים והשוו כיסויי בריאות ומחלות קשות, בלי הרשמה.", to: INSCOMP_PATH, tone: "ink", badge: "Inscomp" },
 ];
 
 const trust = [
@@ -42,7 +43,7 @@ const HeroSection = () => {
 
             <nav className="sd-home-doors" aria-label="שלוש דרכים להתחיל">
               {doors.map((d) => (
-                <Link key={d.to} to={d.to} reloadDocument={d.to === "/inscomp"} className={`sd-home-door is-${d.tone}`}>
+                <Link key={d.to} to={d.to} reloadDocument={d.to === INSCOMP_PATH} className={`sd-home-door is-${d.tone}`}>
                   <span className="sd-home-door-ic" aria-hidden="true"><SdIcon name={d.icon} size={40} /></span>
                   <span className="sd-home-door-tx">
                     <b>{d.t}{d.badge && <i className="sd-home-soon">{d.badge}</i>}</b>

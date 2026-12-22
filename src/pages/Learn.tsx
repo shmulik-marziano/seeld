@@ -1,3 +1,4 @@
+import { INSCOMP_PATH } from "@/lib/inscomp";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
@@ -375,7 +376,7 @@ export default function Learn() {
         <SdBand tone={p3} id="tools">
           <div className="sd-wrap">
             <PubHead title="כלים לבדיקה עצמית" />
-            <a className="sd-pub-card sd-pub-card-plain group mb-5" href="/inscomp"
+            <Link className="sd-pub-card sd-pub-card-plain group mb-5" to={INSCOMP_PATH} reloadDocument
               style={{ ["--band" as string]: PASTELS[toneAt(0)].bg, ["--band-deep" as string]: PASTELS[toneAt(0)].deep, display: "flex", flexDirection: "row", alignItems: "center", gap: "12px" }}>
               <div className="sd-pub-card-body" style={{ flex: 1 }}>
                 <h3>השוואת ביטוחים עם <bdi>Inscomp</bdi></h3>
@@ -383,7 +384,7 @@ export default function Learn() {
                 <span className="sd-pub-card-cta"><span>להשוואת הביטוחים</span>{arrow}</span>
               </div>
               <img src="/inscomp/assets/insurance/editorial/reveal.png" width="150" height="150" loading="lazy" alt="" style={{ width:"min(25%, 150px)", height:"auto", marginInlineEnd: "3%" }}/>
-            </a>
+            </Link>
             <div className="sd-pub-grid sd-pub-grid-2">
               {TOOLS.slice(0, 2).map((t, ti) => (
                 <PubArticleCard

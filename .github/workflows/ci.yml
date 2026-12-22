@@ -67,6 +67,12 @@ jobs:
           VITE_SUPABASE_PROJECT_ID: qxhpolktdfgcbxtfxgov
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.SMOKE_SUPABASE_PUBLISHABLE_KEY }}
 
+      - name: Install mobile WebKit for Inscomp
+        run: npx playwright install --with-deps webkit
+
+      - name: Inscomp browser checks with synthetic reports
+        run: npm run test:inscomp
+
       - name: AEO check
         run: npm run check:aeo
 

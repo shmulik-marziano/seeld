@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 3,
+  "title": "קטלוג סינתטי לבדיקת תוכנה בלבד",
+  "checkedAt": "2026-01-01",
+  "scope": [
+    "health",
+    "critical"
+  ],
+  "excluded": [],
+  "companies": [
+    "harel",
+    "clal"
+  ],
+  "products": [
+    {
+      "id": "test-medicine",
+      "category": "health",
+      "company": "harel",
+      "group": "תרופות",
+      "name": "תרופות בדיקה",
+      "genericName": "תרופות",
+      "subtype": "פרט",
+      "summary": "לבדיקת תוכנה בלבד",
+      "audience": "בדיקה",
+      "fit": [],
+      "coverage": [
+        "תרופות"
+      ],
+      "cautions": [],
+      "questions": [],
+      "facts": [
+        {
+          "key": "benefit_max",
+          "label": "תקרה",
+          "value": "תקרת בדיקה א",
+          "sourceId": "fixture-test-medicine"
+        }
+      ],
+      "sourceIds": [
+        "fixture-test-medicine"
+      ],
+      "edition": "01/2026",
+      "verification": "policy",
+      "marketingStatus": "official-offer",
+      "notes": "",
+      "sortOrder": 1,
+      "agencySaleApproved": null,
+      "pricing": null,
+      "checkedAt": "2026-01-01",
+      "catalogKey": "test-medicine",
+      "questionsType": "health"
+    },
+    {
+      "id": "test-transplant",
+      "category": "health",
+      "company": "harel",
+      "group": "השתלות",
+      "name": "השתלות בדיקה",
+      "genericName": "השתלות",
+      "subtype": "פרט",
+      "summary": "לבדיקת תוכנה בלבד",
+      "audience": "בדיקה",
+      "fit": [],
+      "coverage": [
+        "השתלות"
+      ],
+      "cautions": [],
+      "questions": [],
+      "facts": [
+        {
+          "key": "benefit_max",
+          "label": "תקרה",
+          "value": "תקרת בדיקה א",
+          "sourceId": "fixture-test-transplant"
+        }
+      ],
+      "sourceIds": [
+        "fixture-test-transplant"
+      ],
+      "edition": "01/2026",
+      "verification": "policy",
+      "marketingStatus": "official-offer",
+      "notes": "",
+      "sortOrder": 2,
+      "agencySaleApproved": null,
+      "pricing": null,
+      "checkedAt": "2026-01-01",
+      "catalogKey": "test-transplant",
+      "questionsType": "health"
+    },
+    {
+      "id": "test-critical",
+      "category": "critical",
+      "company": "harel",
+      "group": "מחלות קשות",
+      "name": "מחלות קשות בדיקה",
+      "genericName": "מחלות קשות",
+      "subtype": "פרט",
+      "summary": "לבדיקת תוכנה בלבד",
+      "audience": "בדיקה",
+      "fit": [],
+      "coverage": [
+        "מחלות קשות"
+      ],
+      "cautions": [],
+      "questions": [],
+      "facts": [
+        {
+          "key": "benefit_max",
+          "label": "תקרה",
+          "value": "תקרת בדיקה א",
+          "sourceId": "fixture-test-critical"
+        }
+      ],
+      "sourceIds": [
+        "fixture-test-critical"
+      ],
+      "edition": "01/2026",
+      "verification": "policy",
+      "marketingStatus": "official-offer",
+      "notes": "",
+      "sortOrder": 3,
+      "agencySaleApproved": null,
+      "pricing": null,
+      "checkedAt": "2026-01-01",
+      "catalogKey": "test-critical",
+      "questionsType": "critical"
+    },
+    {
+      "id": "test-medicine-alt",
+      "category": "health",
+      "company": "clal",
+      "group": "תרופות",
+      "name": "תרופות חלופה",
+      "genericName": "תרופות",
+      "subtype": "פרט",
+      "summary": "לבדיקת תוכנה בלבד",
+      "audience": "בדיקה",
+      "fit": [],
+      "coverage": [
+        "תרופות"
+      ],
+      "cautions": [],
+      "questions": [],
+      "facts": [
+        {
+          "key": "benefit_max",
+          "label": "תקרה",
+          "value": "תקרת בדיקה ב",
+          "sourceId": "fixture-test-medicine-alt"
+        }
+      ],
+      "sourceIds": [
+        "fixture-test-medicine-alt"
+      ],
+      "edition": "01/2026",
+      "verification": "policy",
+      "marketingStatus": "official-offer",
+      "notes": "",
+      "sortOrder": 4,
+      "agencySaleApproved": null,
+      "pricing": null,
+      "checkedAt": "2026-01-01",
+      "catalogKey": "test-medicine-alt",
+      "questionsType": "health"
+    },
+    {
+      "id": "test-critical-alt",
+      "category": "critical",
+      "company": "clal",
+      "group": "מחלות קשות",
+      "name": "מחלות קשות חלופה",
+      "genericName": "מחלות קשות",
+      "subtype": "פרט",
+      "summary": "לבדיקת תוכנה בלבד",
+      "audience": "בדיקה",
+      "fit": [],
+      "coverage": [
+        "מחלות קשות"
+      ],
+      "cautions": [],
+      "questions": [],
+      "facts": [
+        {
+          "key": "benefit_max",
+          "label": "תקרה",
+          "value": "תקרת בדיקה ב",
+          "sourceId": "fixture-test-critical-alt"
+        }
+      ],
+      "sourceIds": [
+        "fixture-test-critical-alt"
+      ],
+      "edition": "01/2026",
+      "verification": "policy",
+      "marketingStatus": "official-offer",
+      "notes": "",
+      "sortOrder": 5,
+      "agencySaleApproved": null,
+      "pricing": null,
+      "checkedAt": "2026-01-01",
+      "catalogKey": "test-critical-alt",
+      "questionsType": "critical"
+    }
+  ],
+  "sources": [
+    {
+      "id": "fixture-test-medicine",
+      "title": "מסמך בדיקה תרופות בדיקה",
+      "url": "https://example.invalid/test-medicine",
+      "kind": "policy",
+      "edition": "01/2026",
+      "checkedAt": "2026-01-01",
+      "inspection": "reviewed"
+    },
+    {
+      "id": "fixture-test-transplant",
+      "title": "מסמך בדיקה השתלות בדיקה",
+      "url": "https://example.invalid/test-transplant",
+      "kind": "policy",
+      "edition": "01/2026",
+      "checkedAt": "2026-01-01",
+      "inspection": "reviewed"
+    },
+    {
+      "id": "fixture-test-critical",
+      "title": "מסמך בדיקה מחלות קשות בדיקה",
+      "url": "https://example.invalid/test-critical",
+      "kind": "policy",
+      "edition": "01/2026",
+      "checkedAt": "2026-01-01",
+      "inspection": "reviewed"
+    },
+    {
+      "id": "fixture-test-medicine-alt",
+      "title": "מסמך בדיקה תרופות חלופה",
+      "url": "https://example.invalid/test-medicine-alt",
+      "kind": "policy",
+      "edition": "01/2026",
+      "checkedAt": "2026-01-01",
+      "inspection": "reviewed"
+    },
+    {
+      "id": "fixture-test-critical-alt",
+      "title": "מסמך בדיקה מחלות קשות חלופה",
+      "url": "https://example.invalid/test-critical-alt",
+      "kind": "policy",
+      "edition": "01/2026",
+      "checkedAt": "2026-01-01",
+      "inspection": "reviewed"
+    }
+  ],
+  "legacy": [],
+  "gaps": [],
+  "categorySources": {
+    "life": [],
+    "health": [],
+    "critical": [],
+    "accident": [],
+    "mortgage": [],
+    "travel": []
+  },
+  "notes": {},
+  "replacementReviews": []
+}

@@ -13,6 +13,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
+    "test:inscomp": "playwright test --config=e2e/inscomp/playwright.config.ts",
     "brand:shots": "node scripts/shot_brand.mjs",
     "brand:axe": "node scripts/axe_brand.mjs",
     "brand:measure": "node scripts/measure_brand.mjs",
