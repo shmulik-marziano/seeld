@@ -29,11 +29,11 @@ const tools: Tool[] = [
   {
     brand: "SeelD Plan",
     title: "מחשבונים פיננסיים",
-    description: "חשבו חיסכון עתידי או החזר הלוואה. המחשבונים מיועדים לתרגול בלבד.",
-    action: "לספריית המחשבונים",
+    description: "חשבו חיסכון, החזר הלוואה וקצבה. השוו בין תרחישים להמחשה בלבד.",
+    action: "למחשבונים ולתכנון",
     art: "plan",
     tone: "lavender",
-    href: "https://seeld-plan.higgsfield.app/#calculators",
+    href: "https://seeld.co.il/seeld-plan",
   },
   {
     brand: "SeelD Info",
