@@ -73,10 +73,10 @@ export default function SeeldTools() {
           <h1 className="sd-h1">מה תרצו לבדוק היום?</h1>
         </div>
         <ul className="st-grid" aria-label="כלי ביטוח, חיסכון וחדשות">
-          {tools.map((tool, i) => (
+          {tools.map((tool) => (
             <li key={tool.brand} className="st-tile" style={tintStyle(tool.tone)}>
               <div className="st-art" data-sketch={tool.art}>
-                <img src={`/art/tools/${tool.art}.webp`} alt="" decoding="async" loading={i < 3 ? "eager" : "lazy"} />
+                <img src={`/art/tools/${tool.art}.webp`} alt="" decoding="async" />
               </div>
               <div className="st-copy">
                 <span className="st-brand" dir="ltr">{tool.brand}</span>
