@@ -34,6 +34,7 @@ export interface RouteEntry {
   priority: number;
   /** schema.org page type when not the default WebPage. */
   pageType?: string;
+  reviewed?: string;
 }
 
 const r = (e: RouteEntry): RouteEntry => e;
@@ -390,6 +391,11 @@ export const ROUTES: RouteEntry[] = [
   }),
 
   // ───────── Tools & data ─────────
+  r({
+    path: "/seeld-tools", reviewed: "2026-12-22", kind: "hub", group: "tools", changefreq: "weekly", priority: 0.9, pageType: "CollectionPage",
+    title: "מרכז הכלים של שילד | השוואת ביטוחים, קופות ומחשבונים | SeelD Tools",
+    description: "השוואת קופות גמל, פנסיה וקרנות השתלמות, מחשבונים לתרגול, חדשות ועדכונים ומידע על הזמינות של כלי השוואת ביטוחים ומחירים.",
+  }),
   r({
     path: "/calculators", kind: "tool", group: "tools", changefreq: "monthly", priority: 0.9, pageType: "CollectionPage",
     title: "מחשבונים פיננסיים | משכנתא, פנסיה, חיסכון ומס | SEELD",

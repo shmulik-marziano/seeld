@@ -406,6 +406,7 @@ export default function Learn() {
                 </Link>
               ))}
             </div>
+            <Link to="/seeld-tools" className="sd-link mt-5">למרכז הכלים של שילד{arrow}</Link>
           </div>
         </SdBand>
 

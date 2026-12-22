@@ -15,13 +15,15 @@ type MenuId = "insurance" | "savings";
 // "צור קשר" is the primary action button on the right of the bar.
 const plainLinks = [
   { href: "/#process", label: "איך זה עובד" },
-  { href: "/learn", label: "ידע וכלים" },
+  { href: "/learn", label: "מרכז הידע" },
+  { href: "/seeld-tools", label: "כלים" },
 ];
 
 const mobileNavLinks = [
   { href: "/", label: "דף הבית" },
   { href: "/#process", label: "איך זה עובד" },
-  { href: "/learn", label: "ידע וכלים" },
+  { href: "/learn", label: "מרכז הידע" },
+  { href: "/seeld-tools", label: "כלים" },
   { href: "/calculators", label: "מחשבונים" },
   { href: "/return-tables", label: "לוח התשואות" },
   { href: "/blog", label: "בלוג" },
