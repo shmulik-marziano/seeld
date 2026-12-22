@@ -38,6 +38,8 @@
     }
   ],
   "rewrites": [
+    { "source": "/inscomp/data/catalog.json", "destination": "/api/inscomp-catalog" },
+    { "source": "/inscomp", "destination": "/inscomp/index.html" },
     { "source": "/calculator", "destination": "/calculator/index.html" },
     { "source": "/assets/:path*", "destination": "/api/asset-miss" },
     { "source": "/app/:path*", "destination": "/_shell.html" },

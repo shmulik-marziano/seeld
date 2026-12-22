@@ -8,7 +8,7 @@ import { CLIENT_AREA_ENABLED, CLIENT_ENTRY_ROUTE } from "@/lib/client-area/confi
 
 /**
  * Home hero in the kit design: serif headline, one warm sentence and three clear entrances
- * (insurance portfolio check, financial planning, personal report), a calm always-visible
+ * (insurance portfolio check, financial planning, insurance comparison), a calm always-visible
  * entrance for existing clients, and a composition of kit illustrations. Followed by the trust strip.
  * Only used by pages/Index.tsx.
  */
@@ -16,7 +16,7 @@ import { CLIENT_AREA_ENABLED, CLIENT_ENTRY_ROUTE } from "@/lib/client-area/confi
 const doors = [
   { icon: "shield", t: "בדיקת התיק הביטוחי", s: "מיפוי הביטוחים שיש לכם היום, ושיחה על מה שחסר או כפול.", to: "/portfolio-review", tone: "sky" },
   { icon: "compass", t: "תכנון פיננסי", s: "פנסיה, חיסכון ומטרות לעתיד, בתמונה אחת ובקצב שלכם.", to: "/savings/financial-planning", tone: "butter" },
-  { icon: "document", t: "הפקת דוח אישי", s: "מעלים קובץ מסלקה והר הביטוח, ומקבלים דוח מידע מסודר.", to: "/report", tone: "ink", badge: "בקרוב" },
+  { icon: "search", t: "השוואת ביטוחים", s: "בדקו את מחיר ביטוח החיים והשוו כיסויי בריאות ומחלות קשות, בלי הרשמה.", to: "/inscomp", tone: "ink", badge: "Inscomp" },
 ];
 
 const trust = [
@@ -42,7 +42,7 @@ const HeroSection = () => {
 
             <nav className="sd-home-doors" aria-label="שלוש דרכים להתחיל">
               {doors.map((d) => (
-                <Link key={d.to} to={d.to} className={`sd-home-door is-${d.tone}`}>
+                <Link key={d.to} to={d.to} reloadDocument={d.to === "/inscomp"} className={`sd-home-door is-${d.tone}`}>
                   <span className="sd-home-door-ic" aria-hidden="true"><SdIcon name={d.icon} size={40} /></span>
                   <span className="sd-home-door-tx">
                     <b>{d.t}{d.badge && <i className="sd-home-soon">{d.badge}</i>}</b>
