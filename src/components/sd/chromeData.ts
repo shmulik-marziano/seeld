@@ -43,7 +43,8 @@ export const SAVINGS_LINKS: ChromeLink[] = [
 ];
 
 export const KNOWLEDGE_LINKS: ChromeLink[] = [
-  { href: "/learn", label: "ידע וכלים" },
+  { href: "/learn", label: "מרכז הידע" },
+  { href: "/seeld-tools", label: "כלים" },
   { href: "/learn/guides", label: "מדריכים" },
   { href: "/blog", label: "בלוג" },
   { href: "/calculators", label: "מחשבונים" },

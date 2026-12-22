@@ -88,7 +88,7 @@ export function buildRouteGraph({ path, title, description }: PageInfo): Node {
     isPartOf: { "@id": SITE_ID },
     about: { "@id": ORG_ID },
     publisher: { "@id": ORG_ID },
-    dateModified: CONTENT_REVIEWED,
+    dateModified: entry?.reviewed ?? CONTENT_REVIEWED,
   };
   if (summary) page.abstract = summary;
   // Visible answer paragraph exists only on product pages (AnswerSummary component).

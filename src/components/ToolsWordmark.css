@@ -1,0 +1,48 @@
+@font-face {
+  font-family: "Orbitron Tools";
+  src: url("/fonts/orbitron-latin-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+.st-wordmark {
+  display: inline-flex;
+  direction: ltr;
+  align-items: baseline;
+  justify-content: center;
+  gap: .19em;
+  margin: 0 auto .22em;
+  font-size: clamp(1.75rem, 2.9vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  color: #003d30;
+}
+.st-glyph {
+  width: 1.16em;
+  height: 1.16em;
+  flex: none;
+  align-self: center;
+  margin-inline-end: .07em;
+  color: #119bd1;
+}
+.st-seeld { font-family: Rubik, Arial, sans-serif; letter-spacing: -.05em; }
+.st-tools {
+  font-family: "Orbitron Tools", Arial, sans-serif;
+  font-size: .89em;
+  letter-spacing: -.045em;
+  color: #087cae;
+}
+@supports (background-clip: text) {
+  .st-tools {
+    background: linear-gradient(175deg, #31b8ea 5%, #0c92c7 50%, #086e9f 97%);
+    background-clip: text;
+    color: transparent;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .st-glyph { transition: transform .22s ease-out; }
+  .st-wordmark:hover .st-glyph { transform: rotate(-12deg); }
+}
+@media (forced-colors: active), print {
+  .st-tools { background: none; color: currentColor; }
+}

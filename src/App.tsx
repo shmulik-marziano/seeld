@@ -232,6 +232,7 @@ const GuideArticle = lazy(() => import("@/pages/learn/GuideArticle"));
 const Authors = lazy(() => import("@/pages/Authors"));
 const Contact = lazy(() => import("@/pages/Contact"));
 const PortfolioReview = lazy(() => import("@/pages/PortfolioReview"));
+const SeeldTools = lazy(() => import("@/pages/SeeldTools"));
 const Calculators = lazy(() => import("@/pages/Calculators"));
 const ReturnTables = lazy(() => import("@/pages/ReturnTables"));
 const FundFinder = lazy(() => import("@/pages/FundFinder"));
@@ -395,6 +396,7 @@ const App = () => (
                 <Route path="/site-admin" element={hold(<SiteAdmin />)} />
                 <Route path="/direct-debit" element={hold(<DirectDebit />, "form")} />
                 <Route path="/article/:id" element={<Article />} />
+                <Route path="/seeld-tools" element={<SeeldTools />} />
                 <Route path="/calculators" element={<Calculators />} />
                 <Route path="/return-tables" element={<ReturnTables />} />
                 <Route path="/return-tables/:product" element={<ReturnTables />} />

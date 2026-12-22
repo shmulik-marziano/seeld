@@ -345,7 +345,7 @@ const Index = () => {
 
             <div className="sd-home-tools-head">
               <h3>ידע וכלים</h3>
-              <p>הכלים שהצוות שלנו עובד איתם, פתוחים גם לכם.</p>
+              <Link to="/seeld-tools" className="sd-link">למרכז הכלים של שילד{arrow}</Link>
             </div>
             <div className="sd-home-tools">
               {knowledgeItems.map((item) => (

@@ -50,7 +50,7 @@ export function buildSitemap(d, posts = []) {
   const alt = (loc) =>
     `<xhtml:link rel="alternate" hreflang="he-IL" href="${loc}"/><xhtml:link rel="alternate" hreflang="x-default" href="${loc}"/>`;
   const entries = d.ROUTES.map((e) => ({
-    loc: url(d, e.path), lastmod: d.CONTENT_REVIEWED, changefreq: e.changefreq, priority: e.priority.toFixed(1),
+    loc: url(d, e.path), lastmod: e.reviewed ?? d.CONTENT_REVIEWED, changefreq: e.changefreq, priority: e.priority.toFixed(1),
   }));
   for (const p of posts) {
     entries.push({
