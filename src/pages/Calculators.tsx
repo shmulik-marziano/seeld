@@ -72,7 +72,7 @@ const Calculators = () => {
               </span>
             </a>
             <a
-              href="/insprice"
+              href="https://seeld.co.il/insprice"
               className="mb-6 flex flex-col gap-4 rounded-3xl px-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
               style={{ backgroundColor: "#e1f0e9", color: "#183d36", textDecoration: "none" }}
             >
