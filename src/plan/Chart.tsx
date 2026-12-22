@@ -4,7 +4,7 @@ import type { Result } from "./engine";
 
 import { show, compact, rate } from "./format";
 
-function DataTable({ data }: { data: NonNullable<Result["schedule"]> }) {
+function DataTable({ data, unit }: { data: NonNullable<Result["schedule"]>; unit: string }) {
   const [page, change] = useState(0);
   const pages = Math.max(1, Math.ceil(data.rows.length / 12));
   const index = Math.min(page, pages - 1);
@@ -13,7 +13,7 @@ function DataTable({ data }: { data: NonNullable<Result["schedule"]> }) {
       <table className="sp-table">
         <thead><tr>{data.columns.map(label => <th key={label} scope="col">{label}</th>)}</tr></thead>
         <tbody>{data.rows.slice(index * 12, index * 12 + 12).map((row, i) =>
-          <tr key={i}>{row.map((v, j) => <td key={j}><bdi dir="ltr">{rate.format(v)}</bdi></td>)}</tr>)}</tbody>
+          <tr key={i}>{row.map((v, j) => <td key={j}><bdi dir="ltr">{j === 0 || unit === "%" ? rate.format(v) : show(v)}</bdi></td>)}</tr>)}</tbody>
       </table>
     </div>
     {pages > 1 && <div className="sp-pagination">
@@ -56,14 +56,14 @@ export default function Chart({ result, initialX }: { result: Result; initialX?:
       </div>
       <span>{table ? (schedule ? "סכומים בש״ח" : "נקודות הגרף") : xLabel + " · " + unit}</span>
     </div>
-    {table ? <DataTable key={JSON.stringify(data.rows[0])} data={data} /> : <>
+    {table ? <DataTable key={JSON.stringify(data.rows[0])} data={data} unit={unit} /> : <>
       <div className="sp-plot" dir="ltr" onPointerMove={e => {
         const box = e.currentTarget.getBoundingClientRect();
         const at = (e.clientX - box.left) / box.width * 100;
         setCursor(series.reduce((a, v, i) => Math.abs(x(v.x) - at) < Math.abs(x(series[a].x) - at) ? i : a, 0));
       }} onPointerLeave={e => { if (e.pointerType === "mouse") setCursor(null); }}>
         {ticks.map((t, i) => <div key={i} className="sp-gridline" style={{ top: (i * 25) + "%" }}>
-          <bdi>{compact.format(t)}</bdi>
+          <bdi dir="ltr">{compact.format(t)}</bdi>
         </div>)}
         <svg viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden="true">
           <defs><linearGradient id={fill} x1="0" x2="0" y1="0" y2="1">

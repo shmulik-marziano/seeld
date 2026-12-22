@@ -133,7 +133,7 @@
 .sp-plot { height:clamp(160px,14vw,215px); position:relative; margin:32px 16px 48px 78px; color:var(--sp-green); touch-action:pan-y; cursor:crosshair }
 .sp-gridline,.sp-plot svg,.sp-cross,.sp-axis,.sp-scrub { position:absolute; left:0; width:100% }
 .sp-gridline { border-top:1px dashed #d5d6d0; }
-.sp-gridline bdi { position:absolute; top:0; transform:translateY(-50%); right:calc(100% + 8px); white-space:nowrap; font-size:13px; color:var(--plan-muted) }
+.sp-gridline bdi { position:absolute; top:0; transform:translateY(-50%); right:calc(100% + 8px); width:max-content; white-space:nowrap; overflow-wrap:normal; font-size:13px; color:var(--plan-muted) }
 .sp-plot svg { height:100%; overflow:visible; stroke-linejoin:round; stroke-linecap:round; }
 .sp-axis { display:flex; justify-content:space-between; font-size:14px; color:var(--plan-muted); top:calc(100% + 10px) }
 .sp-cross { border-left:1px dashed currentColor; height:100%; width:0; pointer-events:none; }
@@ -233,7 +233,7 @@
 @media(max-width:640px) {
   .sp-wrap { padding-inline:16px }
   .sp-area { min-height:158px; padding:19px; gap:12px; border-radius:21px }
-  .sp-area .sp-art { width:min(39%,150px); inset-inline-end:2%; inset-block-end:50%; transform:translateY(50%) }
+  .sp-area .sp-art { width:min(39%,150px); inset-inline-end:2%; inset-block-end:50%; translate:0 50% }
   .sp-area h2 { margin-bottom:5px; max-width:67%; font-size:23px }
   .sp-area p { max-width:64%; font-size:15px; line-height:1.4 }
   .sp-area .sp-tile-cta { padding:4px 0 }
@@ -263,7 +263,7 @@
   .sp-metrics dd { font-size:17px }
   .sp-legend { display:grid; grid-template-columns:1fr; justify-items:start }
   .sp-plot { margin-left:64px; margin-right:8px }
-  .sp-gridline bdi { font-size:12px; white-space:normal; max-width:62px }
+  .sp-gridline bdi { font-size:12px }
   .sp-chart-top .sp-segment { width:100% }
   .sp-actions > * { width:100% }
   .sp-bottom { gap:0 }
