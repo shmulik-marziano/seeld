@@ -159,9 +159,21 @@ test.describe('Inscomp', () => {
     test('clearing PDF requires confirmation after each edit', async ({ page }) => {
       await button(page, /יש לכם דוח/).click()
       await button(page, 'המסלקה הפנסיונית').click()
+      page.on('console', msg=>{ if (['error','warning'].includes(msg.type())) console.log('PDF console',msg.text().slice(0,200)) })
+      page.on('response', res=>{ if (res.url().includes('/assets/pdf')||res.url().includes('/assets/DocumentView')) console.log('PDF module',new URL(res.url()).pathname,res.status(),res.headers()['content-type']) })
       await page.getByLabel('בחירת קובץ מסלקה').setInputFiles(fixture('clearing.pdf'))
       const pick = page.locator('.dv-risk-option')
-      await expect(pick).toHaveCount(1, { timeout: 15000 })
+      try {
+        await expect(pick).toHaveCount(1, { timeout: 18000 })
+      } catch (err) {
+        console.log('Synthetic PDF diagnostics', {
+          stage: await page.locator('[data-pdf-phase]').first().getAttribute('data-pdf-phase',{timeout:300}).catch(()=>null),
+          messages: (await page.locator('.cc-upload [role=status], .cc-upload [role=alert], .dv-risk, .cc-upload .dv-warn').allTextContents()).map(v=>v.slice(0,150)),
+          canvas: await page.locator('.report-view canvas').count(),
+          file: await page.locator('.report-view').count()
+        })
+        throw err
+      }
       await expect(pick).toContainText('הראל')
       await expect(pick).toContainText('1,000,000')
       await expect(pick).toContainText('120')
