@@ -41,6 +41,7 @@
     { "source": "/calculator", "destination": "/calculator/index.html" },
     { "source": "/review", "destination": "/review/2026-11/index.html" },
     { "source": "/review/2026-11", "destination": "/review/2026-11/index.html" },
+    { "source": "/review/subscribe", "destination": "/review/subscribe/index.html" },
     { "source": "/assets/:path*", "destination": "/api/asset-miss" },
     { "source": "/app/:path*", "destination": "/_shell.html" },
     { "source": "/report/start", "destination": "/_shell.html" },
