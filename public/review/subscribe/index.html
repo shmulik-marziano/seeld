@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#18191b">
+<title>הרבעון של SeelD · הרשמה במייל</title>
+<meta name="description" content="סקירת השווקים והחיסכון של SeelD Group, אחת לרבעון, ישר למייל.">
+<link rel="canonical" href="https://seeld.co.il/review/subscribe">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SeelD">
+<meta property="og:locale" content="he_IL">
+<meta property="og:url" content="https://seeld.co.il/review/subscribe">
+<meta property="og:title" content="הרבעון של SeelD">
+<meta property="og:description" content="סקירת השווקים והחיסכון של SeelD Group, אחת לרבעון, ישר למייל.">
+<link rel="icon" href="/review/2026-11/assets/seeld-icon.png">
+<link rel="apple-touch-icon" href="/review/2026-11/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/review/2026-11/style.css?v=5">
+<style>
+/* the page borrows the review's sheet; only the letter card and the form are its own */
+.letter{position:relative;isolation:isolate;overflow:hidden;margin:26px 0 24px;padding:30px 22px 28px;text-align:center;background:linear-gradient(180deg,#1a302cb8 0,#1a302ce6 170px,var(--green) 300px),url(/review/2026-11/assets/skyline.webp) center top/100% 330px no-repeat,var(--green);border:1px solid var(--fine);border-radius:var(--r)}
+.letter img{display:block;width:76px;height:76px;margin:0 auto 18px}
+.letter h1{font-size:42px;line-height:1.12}
+.letter .lead{margin-top:8px}
+.letter p:last-child{margin:14px auto 0;max-width:23em;color:var(--mute)}
+form{display:grid;gap:18px}
+.field{display:grid;gap:7px}
+.field span{font-weight:600}
+.field input{width:100%;min-height:56px;padding:12px 18px;border:1px solid #b89a6999;border-radius:16px;background:#232426;color:var(--cream);font:inherit}
+.field input[type=email]{direction:ltr;text-align:right}
+.field input:focus-visible,.agree input:focus-visible,.go:focus-visible,.after a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.field input[aria-invalid=true]{border-color:#f0a583}
+.agree{display:grid;grid-template-columns:26px 1fr;gap:12px;align-items:start;font-size:16px;line-height:1.6;color:var(--mute)}
+.agree input{width:24px;height:24px;margin:1px 0 0;accent-color:var(--copper)}
+.agree a,.after a{color:var(--cream);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:5px}
+.go{border:0;cursor:pointer;font-family:inherit}
+.go:hover{background:var(--copper-deep)}
+.go[disabled]{opacity:.65;cursor:default}
+.status{min-height:1.7em;text-align:center;color:#f0a583}
+.after{text-align:center;margin-top:10px}
+.trap{position:absolute;inset-inline-start:-9999px;height:0;overflow:hidden}
+[hidden]{display:none!important}
+</style>
+</head>
+<body class="night">
+<div id="publication">
+<header><a href="https://www.seeldgroup.com/" aria-label="SeelD Group"><span class="brand" role="img" aria-label="SeelD Group" dir="ltr"></span></a></header>
+<main id="pages">
+<section class="dark">
+ <div class="letter">
+  <img src="/review/subscribe/quarterly.svg" alt="" width="76" height="76">
+  <h1>הרבעון של <bdi>SeelD</bdi></h1>
+  <p class="lead">איגרת קבועה מבית הקבוצה</p>
+  <p>מה קרה בשווקים בארץ ובעולם, ואיך הסתיים הרבעון בקופות הגמל ובקרנות ההשתלמות. ארבע פעמים בשנה.</p>
+ </div>
+ <form id="join" novalidate>
+  <label class="field"><span>שם מלא</span><input name="name" autocomplete="name" maxlength="120" required></label>
+  <label class="field"><span>כתובת מייל</span><input name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" required></label>
+  <label class="trap" aria-hidden="true">אתר<input name="site" tabindex="-1" autocomplete="off"></label>
+  <label class="agree"><input name="agree" type="checkbox" required><span>אני רוצה לקבל את הרבעון של <bdi>SeelD</bdi> במייל. אפשר להפסיק בכל עת, בתשובה עם המילה "הסר". <a href="/privacy" target="_blank" rel="noopener">מדיניות הפרטיות</a></span></label>
+  <div id="check"></div>
+  <button class="go" type="submit">הרשמה לרבעון</button>
+  <p class="status" id="status" role="status"></p>
+ </form>
+ <div class="after" id="done" tabindex="-1" hidden><p class="lead">נרשמתם.</p><p>הגיליון הבא יגיע למייל שלכם כשהוא יתפרסם.</p></div>
+ <p class="after"><a href="/review">לקריאת הגיליון האחרון</a></p>
+</section>
+</main>
+<noscript>להרשמה יש להפעיל JavaScript בדפדפן.</noscript>
+</div>
+<script>
+(()=>{
+ // Same intake as every other form on the site: supabase/functions/lead-intake (kind "report", source below).
+ const INTAKE='https://qxhpolktdfgcbxtfxgov.supabase.co/functions/v1/lead-intake';
+ const SITE_KEY='0x4AAAAAAGM-qLdcAcplhLzB';
+ const form=document.getElementById('join'),status=document.getElementById('status'),button=form.querySelector('.go');
+ let token='',widget,loading,key='',sent='';
+ function load(){
+  loading??=new Promise((ok,no)=>{
+   const s=document.createElement('script');
+   s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';s.async=true;
+   s.onload=()=>window.turnstile?ok(window.turnstile):no();s.onerror=no;document.head.append(s);
+  }).then(t=>{widget=t.render('#check',{sitekey:SITE_KEY,language:'he',appearance:'interaction-only',size:'flexible',
+   callback:v=>{token=v},'expired-callback':()=>{token=''},'error-callback':()=>{token=''}})}).catch(()=>{loading=undefined});
+  return loading;
+ }
+ form.addEventListener('focusin',load,{once:true});
+ const say=(text,field)=>{
+  status.textContent=text;
+  for(const f of ['name','email'])form[f].toggleAttribute('aria-invalid',false);
+  if(field){form.elements[field].setAttribute('aria-invalid','true');form.elements[field].focus()}
+ };
+ async function waitForToken(){await load();for(let i=0;i<60&&!token;i++)await new Promise(r=>setTimeout(r,200));return token}
+ form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const name=form.elements.name.value.trim(),email=form.elements.email.value.trim().toLowerCase();
+  if(name.length<2)return say('נא למלא שם מלא.','name');
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return say('כתובת המייל אינה תקינה.','email');
+  if(!form.elements.agree.checked){say('כדי להירשם צריך לסמן את ההסכמה.');form.elements.agree.focus();return}
+  button.disabled=true;say('רושם אתכם…');
+  const body={kind:'report',full_name:name,email,payload:{subject:'quarterly',page:'/review/subscribe'},consent:true,consent_version:'quarterly-v1',source:'/review/subscribe'};
+  const hp=form.elements.site.value.trim();if(hp)body.hp=hp.slice(0,200);
+  // a retry with the same details keeps its key, so it can never register twice
+  const same=JSON.stringify(body);if(same!==sent){sent=same;key=crypto.randomUUID()}
+  try{
+   if(!await waitForToken()){say('לא הצלחנו לוודא שההרשמה אנושית. רעננו את הדף ונסו שוב.');return}
+   const res=await fetch(INTAKE,{method:'POST',headers:{'content-type':'application/json','idempotency-key':key},body:JSON.stringify({...body,turnstile_token:token})});
+   const out=await res.json().catch(()=>null);
+   if(res.ok&&out?.ok===true){form.hidden=true;const d=document.getElementById('done');d.hidden=false;d.focus();return}
+   say(res.status===429?'נשלחו יותר מדי בקשות בזמן קצר. נסו שוב בעוד כמה דקות.':res.status===400?'חלק מהפרטים לא נקלטו. בדקו את השם ואת המייל ונסו שוב.':res.status===403?'האימות נכשל. רעננו את הדף ונסו שוב.':'ההרשמה לא זמינה כרגע. נסו שוב בעוד רגע.');
+  }catch{say('אין חיבור כרגע. בדקו את החיבור ונסו שוב.')}
+  finally{button.disabled=false;token='';if(widget!==undefined)window.turnstile?.reset(widget)}
+ });
+})();
+</script>
+</body>
+</html>
