@@ -170,6 +170,17 @@ function compactHeading(){
 window.addEventListener('scroll',compactHeading,{passive:true});
 let current;
 
+// twelve ways to handle the card: turn, roll or tumble it to the right, left, up or down
+const moves=['flip-y','roll-x','tumble-x','flip-x','roll-y','tumble-y'].flatMap(m=>[[m,1],[m,-1]]);
+let deck=[],lastMove='';
+function nextMove(){
+ if(!deck.length)deck=moves.map(m=>[Math.random(),m]).sort((a,b)=>a[0]-b[0]).map(m=>m[1]);
+ // never the same kind of move twice in a row
+ const i=Math.max(0,deck.findIndex(m=>m[0]!==lastMove));
+ const [move]=deck.splice(i,1);
+ lastMove=move[0];
+ return move;
+}
 function showPage(){
  const id=location.hash.slice(1), next=pages.get(id)||pages.get('1');
  if(next===current)return;
@@ -188,10 +199,11 @@ function showPage(){
   window.scrollTo(0,0);
   compactHeading();
  };
- // a postcard turn between screens; without support, or with reduced motion, the screen simply changes
+ // a postcard move between screens; without support, or with reduced motion, the screen simply changes
  if(!current||!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches){turn();return}
- const order=[...pages.values()],root=document.documentElement;
- root.style.setProperty('--turn',order.indexOf(next)>order.indexOf(current)?1:-1);
+ const root=document.documentElement,[move,side]=nextMove();
+ root.dataset.turn=move;
+ root.style.setProperty('--s',side);
  root.style.setProperty('--head',masthead.offsetHeight+'px');
  const flip=document.startViewTransition(turn);
  flip.ready.catch(()=>{});flip.finished.catch(()=>{});
