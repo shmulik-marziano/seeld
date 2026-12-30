@@ -1,6 +1,9 @@
 /* Shared link data for the site chrome (Header + Footer). Destinations only; no copy that names people. */
 export type ChromeLink = { href: string; label: string; icon?: string };
 
+// Static publication archive served by public/letters/index.html, outside the SPA.
+export const LETTERS_PATH = "/letters";
+
 /* Kit pencil icon for a menu row: public/art/icons/<name>.svg (decorative). */
 export const iconSrc = (name: string) => `/art/icons/${name}.svg`;
 

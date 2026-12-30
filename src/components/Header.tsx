@@ -5,7 +5,7 @@ import SeeIDLogo from "@/components/SeeIDLogo";
 import { ChevronDown, Menu, User, X } from "lucide-react";
 import { ContactIcons } from "@/components/sd/ContactIcons";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { INSURANCE_GROUPS, SAVINGS_LINKS, iconSrc, type ChromeLink } from "@/components/sd/chromeData";
+import { INSURANCE_GROUPS, SAVINGS_LINKS, LETTERS_PATH, iconSrc, type ChromeLink } from "@/components/sd/chromeData";
 import "@/components/sd/chrome.css";
 import { CLIENT_ENTRY_ROUTE } from "@/lib/client-area/config";
 
@@ -24,7 +24,7 @@ const mobileNavLinks = [
   { href: "/#process", label: "איך זה עובד" },
   { href: "/learn", label: "מרכז הידע" },
   { href: "/seeld-tools", label: "כלים" },
-  { href: "/letters", label: "איגרות" },
+  { href: LETTERS_PATH, label: "איגרות" },
   { href: "/calculators", label: "מחשבונים" },
   { href: "/return-tables", label: "לוח התשואות" },
   { href: "/blog", label: "בלוג" },
@@ -357,7 +357,7 @@ const Header = () => {
                     <Link
                       key={link.href}
                       to={link.href}
-                      reloadDocument={link.href === "/letters"}
+                      reloadDocument={link.href === LETTERS_PATH}
                       aria-current={isActive(link.href) ? "page" : undefined}
                       className="sd-chrome-drawer-link sd-chrome-step"
                       style={step(1 + hubs.length + i)}

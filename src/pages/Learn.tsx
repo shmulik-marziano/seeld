@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
+import { LETTERS_PATH } from "@/components/sd/chromeData";
 import Footer from "@/components/Footer";
 import { siteSupabase } from "@/integrations/supabase/site-client";
 import { useCmaFunds, useCmaSyncStatus, formatPeriod } from "@/hooks/useCmaFunds";
@@ -282,7 +283,7 @@ export default function Learn() {
             </div>
             <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
               <Link to="/learn/guides" className="sd-link">לכל מדריכי שילד{arrow}</Link>
-              <a href="/letters" className="sd-link">איגרות שילד{arrow}</a>
+              <Link to={LETTERS_PATH} reloadDocument className="sd-link">איגרות שילד{arrow}</Link>
             </div>
           </div>
         </SdBand>
