@@ -7,6 +7,7 @@ import { BRAND_YEAR } from "@/lib/brandYear";
 import {
   INSURANCE_GROUPS,
   KNOWLEDGE_LINKS,
+  LETTERS_PATH,
   SAVINGS_LINKS,
   SERVICE_LINKS,
   SOCIAL_LINKS,
@@ -82,6 +83,7 @@ const Footer = () => {
           <nav aria-label="ידע ושירותים" className="sd-chrome-foot-col">
             <h3>ידע</h3>
             <ul>
+              <li><Link to={LETTERS_PATH} reloadDocument>איגרות שילד</Link></li>
               {KNOWLEDGE_LINKS.map((l) => (
                 <li key={l.href}><Link to={l.href}>{l.label}</Link></li>
               ))}
