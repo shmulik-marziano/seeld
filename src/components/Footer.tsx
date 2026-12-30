@@ -82,6 +82,7 @@ const Footer = () => {
           <nav aria-label="ידע ושירותים" className="sd-chrome-foot-col">
             <h3>ידע</h3>
             <ul>
+              <li><a href="/letters">איגרות שילד</a></li>
               {KNOWLEDGE_LINKS.map((l) => (
                 <li key={l.href}><Link to={l.href}>{l.label}</Link></li>
               ))}

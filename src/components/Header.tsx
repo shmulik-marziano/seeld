@@ -24,6 +24,7 @@ const mobileNavLinks = [
   { href: "/#process", label: "איך זה עובד" },
   { href: "/learn", label: "מרכז הידע" },
   { href: "/seeld-tools", label: "כלים" },
+  { href: "/letters", label: "איגרות" },
   { href: "/calculators", label: "מחשבונים" },
   { href: "/return-tables", label: "לוח התשואות" },
   { href: "/blog", label: "בלוג" },
@@ -356,6 +357,7 @@ const Header = () => {
                     <Link
                       key={link.href}
                       to={link.href}
+                      reloadDocument={link.href === "/letters"}
                       aria-current={isActive(link.href) ? "page" : undefined}
                       className="sd-chrome-drawer-link sd-chrome-step"
                       style={step(1 + hubs.length + i)}

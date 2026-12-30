@@ -280,8 +280,9 @@ export default function Learn() {
                 />
               ))}
             </div>
-            <div className="mt-8">
+            <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
               <Link to="/learn/guides" className="sd-link">לכל מדריכי שילד{arrow}</Link>
+              <a href="/letters" className="sd-link">איגרות שילד{arrow}</a>
             </div>
           </div>
         </SdBand>
