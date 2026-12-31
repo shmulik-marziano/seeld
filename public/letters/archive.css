@@ -16,16 +16,16 @@ main{flex:1;padding:clamp(32px,4vw,56px) 0 64px}
 h1{font-size:clamp(2rem,4.6vw,3.5rem);line-height:1.15;letter-spacing:-.03em;margin-bottom:28px}
 article{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-areas:"copy cover";background:var(--white);border:1px solid var(--rule);border-radius:16px;overflow:hidden}
 .copy{grid-area:copy;padding:clamp(32px,4.6vw,64px);align-self:center}
-.cover{grid-area:cover;background:var(--sage);display:grid;place-items:center;padding:44px 20px}
-.cover img{display:block;width:min(88%,326px);height:auto;border-radius:3px;box-shadow:0 9px 20px #003D3021,0 2px 0 var(--white),0 3px 0 var(--rule)}
+.cover{grid-area:cover;background:var(--sage);position:relative;overflow:hidden;min-height:360px}
+.cover img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cover:focus-visible,.primary:focus-visible{outline-color:var(--rust)}
-.cover:focus-visible{outline-offset:-5px}
+.cover:focus-visible{outline-offset:-5px;outline-color:#fff;z-index:1}
 .edition{gap:16px;color:var(--muted)}
 .edition span{font-weight:700;color:var(--rust);padding-inline-end:16px;border-inline-end:1px solid var(--rule)}
 h2{font-size:clamp(1.5rem,2.6vw,2rem);line-height:1.2;margin-block:16px}
 .copy p{color:var(--body);font-size:1.125rem;line-height:1.65}
 .links{margin-top:24px;font-weight:700}
-.primary{background:var(--green);color:var(--ivory);border-radius:12px;padding:10px 26px;justify-content:center}
+.primary{gap:9px;background:var(--green);color:var(--ivory);border-radius:12px;padding:10px 26px;justify-content:center}
 .primary:hover{background:var(--dark);text-decoration:none}
 .pdf{gap:6px}
 .contents{display:block;margin-top:32px}
@@ -40,10 +40,21 @@ footer p{font-size:.9375rem;line-height:1.65}
   header{min-height:72px}.brand img{width:96px}nav{gap:16px}
   main{padding-block:28px 40px}h1{font-size:2.15rem;margin-bottom:20px}
   article{grid-template-columns:100%;grid-template-areas:"cover" "copy"}
-  .cover{padding:24px}.cover img{width:min(58%,195px)}
+  .cover{aspect-ratio:1.45;min-height:0;width:100%}
   .copy{padding:24px 20px}.copy p{font-size:1rem}
   h2{margin-block:12px}.links{gap:8px 20px;margin-top:18px}
   .primary{padding-inline:18px}.contents{margin-top:24px}
   .footlinks{display:block}.footlinks strong{display:block}
 }
 @media(max-width:365px){.links{gap:4px 12px}.primary{padding-inline:12px}header nav{gap:10px;font-size:.9375rem}.brand img{width:82px}.copy{padding-inline:15px}}
+
+.cover:focus-visible img{outline:3px solid var(--dark);outline-offset:-8px}
+@media(min-width:801px) and (max-width:975px){
+  article{grid-template-columns:1fr 1fr}.copy{padding:28px 22px}.copy p{font-size:1rem}
+  .links{gap:6px 16px}.primary{padding-inline:12px}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .cover img{transition:transform .4s ease}.cover:hover img{transform:scale(1.022)}
+}
+main[aria-busy=true] .cover{cursor:progress}
+main[aria-busy=true] .cover:after{content:'פותחים את האיגרת…';position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:var(--green);color:white;white-space:nowrap;border-radius:10px;padding:6px 18px}

@@ -113,10 +113,11 @@
   function resize(){
     const height=stage.clientHeight, width=stage.clientWidth;
     if(!height||!width) return;
-    count=!zoom && width>=726 && width/height>1.01 ? 2:1;
-    const gutter=width<500?16:width<760?28:54;
-    const vertical=height<500?22:height<650?31:44;
-    w=Math.min(640,Math.floor((width-gutter)/count),Math.floor((height-vertical)/1.5)); h=1.5*w;
+    count=!zoom && root.clientWidth>=726 && width/height>1.01 ? 2:1;
+    const fill=root.classList.contains('immersive');
+    const gutter=fill ? (width<500?4:16) : width<500?16:width<760?28:54;
+    const vertical=fill ? 18 : height<500?22:height<650?31:44;
+    w=Math.min(fill ? 1024:640,Math.floor((width-gutter)/count),Math.floor((height-vertical)/1.5)); h=1.5*w;
     down=null;
     book.style.cssText=zoom?'':'--w:'+w+'px;--ratio:'+(w/640)+';width:'+w*count+'px;height:'+h+'px';
     draw(false);
@@ -190,7 +191,54 @@
   const stepNext=()=>go(page+visibleCount(page));
   const advance=()=>page+visibleCount(page)===total ? go(0,false) : stepNext();
   const previous=()=>{if(page>0) go(firstOf(page-1));};
-  back.onclick=previous;next.onclick=advance;
+  const root = document.documentElement, screenButton = $('#fullscreen');
+  const nativeScreen = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+  const canExpand = !!((root.requestFullscreen && document.fullscreenEnabled !== false) ||
+                      (root.webkitRequestFullscreen && document.webkitFullscreenEnabled !== false));
+  // A link opened from another app has no user activation. Use the available
+  // screen at once, then ask for native fullscreen on the first cover click.
+  let promptOnCover = canExpand && !nativeScreen() && !root.dataset.fromArchive;
+  let expanded = !promptOnCover;
+  function setScreen(on) {
+    expanded = on;
+    root.classList.toggle('immersive', on);
+    const label = on ? 'יציאה ממסך מלא' : 'מסך מלא';
+    screenButton.title = label;
+    screenButton.setAttribute('aria-label', label);
+    screenButton.setAttribute('aria-pressed', String(on));
+    screenButton.querySelector('span').textContent = label;
+    resize();
+  }
+  function enterScreen() {
+    promptOnCover = false;
+    setScreen(true);
+    if (!canExpand || nativeScreen()) return;
+    try {
+      const pending = root.requestFullscreen
+        ? root.requestFullscreen({navigationUI:'hide'}) : root.webkitRequestFullscreen();
+      pending?.catch(() => {}); // Keep the full-viewport layout if the app declines.
+    } catch {}
+  }
+  function leaveScreen() {
+    promptOnCover = false;
+    if (!nativeScreen()) { setScreen(false); return; }
+    try {
+      const pending = document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen();
+      pending?.catch(() => setScreen(nativeScreen()));
+    } catch { setScreen(nativeScreen()); }
+  }
+  for (const name of ['fullscreenchange','webkitfullscreenchange']) {
+    document.addEventListener(name, () => {
+      promptOnCover = false;
+      setScreen(nativeScreen());
+    });
+  }
+  screenButton.onclick = () => expanded ? leaveScreen() : enterScreen();
+  function openCover() {
+    if (page === 0 && promptOnCover) enterScreen();
+    advance();
+  }
+  back.onclick=previous;next.onclick=openCover;
   $('#toc').onclick=()=>{toc.showModal();toc.scrollTop=0;};
   document.querySelectorAll('dialog').forEach(dialog=>{
     dialog.querySelector('[data-close]').onclick=()=>dialog.close();
@@ -219,7 +267,8 @@
   };
   document.addEventListener('keydown',e=>{
     if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||document.querySelector('dialog[open]'))return;
-    if(e.key==='ArrowRight'||e.key==='PageDown')stepNext();
+    if(e.key==='Escape' && expanded && !nativeScreen()) leaveScreen();
+    else if(e.key==='ArrowRight'||e.key==='PageDown')stepNext();
     else if(e.key==='ArrowLeft'||e.key==='PageUp') previous();
     else if(e.key==='Home')go(0,false);
     else if(e.key==='End')go(total-1,false);
@@ -241,12 +290,14 @@
   });
   stage.addEventListener('click',e=>{
     if(performance.now()<ignoreClick||busy){e.preventDefault();e.stopPropagation();return;}
-    if(e.target.closest('.cover'))advance();
+    if(e.target.closest('.cover'))openCover();
   },true);
   window.addEventListener('hashchange',()=>{selected=fromURL();draw();});
   const refresh=()=>{cancelAnimationFrame(rafResize);rafResize=requestAnimationFrame(resize);};
   new ResizeObserver(refresh).observe(stage);
-  resize();
+  if (expanded) setScreen(true);
+  else resize();
+  if(root.dataset.fromArchive) book.focus({preventScroll:true});
   if(document.fonts) document.fonts.ready.then(fit);
   window.addEventListener('pageshow',refresh);
 })();
