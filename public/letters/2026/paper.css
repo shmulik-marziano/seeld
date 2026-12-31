@@ -288,7 +288,7 @@
 .qArrow{display:block;width:35px;height:auto;flex:none}
 .quarterBand{position:absolute;left:0;bottom:0;width:100%;padding:29px 44px 23px;background:var(--marine);color:var(--cream)}
 .issueRef{font-size:21px;line-height:1.25;font-weight:bold;color:#ffd28a;margin-bottom:17px}
-.toGuide,.toReview,.readAll,.audience,.quarterTitle,.balanceBox>div{display:flex;align-items:center;justify-content:space-between}
+.toGuide,.toReview,.readAll,.audience,.quarterTitle{display:flex;align-items:center;justify-content:space-between}
 .toGuide{padding:20px 0;border-block:1px solid #738290;border-top:1px solid #738290;border-bottom:1px solid #738290;gap:18px}
 .toGuide .monogram{width:81px;flex:none}
 .toGuide span{flex:1}
@@ -316,10 +316,6 @@
 .judgment .chaptertitle{margin-bottom:13px}
 .judgment p{font-size:25.5px;line-height:1.4}
 .judgment h3{font-size:32px;color:#234b6e;margin:20px 0 8px}
-.balanceBox{margin:19px 0 0}
-.balanceBox>div{font-size:23px;line-height:1.33;border-top:1px solid #93a5aa;padding:11px 0}
-.balanceBox>div:last-child{color:var(--rust);font-weight:bold}
-.balanceBox b{font-weight:bold}
 .judgment .human{background:var(--marine);color:var(--cream);padding:25px 44px 66px;min-height:378px;margin:13px -44px 0}
 .judgment .human h3{margin:0 0 8px;color:#ffda99}
 .judgment .human p{font-size:25px;line-height:1.4}
@@ -327,7 +323,6 @@
 .judgment .human p{font-size:24.7px;line-height:1.37}
 .judgment .human{padding-top:22px}
 .quarterBand{padding-bottom:33px}
-.judgment .balanceBox>div{padding:10px 0}
 
 .page.opening{padding-top:20px}
 .opening .letterhead{height:104px}
@@ -384,3 +379,41 @@
 .page.technology .policy{font-weight:700;color:var(--lapis);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.19em}
 .page.technology .policy:hover,.page.technology .policy:focus-visible{color:var(--rust)}
 #book:not(.large) .page.quarterly h2{font-size:38px;letter-spacing:-.025em}
+
+/* Paired examples on pages 17 and 18. Use the original type, inks and stamps. */
+.page:is(.technology,.judgment) .kicker{margin-bottom:19px}
+.page:is(.technology,.judgment) .chaptertitle{margin-bottom:13px}
+.page:is(.technology,.judgment) .chaptertitle svg{width:88px}
+.page:is(.technology,.judgment) .chaptertitle h2{font-size:48px}
+.page:is(.technology,.judgment) :is(.lead,.aiLead){font-size:28px;line-height:1.39;text-wrap:pretty}
+.technology .lead{font-weight:700;color:var(--marine)}
+.technology .privacyNote{border-top:1px solid #b3a38d;margin-top:16px;padding-top:15px}
+.technology .privacyNote h3{margin-top:0}
+.technology>h3{margin-top:15px}
+.technology .privacyNote p{font-size:24px}
+.technology .policy{display:inline-block;font-size:22px;margin-top:5px}
+.technology .cert{margin-top:20px;padding-top:25px}
+.technology .cert p{font-size:23px;line-height:1.43}
+.technology .cert h3{font-size:29px}
+.feeExample{font-size:21.5px;color:#38516a;margin:27px 0 12px}
+.feeRow{display:flex;align-items:center;justify-content:space-between;gap:8px 14px;line-height:1.42;font-size:23.5px;border-top:1px solid #94a9b4;padding:19px 0}
+.feeRow span{display:block;font-size:23px;margin-top:2px}
+.feeRow strong{font-size:26.5px;white-space:nowrap}
+.feeRow .saving{color:#1e604d}
+.feeRow .extra{color:var(--rust)}
+.feeAnswer{padding:23px 0 32px;border-top:2px solid var(--marine)}
+.feeAnswer strong{font:700 41px/1.2 var(--title);color:var(--rust)}
+.feeAnswer strong bdi{font-size:1.16em}
+.feeAnswer p{margin-top:8px;font-size:25px}
+.judgment .human{margin-top:0;padding-top:27px}
+.judgment .human p{font-size:25.5px;line-height:1.42}
+.large .page:is(.technology,.judgment) .chaptertitle h2{font-size:1.85rem}
+.large .page:is(.technology,.judgment) .chaptertitle svg{width:17%}
+.large .page:is(.technology,.judgment) :is(.lead,.aiLead){font-size:1.18rem}
+.large .page.technology .policy{font-size:1rem}
+.large .feeExample{font-size:1rem}
+.large .feeRow{flex-wrap:wrap;font-size:1.07rem}
+.large .feeRow span{font-size:1rem}
+.large .feeRow strong{font-size:1.22rem}
+.large .feeAnswer{padding-bottom:3px}
+.large .feeAnswer strong{font-size:1.85rem}
