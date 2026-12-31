@@ -14,7 +14,7 @@ describe("standalone comparison tool", () => {
     expect(page).toContain('href="https://seeld.co.il/calculator"');
     const html = read("public" + route.destination);
     expect(html).toContain('id="journeyNav"');
-    expect(html).toContain('href="https://seeld.co.il/calculators"');
+    expect(html).toContain('href="https://seeld.co.il/seeld-tools"');
     expect(html).toContain('<script id="initial" type="application/json">null</script>');
   });
 

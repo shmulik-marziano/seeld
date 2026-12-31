@@ -110,6 +110,43 @@ describe("SeelD Plan user journeys", () => {
     expect(main().getByLabelText("סכום ההלוואה")).toHaveValue("100,000");
   });
 
+  it("pins only the current calculation and drops its comparison on reset", () => {
+    visit("mortgage");
+    enter("סכום ההלוואה", "24000");
+    enter("תקופת ההלוואה", "2");
+    enter("ריבית שנתית נומינלית", "0");
+    press("הצמדה להשוואה");
+    enter("תקופת ההלוואה", "");
+    expect(output().queryByText("לפני השינוי")).toBeNull();
+    enter("תקופת ההלוואה", "4");
+    expect(output().getByRole("status")).toHaveTextContent("500 ₪");
+    expect(output().getByText("1,000 ₪")).toBeVisible();
+    expect(output().getByText("−500 ₪")).toBeVisible();
+    const changes = output().getByText("מה השתנה בחישוב?");
+    fireEvent.click(changes);
+    const details = within(changes.closest("details")!);
+    expect(details.getByText("תקופת ההלוואה")).toBeVisible();
+    expect(details.getByText("2 שנים")).toBeVisible();
+    expect(details.getByText("4 שנים")).toBeVisible();
+    expect(localStorage.getItem(STORAGE_KEY)).toBeNull();
+    press("איפוס");
+    expect(output().queryByText("הפרש")).toBeNull();
+    expect(output().getByRole("button", { name: "הצמדה להשוואה" })).toBeVisible();
+  });
+
+  it("uses percentage points and avoids comparing nominal and effective rates", () => {
+    visit("effective");
+    enter("מספר צבירות בשנה", "1");
+    press("הצמדה להשוואה");
+    enter("ריבית שנתית", "4.0123");
+    expect(output().getByText("+0.0123").parentElement).toHaveTextContent("+0.0123 נק׳ אחוז");
+    press("אפקטיבית");
+    expect(output().queryByText("הפרש")).toBeNull();
+    expect(output().getByText(/סוג התוצאה השתנה/)).toBeVisible();
+    press("סיום השוואה");
+    expect(output().queryByText(/סוג התוצאה השתנה/)).toBeNull();
+  });
+
   it("displays the same monetary precision in the result, legend and last data row", () => {
     visit("future");
     enter("הפקדה חודשית", "1000");

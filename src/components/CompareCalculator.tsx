@@ -3,6 +3,7 @@ import { Calendar, Banknote, Rocket, Scale, Baby, Star, Shield } from "lucide-re
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
+import QuickResults from "@/components/QuickResults";
 import SaveCalculationButton from "@/components/SaveCalculationButton";
 import { DISPLAY, MONO, MUTED, NAVY, TURQ, TURQ_TEXT } from "@/lib/brand";
 
@@ -115,7 +116,7 @@ const CompareCalculator = () => {
   const minProfit = Math.min(...results.map(r => r.profit));
 
   return (
-    <div className="space-y-8" dir="rtl">
+    <div className="space-y-8 qc-body" dir="rtl">
       {/* Main Investment Input - Big and Prominent */}
       <div className="space-y-3">
         <Label htmlFor="compareAmount" className={labelClass}>
@@ -126,6 +127,7 @@ const CompareCalculator = () => {
           <Input
             id="compareAmount"
             type="text"
+            inputMode="numeric"
             value={investmentAmount.toLocaleString("he-IL")}
             onChange={(e) => handleAmountChange(e.target.value)}
             className="h-20 text-center text-3xl md:text-4xl font-bold tabular-nums bg-white border-[#D9DEE4] rounded-lg text-[#203957] focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-[#203957]"
@@ -170,57 +172,65 @@ const CompareCalculator = () => {
       </div>
 
       {/* Results Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-        {results.map((track) => {
-          const Icon = track.icon;
-          const isBest = track.profit === maxProfit;
+      <QuickResults
+        inputs={{
+          "סכום להשקעה": formatCurrency(investmentAmount),
+          "תקופה בשנים": years,
+        }}
+        metrics={Object.fromEntries(results.map(t => [t.name, formatCurrency(t.finalValue)]))}
+      >
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          {results.map((track) => {
+            const Icon = track.icon;
+            const isBest = track.profit === maxProfit;
 
-          return (
-            <div
-              key={track.name}
-              className="dna-concept dna-hover relative text-center"
-              style={isBest ? { borderColor: TURQ, boxShadow: "0 0 0 1px #819B7D" } : undefined}
-            >
-              {isBest && (
-                <span
-                  className="absolute top-3 left-3 px-2 py-0.5 rounded-full text-white text-[11px] font-medium"
-                  style={{ backgroundColor: TURQ_TEXT }}
-                >
-                  תוצאה גבוהה
-                </span>
-              )}
-              <Icon className="w-6 h-6 mx-auto mt-1 mb-3" style={{ color: isBest ? TURQ : NAVY }} />
-              <h3 className="text-[17px] mb-1" style={{ fontFamily: DISPLAY, fontWeight: 700, color: NAVY }}>
-                {track.name}
-              </h3>
-              <p className="text-[14px] mb-4" style={{ color: MUTED }}>
-                <span dir="ltr" className="tabular-nums" style={{ fontFamily: MONO }}>{track.rate}%</span> בשנה
-              </p>
-
-              <p
-                className="tabular-nums mb-1.5"
-                dir="ltr"
-                style={{
-                  fontFamily: DISPLAY,
-                  fontWeight: 700,
-                  color: isBest ? TURQ : NAVY,
-                  fontSize: "clamp(1.4rem, 2vw, 1.7rem)",
-                  lineHeight: 1.15,
-                }}
+            return (
+              <div
+                key={track.name}
+                className="dna-concept dna-hover relative text-center"
+                style={isBest ? { borderColor: TURQ, boxShadow: "0 0 0 1px #819B7D" } : undefined}
               >
-                <AnimatedNumber value={track.finalValue} format={formatCurrency} />
-              </p>
+                {isBest && (
+                  <span
+                    className="absolute top-3 left-3 px-2 py-0.5 rounded-full text-white text-[11px] font-medium"
+                    style={{ backgroundColor: TURQ_TEXT }}
+                  >
+                    תוצאה גבוהה
+                  </span>
+                )}
+                <Icon className="w-6 h-6 mx-auto mt-1 mb-3" style={{ color: isBest ? TURQ : NAVY }} />
+                <h3 className="text-[17px] mb-1" style={{ fontFamily: DISPLAY, fontWeight: 700, color: NAVY }}>
+                  {track.name}
+                </h3>
+                <p className="text-[14px] mb-4" style={{ color: MUTED }}>
+                  <span dir="ltr" className="tabular-nums" style={{ fontFamily: MONO }}>{track.rate}%</span> בשנה
+                </p>
 
-              <p className="text-[14px] font-medium tabular-nums" dir="ltr" style={{ fontFamily: MONO, color: TURQ_TEXT }}>
-                +<AnimatedNumber value={track.profit} format={formatCurrency} />
-              </p>
-            </div>
-          );
-        })}
-      </div>
+                <p
+                  className="tabular-nums mb-1.5"
+                  dir="ltr"
+                  style={{
+                    fontFamily: DISPLAY,
+                    fontWeight: 700,
+                    color: isBest ? TURQ : NAVY,
+                    fontSize: "clamp(1.4rem, 2vw, 1.7rem)",
+                    lineHeight: 1.15,
+                  }}
+                >
+                  <AnimatedNumber value={track.finalValue} format={formatCurrency} />
+                </p>
+
+                <p className="text-[14px] font-medium tabular-nums" dir="ltr" style={{ fontFamily: MONO, color: TURQ_TEXT }}>
+                  +<AnimatedNumber value={track.profit} format={formatCurrency} />
+                </p>
+              </div>
+            );
+          })}
+        </div>
+      </QuickResults>
 
       {/* Comparison Summary */}
-      <div className="dna-concept !p-6">
+      <div tabIndex={-1} className="qc-breakdown dna-concept !p-6">
         <h3 className="text-[19px] mb-5" style={{ fontFamily: DISPLAY, fontWeight: 700, color: NAVY }}>
           סיכום השוואה
         </h3>
@@ -302,7 +312,7 @@ const CompareCalculator = () => {
           </div>
 
           {/* Save Button */}
-          <div className="flex justify-end pt-4">
+          <div className="flex justify-end pt-4 qc-save no-print">
             <SaveCalculationButton
               calculatorType="compare"
               inputData={{ investmentAmount, years }}

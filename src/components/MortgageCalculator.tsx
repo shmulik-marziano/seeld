@@ -3,6 +3,7 @@ import { Home, TrendingUp, Calendar } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
+import QuickResults from "@/components/QuickResults";
 import SaveCalculationButton from "@/components/SaveCalculationButton";
 import { CORAL, CORAL_TEXT, DISPLAY, MONO, MUTED, NAVY, TURQ } from "@/lib/brand";
 
@@ -34,7 +35,7 @@ const MortgageCalculator = () => {
     const monthlyRate = interestRate / 100 / 12;
     const numberOfPayments = loanTerm * 12;
 
-    if (monthlyRate === 0) {
+    if (monthlyRate === 0 || principal === 0) {
       const monthlyPayment = principal / numberOfPayments;
       return {
         monthlyPayment,
@@ -79,7 +80,7 @@ const MortgageCalculator = () => {
   };
 
   return (
-    <div className="space-y-8" dir="rtl">
+    <div className="space-y-8 qc-body" dir="rtl">
       {/* Input Section */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {/* Loan Amount */}
@@ -91,6 +92,7 @@ const MortgageCalculator = () => {
           <Input
             id="loanAmount"
             type="text"
+            inputMode="numeric"
             value={loanAmount.toLocaleString("he-IL")}
             onChange={(e) => handleLoanAmountChange(e.target.value)}
             className={inputClass}
@@ -179,46 +181,62 @@ const MortgageCalculator = () => {
       </div>
 
       {/* Results Section */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        {/* Monthly Payment - standout stat */}
-        <div className="dna-concept col-span-1 md:col-span-2 lg:col-span-1">
-          <p className="text-[14px] mb-2" style={{ color: MUTED }}>החזר חודשי</p>
-          <p
-            className="tabular-nums"
-            dir="ltr"
-            style={{ fontFamily: DISPLAY, fontWeight: 700, color: NAVY, fontSize: "clamp(1.9rem, 3vw, 2.3rem)", lineHeight: 1.15 }}
-          >
-            {formatCurrency(result.monthlyPayment)}
-          </p>
-        </div>
+      <QuickResults
+        warning={loanAmount <= 0 ? "כדי לחשב את ההחזר, הזינו סכום משכנתא גדול מאפס." : undefined}
+        inputs={{
+          "סכום המשכנתא": formatCurrency(loanAmount),
+          "ריבית שנתית": String(interestRate) + "%",
+          "תקופה בשנים": loanTerm,
+        }}
+        metrics={{
+          "החזר חודשי": formatCurrency(result.monthlyPayment),
+          "תשלום כולל": formatCurrency(result.totalPayment),
+          "ריבית כוללת": formatCurrency(result.totalInterest),
+        }}
+      >
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          {/* Monthly Payment - standout stat */}
+          <div className="dna-concept col-span-1 md:col-span-2 lg:col-span-1">
+            <p className="text-[14px] mb-2" style={{ color: MUTED }}>החזר חודשי</p>
+            <p
+              className="tabular-nums"
+              dir="ltr"
+              style={{ fontFamily: DISPLAY, fontWeight: 700, color: NAVY, fontSize: "clamp(1.9rem, 3vw, 2.3rem)", lineHeight: 1.15 }}
+            >
+              {formatCurrency(result.monthlyPayment)}
+            </p>
+          </div>
 
-        {/* Total Payment */}
-        <div className="dna-concept">
-          <p className="text-[14px] mb-2" style={{ color: MUTED }}>סה״כ תשלום</p>
-          <p className="text-[22px] font-bold tabular-nums" dir="ltr" style={{ fontFamily: MONO, color: NAVY }}>
-            {formatCurrency(result.totalPayment)}
-          </p>
-        </div>
+          {/* Total Payment */}
+          <div className="dna-concept">
+            <p className="text-[14px] mb-2" style={{ color: MUTED }}>סה״כ תשלום</p>
+            <p className="text-[22px] font-bold tabular-nums" dir="ltr" style={{ fontFamily: MONO, color: NAVY }}>
+              {formatCurrency(result.totalPayment)}
+            </p>
+          </div>
 
-        {/* Total Interest */}
-        <div className="dna-concept">
-          <p className="text-[14px] mb-2" style={{ color: MUTED }}>סה״כ ריבית</p>
-          <p className="text-[22px] font-bold tabular-nums" dir="ltr" style={{ fontFamily: MONO, color: CORAL_TEXT }}>
-            {formatCurrency(result.totalInterest)}
-          </p>
-        </div>
+          {/* Total Interest */}
+          <div className="dna-concept">
+            <p className="text-[14px] mb-2" style={{ color: MUTED }}>סה״כ ריבית</p>
+            <p className="text-[22px] font-bold tabular-nums" dir="ltr" style={{ fontFamily: MONO, color: CORAL_TEXT }}>
+              {formatCurrency(result.totalInterest)}
+            </p>
+          </div>
 
-        {/* Number of Payments */}
-        <div className="dna-concept">
-          <p className="text-[14px] mb-2" style={{ color: MUTED }}>מספר תשלומים</p>
-          <p className="text-[22px] font-bold tabular-nums" dir="ltr" style={{ fontFamily: MONO, color: NAVY }}>
-            {loanTerm * 12}
-          </p>
+          {/* Number of Payments */}
+          <div className="dna-concept">
+            <p className="text-[14px] mb-2" style={{ color: MUTED }}>מספר תשלומים</p>
+            <p className="text-[22px] font-bold tabular-nums" dir="ltr" style={{ fontFamily: MONO, color: NAVY }}>
+              {loanTerm * 12}
+            </p>
+          </div>
         </div>
-      </div>
+      </QuickResults>
+
+      {loanAmount > 0 && <>
 
       {/* Visual Breakdown */}
-      <div className="dna-concept !p-6">
+      <div tabIndex={-1} className="qc-breakdown dna-concept !p-6">
         <h3 className="text-[19px] mb-5" style={{ fontFamily: DISPLAY, fontWeight: 700, color: NAVY }}>
           פירוט התשלום
         </h3>
@@ -316,7 +334,7 @@ const MortgageCalculator = () => {
           )}
 
           {/* Save Button */}
-          <div className="flex justify-end pt-4">
+          <div className="flex justify-end pt-4 qc-save no-print">
             <SaveCalculationButton
               calculatorType="mortgage"
               inputData={{ loanAmount, interestRate, loanTerm }}
@@ -335,6 +353,7 @@ const MortgageCalculator = () => {
           </div>
         </div>
       </div>
+      </>}
     </div>
   );
 };

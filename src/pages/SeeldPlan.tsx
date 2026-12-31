@@ -158,7 +158,8 @@ export default function SeeldPlan() {
       {!home && <div className="sp-title">
         <div>
           <nav aria-label="ניווט בתכנון" className="no-print">
-            <Link to={linkTo("home")}><ArrowRight size={16}/>ראשי</Link>
+            <Link to="/seeld-tools"><ArrowRight size={16}/>מרכז הכלים</Link>
+            <ChevronLeft size={15}/><Link to={linkTo("home")}>ראשי</Link>
             {tool && <><ChevronLeft size={15}/><Link to={linkTo("calculators")}>מחשבונים</Link><ChevronLeft size={15}/><span>{tool.category}</span></>}
           </nav>
           <h1>{title}</h1>

@@ -4,6 +4,7 @@ import { Banknote, Calendar, GraduationCap, Landmark, ShieldCheck, Users } from 
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
+import QuickResults from "@/components/QuickResults";
 import SaveCalculationButton from "@/components/SaveCalculationButton";
 import { DISPLAY, MONO, MUTED, NAVY, TURQ } from "@/lib/brand";
 
@@ -70,7 +71,7 @@ const LifeInsuranceCalculator = () => {
   ];
 
   return (
-    <div className="space-y-8" dir="rtl">
+    <div className="space-y-8 qc-body" dir="rtl">
       {/* Input Section */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {/* Monthly need */}
@@ -82,6 +83,7 @@ const LifeInsuranceCalculator = () => {
           <Input
             id="lifeMonthlyNeed"
             type="text"
+            inputMode="numeric"
             value={monthlyNeed.toLocaleString("en-US")}
             onChange={(e) => handleAmountChange(e.target.value, setMonthlyNeed, 100000)}
             className={inputClass}
@@ -141,6 +143,7 @@ const LifeInsuranceCalculator = () => {
           <Input
             id="lifeDebts"
             type="text"
+            inputMode="numeric"
             value={debts.toLocaleString("en-US")}
             onChange={(e) => handleAmountChange(e.target.value, setDebts, 5000000)}
             className={inputClass}
@@ -196,6 +199,7 @@ const LifeInsuranceCalculator = () => {
           <Input
             id="lifeEducationFund"
             type="text"
+            inputMode="numeric"
             value={educationFund.toLocaleString("en-US")}
             onChange={(e) => handleAmountChange(e.target.value, setEducationFund, 1000000)}
             className={inputClass}
@@ -221,6 +225,7 @@ const LifeInsuranceCalculator = () => {
           <Input
             id="lifeExistingCover"
             type="text"
+            inputMode="numeric"
             value={existingCover.toLocaleString("en-US")}
             onChange={(e) => handleAmountChange(e.target.value, setExistingCover, 10000000)}
             className={inputClass}
@@ -239,22 +244,36 @@ const LifeInsuranceCalculator = () => {
       </div>
 
       {/* Result: recommended cover — standout stat */}
-      <div className="dna-concept !p-6">
-        <p className="text-[14px] mb-2" style={{ color: MUTED }}>סכום הכיסוי המומלץ</p>
-        <p
-          className="tabular-nums"
-          dir="ltr"
-          style={{ fontFamily: DISPLAY, fontWeight: 700, color: NAVY, fontSize: "clamp(2.2rem, 4vw, 2.9rem)", lineHeight: 1.15 }}
-        >
-          {formatCurrency(result.recommendedCover)}
-        </p>
-        <p className="text-[14px] mt-2" style={{ color: MUTED }}>
-          כך שההכנסה, החובות ועתיד הילדים מכוסים גם בלעדיכם.
-        </p>
-      </div>
+      <QuickResults
+        inputs={{
+          "צורך חודשי": formatCurrency(monthlyNeed),
+          "שנות תמיכה": supportYears,
+          "התחייבויות": formatCurrency(debts),
+          "ילדים": children,
+          "לימודים לילד": formatCurrency(educationFund),
+          "כיסוי קיים": formatCurrency(existingCover),
+        }}
+        metrics={{
+          "סכום הכיסוי": formatCurrency(result.recommendedCover),
+        }}
+      >
+        <div className="dna-concept !p-6">
+          <p className="text-[14px] mb-2" style={{ color: MUTED }}>סכום הכיסוי המומלץ</p>
+          <p
+            className="tabular-nums"
+            dir="ltr"
+            style={{ fontFamily: DISPLAY, fontWeight: 700, color: NAVY, fontSize: "clamp(2.2rem, 4vw, 2.9rem)", lineHeight: 1.15 }}
+          >
+            {formatCurrency(result.recommendedCover)}
+          </p>
+          <p className="text-[14px] mt-2" style={{ color: MUTED }}>
+            כך שההכנסה, החובות ועתיד הילדים מכוסים גם בלעדיכם.
+          </p>
+        </div>
+      </QuickResults>
 
       {/* Breakdown — the data craft */}
-      <div className="dna-concept !p-6 space-y-5">
+      <div tabIndex={-1} className="qc-breakdown dna-concept !p-6 space-y-5">
         <h3 className="text-[19px]" style={{ fontFamily: DISPLAY, fontWeight: 700, color: NAVY }}>
           איך הגענו לסכום
         </h3>
@@ -298,7 +317,7 @@ const LifeInsuranceCalculator = () => {
         </div>
 
         {/* Save Button */}
-        <div className="flex justify-end pt-2">
+        <div className="flex justify-end pt-2 qc-save no-print">
           <SaveCalculationButton
             calculatorType="life-insurance"
             inputData={{ monthlyNeed, supportYears, debts, children, educationFund, existingCover }}

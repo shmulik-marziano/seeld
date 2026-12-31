@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import ToolIntro from "@/components/ToolIntro";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { BrandIcon } from "@/components/brand/BrandIcon";
 import { ContactIcons } from "@/components/sd/ContactIcons";
 import { SdArtLayer, SdBand, SdPic, SdSubnav, tintStyle, useSdFont } from "@/components/sd/primitives";
-import { PubHead, PubHero } from "@/components/sd/pub";
+import { PubHead } from "@/components/sd/pub";
 import type { Topic } from "@/components/sd/topics";
 import { useFaqJsonLd } from "@/hooks/useFaqJsonLd";
 import RiskQuiz from "@/components/risk/RiskQuiz";
@@ -41,14 +42,14 @@ export default function RiskProfile() {
   return (
     <div className="sd sd-rk-page min-h-screen" dir="rtl" style={tintStyle(p1)}>
       <Header />
-      <main>
-        <PubHero
+      <main id="main">
+        <ToolIntro
           crumbs={[{ label: "דף הבית", to: "/" }, { label: "חיסכון ופנסיה", to: "/savings" }, { label: "אפיון רמת סיכון" }]}
-          eyebrow="כלי אפיון"
           title={RISK_COPY.title}
-          lead={RISK_COPY.intro}
-          art={TOPIC.art}
-          tint={p1}
+          lead="ארבע שאלות על התגובה שלכם לשינויים בשוק. אין צורך בפרטים אישיים, והתשובות לא נשמרות."
+          details={RISK_COPY.intro}
+          illustration="compass"
+          tone="sky"
           actions={
             <>
               <a href="#quiz" className="sd-btn">להתחלת השאלון{arrow}</a>
