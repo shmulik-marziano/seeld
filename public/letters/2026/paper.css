@@ -381,12 +381,12 @@
 .technology .lead{font-weight:700;color:var(--marine)}
 .technology .privacyNote{border-top:1px solid #b3a38d;margin-top:16px;padding-top:15px}
 .technology .privacyNote h3{margin-top:0}
-.technology>h3{margin-top:15px}
+.technology>h3{margin-top:32px}
 .technology .privacyNote p{font-size:24px}
-.technology .policy{display:inline-block;font-size:22px;margin-top:5px}
-.technology .cert{margin-top:20px;padding-top:25px}
-.technology .cert p{font-size:23px;line-height:1.43}
-.technology .cert h3{font-size:29px}
+.technology .policy{display:inline-block;font-size:23px;margin-top:19px}
+.technology .cert{margin-top:44px;padding-top:47px}
+.technology .cert p{font-size:25px;line-height:1.43}
+.technology .cert h3{font-size:32px;margin-bottom:14px}
 .feeExample{font-size:21.5px;color:#38516a;margin:27px 0 12px}
 .feeRow{display:flex;align-items:center;justify-content:space-between;gap:8px 14px;line-height:1.42;font-size:23.5px;border-top:1px solid #94a9b4;padding:19px 0}
 .feeRow span{display:block;font-size:23px;margin-top:2px}
