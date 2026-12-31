@@ -144,6 +144,8 @@ verify_jwt = false
 verify_jwt = true
 [functions.forms-intake]       # public client forms backend (/forms); Origin + Turnstile + session token + ops.config switches (forms_*) in the function and DB
 verify_jwt = false
+[functions.letter-read]        # anonymous reading counts of /letters (public/letters-reading.js); Origin allowlist + memory limit + hourly DB cap
+verify_jwt = false
 # Platform scaffolds kept until the owner decides (park them, or keep and fix). Never public.
 [functions.api-v1]
 verify_jwt = true

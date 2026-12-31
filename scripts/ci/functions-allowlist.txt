@@ -10,6 +10,7 @@ fetch-cma-data
 forms-intake
 health
 lead-intake
+letter-read
 notify-worker
 poa-intake
 sms-health
