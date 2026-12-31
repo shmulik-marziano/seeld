@@ -12,7 +12,7 @@
 .page h3{font-size:33px;margin-bottom:7px}
 .page img,.page svg{display:block}
 .page bdi{font-family:Arial,sans-serif;font-variant-numeric:tabular-nums}
-.kicker,.letterhead,.edition,.item,.newsrow,.tel,.tooltitle,.signature,.calc,.hub{display:flex;align-items:center;justify-content:space-between}
+.kicker,.letterhead,.edition,.item,.newsrow,.tel,.tooltitle,.signature,.hub{display:flex;align-items:center;justify-content:space-between}
 .kicker{margin-bottom:31px;padding-bottom:13px;border-bottom:1.5px solid currentColor;font-weight:bold;font-size:21px}
 .kicker bdi{font-size:22px;letter-spacing:.055em}
 .cover{padding:0;background:var(--ink)}
@@ -42,18 +42,6 @@
 .item>div{flex:1}
 .item p{font-size:26.5px;line-height:1.42}
 .page .lead+.item{margin-top:28px}
-.costs{background:#f8eacb}
-.example{background:var(--ink);color:var(--cream)}
-.example .kicker,.example h2{color:#faddac}
-.example .math{margin:28px 0 0}
-.calc{border-top:1px solid #b0a898;padding:15px 0}
-.calc b{display:block;font-size:25.5px}
-.calc>div>bdi{display:block;color:#c5d4ea;font-size:26px;text-align:right;letter-spacing:.01em}
-.calc strong{font-size:32px}
-.sum{background:var(--sky);color:var(--ink);margin:7px -44px 18px;padding:18px 44px 19px;font-weight:bold}
-.sum strong{display:block;line-height:1.2;font-size:64px;letter-spacing:-.03em}
-.example .caption{font-size:21px;line-height:1.4;color:#e8e2d7}
-.pension .ledger{width:100%;height:auto;margin:26px 0}
 .pension h3{color:var(--rust);margin-top:22px}
 .pension p{font-size:27px}
 .insurance .item{padding-block:19px}
@@ -98,11 +86,9 @@
 .item>div{width:500px}
 .item p{font-size:25.6px;line-height:1.39}
 .page .lead+.item{margin-top:22px}
-.calc{padding-block:12px}
-.example .math{margin-top:21px}.sum{margin-top:4px}
 .pension p{font-size:26px;line-height:1.4}
 .pension h2,.insurance h2{font-size:47px}
-.pension .ledger{margin:18px 0}.pension h3{margin-top:18px}
+.pension h3{margin-top:18px}
 .insurance .item{padding:16px 0}
 .newsrow>div{width:402px}
 .tooltitle h2{font-size:45px;white-space:nowrap}
@@ -153,13 +139,10 @@
 .page.illustration{padding:0;background:var(--cream);color:var(--ink)}
 .page.illustration:after{display:none}
 .page.illustration.lens{background:var(--marine);color:var(--cream)}
-.page.illustration.home{background:var(--sky)}
-.page.illustration.kite{background:#131d2e;color:#fff1d6}
 .plate{width:100%;height:841px;object-fit:cover}
 .insight{height:119px;display:flex;align-items:center;justify-content:center}
 .insight span{font:bold 29.3px/1.32 var(--title);letter-spacing:-.016em;white-space:nowrap;display:block;padding:18px 0}
 .insight a:hover,.insight a:focus-visible{text-decoration:underline;text-underline-offset:.24em}
-.home .insight span{font-size:30.5px}
 .page.employers{background:#faf1de}
 .page.employees{background:#dae7f3}
 .page.employers h2,.page.employees h2{font-size:46px}
@@ -195,7 +178,6 @@
 .employers .office{margin-bottom:17px}
 
 /* גיליון 01 · תהליך ההמלצה והקשר האישי */
-.example h2{font-size:47px}
 .chaptertitle,.momenthead{display:flex;justify-content:space-between;align-items:center}
 .chaptertitle{margin:-10px 0 18px}
 .chaptertitle h2,.momenthead h2{margin:0;font-size:46px}
@@ -417,3 +399,101 @@
 .large .feeRow strong{font-size:1.22rem}
 .large .feeAnswer{padding-bottom:3px}
 .large .feeAnswer strong{font-size:1.85rem}
+
+/* 05–06. A common horizon above the explanation and the illustrated calculation. */
+.page:is(.costs,.example,.scenic){isolation:isolate}
+.sky-frame,.mural{overflow:hidden;position:absolute;inset:0;z-index:-1;pointer-events:none}
+.sky-frame{top:36px;height:364px;background:#d0e2f6;box-shadow:0 -36px #d0e2f6}
+.sky-frame img{mask-image:linear-gradient(transparent,#000 15%)}
+.sky-frame img,.mural img{max-width:none;position:absolute;top:0;left:0;height:100%;width:100%}
+.costs .sky-frame img{width:250%;transform:scaleX(-1)}
+.fee-head{height:370px;color:#132c40}
+.fee-head .kicker{margin-bottom:17px}
+.fee-head h2{font-size:45px;margin-bottom:18px}
+.costs .fee-head p.lead{font-size:27px;line-height:1.42}
+.costs .item{padding:13px 0;border-color:#bfac8d}
+.fee-head+.item{border:0}
+.costs .item h3{font-size:30px;margin-bottom:5px;color:#163d44}
+.costs .item p{font-size:25px;line-height:1.34}
+.cost-total{width:314px;text-align:center}
+.cost-total strong{display:block;font:bold 91px/1 Arial,sans-serif;letter-spacing:-.045em;color:#0c4844;white-space:nowrap}
+.cost-total b{display:block;font-size:24px;line-height:1.32;text-wrap:balance;margin-top:6px}
+.example>p{font-size:25px;line-height:1.39;margin-top:10px}
+.breakdown{display:grid;grid-template-columns:repeat(3,1fr);margin:17px -8px 16px}
+.portion{display:flex;flex-direction:column;align-items:center;text-align:center;line-height:1.25;gap:6px}
+.portion svg{width:112px;margin-bottom:4px}
+.portion b{font-size:23px}
+.portion strong{font-size:39px;color:#135447;letter-spacing:-.03em}
+.portion:nth-child(2) strong{color:#21476b}
+.portion:last-child strong{color:var(--rust)}
+.portion>bdi{font-size:22px;white-space:nowrap}
+.example p.caption{border-top:1px solid #b6a789;padding-top:17px;font-size:21px;line-height:1.4;color:#344351}
+
+/* Each pair shares one image, but each individual leaf carries live type. */
+.mural img{width:200%}
+.east .mural img{right:0;left:auto}
+.page.scenic:after{display:none}
+.scenic.illustration{container-type:inline-size}
+.scenic .insight{position:absolute;display:block;height:auto;inset:auto}
+.scenic .insight span{padding:0;letter-spacing:-.035em;line-height:1.19;white-space:normal;text-align:right}
+.page.tree,.page.pension{background:#f7e2c0}
+.tree .insight{bottom:30.8%;left:3%;width:55%;color:#141f29}
+.scenic.tree .insight span{font-size:36px;font-size:5.8cqw}
+.tree .insight span::before{content:"";display:block;background:#c44414;width:12%;height:.13em;margin-bottom:.36em}
+.pension .kicker{margin-right:110px;margin-bottom:24px}
+.pension h2{font-size:43px;margin-right:127px;margin-bottom:16px}
+.pension .pension-intro{margin-right:128px}
+.pension p{font-size:25px;line-height:1.35}
+.pension h3{margin-top:20px;margin-bottom:7px}
+.pension h3:first-of-type{margin-right:108px}
+.pension h3:first-of-type+p{margin-right:54px}
+.page.insurance,.page.home.illustration{background:#102137;color:#fffaea}
+.home .insight{right:6.8%;top:6%;width:75%}
+.scenic.home .insight span{font-size:51px;font-size:8cqw;color:#fff1ce}
+.insurance h2{margin-bottom:18px;color:#ffdda1}
+.insurance .kicker{margin-bottom:23px}
+.insurance .lead{font-size:26px;line-height:1.35}
+.insurance .lead+.item{margin-top:18px}
+.insurance .item{padding:9px 0;border-top:1px solid #ede3ca57}
+.insurance .item h3{font-size:30px;color:#ffdd93}
+.insurance .item p{font-size:24.75px;line-height:1.32}
+.insurance .chip{filter:brightness(1.55)}
+.insurance .ask{margin:7px 0 0 93px;font-size:23.5px;line-height:1.38;color:#fff1cf;border-color:#ff8e46}
+.page.resources,.page.kite.illustration{background:#a9cae5;color:#0b2030}
+.kite .insight{top:55%;right:6.8%;width:69%}
+.scenic.kite .insight span{font-size:40px;font-size:6.2cqw;font-weight:700}
+.resources .kicker{margin:0 0 18px}
+.resources .sun{width:73px}
+.resources .tooltitle{margin-bottom:14px}
+.resources .tooltitle h2{font-size:48px}
+.resources p{font-size:25px;line-height:1.36}
+.resources .links{margin:13px 0 12px;column-gap:28px}
+.resources .links a{position:relative;padding:6px 0 7px;border-color:#0b203071;line-height:1.25}
+.resources .links a b{color:#112e43;font-size:24px}
+.resources .links a span{margin-top:4px;font-size:21.5px}
+.resources .links a:after{position:absolute;content:"";width:12px;height:12px;left:2px;top:15px;border:solid #174669;border-width:2px 0 0 2px}
+.resources .links a:before{position:absolute;content:"";width:18px;left:0;top:21px;height:2px;background:#174669;transform:rotate(45deg)}
+.resources .hub{background:#0d3444;color:#fff6db;padding:12px 20px}
+.resources p.caption{margin-top:11px;font-size:20px}
+.large .face .scenic.illustration{aspect-ratio:2/3;padding:0}
+.large .page.scenic .insight span{padding:0;text-align:right}
+.large .page.pension :is(.kicker,h2,p,h3),.large .page.insurance .ask{margin-right:0;margin-left:0}
+.large .page:is(.pension,.insurance,.resources) .mural{opacity:.12}
+.large .face .page .fee-head{height:auto}
+.large .page .fee-head p.lead{font-size:1.18rem}
+.large .page .fee-head h2{font-size:1.9rem}
+.large .page .sky-frame{position:relative;inset:auto;margin:-22px -6.5% 19px;width:113%;height:auto;aspect-ratio:2/1}
+.large .page.costs .sky-frame{aspect-ratio:5/1}
+.large .page .cost-total{width:auto;margin:0 auto 16px;text-align:right}
+.large .page .cost-total strong{font-size:3.7rem}
+.large .page .cost-total b{font-size:1.2rem}
+.large .page .breakdown{grid-template-columns:1fr;gap:20px;margin-inline:0}
+.large .page .portion{display:grid;grid-template-columns:32% 1fr;text-align:right;justify-items:start;column-gap:14px;row-gap:2px}
+.large .page .portion svg{grid-row:1/4;width:100%;max-width:125px}
+.large .page .portion b{font-size:18px}
+.large .page .portion br{display:none}
+.large .page .portion strong{font-size:28px}
+.large .page .portion>bdi{font-size:18px}
+.large .page.resources .tooltitle h2{font-size:1.72rem;white-space:normal}
+.large .page.resources .links a span{font-size:17px}
+.large .page:is(.example,.resources) p.caption{font-size:16px}
