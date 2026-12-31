@@ -8,7 +8,7 @@
   // Keep links sent before the extra leaves in this edition.
   const earlier=['cover','opening','method','costs','example','pension','insurance','team','news','resources','story','contact'];
   const fromURL=()=>{
-    const hash=location.hash.slice(1);
+    const hash=location.hash==='#pay'?'comparison':location.hash.slice(1);
     const key=/^p-\d+$/.test(hash)?earlier[Number(hash.slice(2))-1]:hash;
     if(/^page-\d+$/.test(hash))return Math.max(0,Math.min(total-1,Number(hash.slice(5))-1));
     return Math.max(0,library.findIndex(a=>a.dataset.chapter===key));
