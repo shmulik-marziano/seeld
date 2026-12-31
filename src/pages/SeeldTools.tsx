@@ -1,96 +1,115 @@
-import { ArrowLeft, LockKeyhole } from "lucide-react";
+import { ArrowLeft, ArrowUpLeft, LockKeyhole } from "lucide-react";
 import ToolsWordmark from "@/components/ToolsWordmark";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { tintStyle, useSdFont } from "@/components/sd/primitives";
-import type { Pastel } from "@/components/sd/topics";
+import "@/components/sd/sd.css";
+import "@/plan/plan.css";
 import "./SeeldTools.css";
 
 type Tool = {
-  brand: string;
+  brand?: string;
+  caption?: string;
   title: string;
   description: string;
-  art: "funds" | "plan" | "info" | "inscomp" | "insprice";
-  tone: Pastel;
+  art: number;
+  tone: "mint" | "lilac" | "sky" | "peach" | "butter" | "rose";
 } & ({ href: string; action: string } | { status: string });
 
-// Only publish a link after a signed-out visit confirms the customer destination.
-// The staff editions of Inscomp and Insprice do not belong in this directory.
+// Only link verified public destinations. Inscomp's staff edition is private.
 const tools: Tool[] = [
   {
-    brand: "SeelD Comp",
-    title: "השוואת קופות",
-    description: "השוו תשואות ודמי ניהול בין קרנות פנסיה, קרנות השתלמות וקופות גמל.",
-    action: "להשוואת קופות",
-    art: "funds",
-    tone: "sage",
-    href: "https://seeld.co.il/calculator",
+    title: "השוואת איזון אקטוארי",
+    description: "איך השפיעו עודפים וגירעונות על החיסכון בקרנות הפנסיה השונות?",
+    action: "להשוואת הקרנות",
+    art: 1,
+    tone: "mint",
+    href: "https://seeld.co.il/pension/balance",
   },
   {
     brand: "SeelD Plan",
     title: "מחשבונים פיננסיים",
-    description: "חשבו חיסכון, החזר הלוואה וקצבה. השוו בין תרחישים להמחשה בלבד.",
-    action: "למחשבונים ולתכנון",
-    art: "plan",
-    tone: "lavender",
+    description: "20 מחשבונים לתכנון ולהשוואת תרחישים, להמחשה בלבד.",
+    action: "לתכנון",
+    art: 0,
+    tone: "peach",
     href: "https://seeld.co.il/seeld-plan",
+  },
+  {
+    caption: "8 מחשבונים",
+    title: "חישוב מהיר",
+    description: "אומדנים למשכנתא, פנסיה, חיסכון, מס וביטוח.",
+    action: "למחשבונים",
+    art: 4,
+    tone: "sky",
+    href: "https://seeld.co.il/calculators",
+  },
+  {
+    brand: "SeelD Comp",
+    title: "השוואת קופות",
+    description: "תשואות ודמי ניהול בפנסיה, בגמל ובקרנות השתלמות.",
+    action: "להשוואת קופות",
+    art: 3,
+    tone: "butter",
+    href: "https://seeld.co.il/calculator",
+  },
+  {
+    brand: "Insprice",
+    title: "סימולטור מחירי ביטוח",
+    description: "ביטוח חיים, משכנתה, בריאות ומחלות קשות.",
+    action: "להשוואת מחירים",
+    art: 5,
+    tone: "rose",
+    href: "https://seeld.co.il/insprice",
   },
   {
     brand: "SeelD Info",
     title: "חדשות ועדכונים",
-    description: "קראו מה חדש בבינה מלאכותית, בפיננסים ובביטוח ואיך זה נוגע לכם.",
-    action: "לכתבות האחרונות",
-    art: "info",
-    tone: "rose",
+    description: "מה חדש בפיננסים, בביטוח ובבינה מלאכותית?",
+    action: "לכתבות",
+    art: 6,
+    tone: "mint",
     href: "https://seeld.info/",
   },
   {
     brand: "Inscomp",
     title: "השוואת ביטוחים",
-    description: "מה מכסה כל פוליסה? השוואת תנאים וכיסויים בין חברות ביטוח.",
-    art: "inscomp",
-    tone: "sky",
+    description: "השוואת כיסויים ותנאי פוליסה בין חברות ביטוח.",
+    art: 7,
+    tone: "lilac",
     status: "עדיין לא פתוח לציבור",
-  },
-  {
-    brand: "Insprice",
-    title: "סימולטור מחירי ביטוח",
-    description: "השוו מחירי ביטוח חיים, ביטוח למשכנתה, מחלות קשות ובריאות לפי פרטי המבוטחים.",
-    art: "insprice",
-    tone: "butter",
-    action: "להשוואת מחירי ביטוח",
-    href: "https://seeld.co.il/insprice",
   },
 ];
 
+function ToolTile({ tool }: { tool: Tool }) {
+  const backgroundPosition = (tool.art % 4) * 100 / 3 + "% " + (tool.art >= 4 ? 100 : 0) + "%";
+  const content = <>
+    <span className="sp-art" aria-hidden="true" style={{ backgroundPosition }} />
+    <div>
+      {tool.brand && <span className="st-brand" dir="ltr" lang="en">{tool.brand}</span>}
+      {tool.caption && <span className="st-brand">{tool.caption}</span>}
+      <h2>{tool.title}</h2>
+      <p>{tool.description}</p>
+    </div>
+  </>;
+  if (!("href" in tool)) return <div className="sp-area st-locked" data-tone={tool.tone}>
+    {content}
+    <span className="sp-tile-cta"><LockKeyhole size={16} aria-hidden="true" />{tool.status}</span>
+  </div>;
+  const Icon = tool.href.startsWith("https://seeld.co.il/") ? ArrowLeft : ArrowUpLeft;
+  return <a className="sp-area" data-tone={tool.tone} href={tool.href} referrerPolicy="no-referrer">
+    {content}
+    <span className="sp-tile-cta">{tool.action}<Icon aria-hidden="true" size={18}/></span>
+  </a>;
+}
+
 export default function SeeldTools() {
-  useSdFont();
   return (
-    <div className="sd min-h-screen" dir="rtl">
+    <div className="sp-root min-h-screen" dir="rtl">
       <Header />
-      <main id="main" className="sd-wrap st-portal">
+      <main id="main" className="sp sp-wrap st-portal">
         <ToolsWordmark />
-        <ul className="st-grid" aria-label="כלי ביטוח, חיסכון וחדשות">
-          {tools.map((tool) => (
-            <li key={tool.brand} className="st-tile" style={tintStyle(tool.tone)}>
-              <div className="st-art" data-sketch={tool.art}>
-                <img src={`/art/tools/${tool.art}.webp`} alt="" decoding="async" />
-              </div>
-              <div className="st-copy">
-                <span className="st-brand" dir="ltr">{tool.brand}</span>
-                <h2>{tool.title}</h2>
-                <p>{tool.description}</p>
-                {"href" in tool ? (
-                  // /calculator is a standalone document outside the React router.
-                  <a className="st-action" href={tool.href} referrerPolicy="no-referrer">
-                    {tool.action}<ArrowLeft aria-hidden="true" size={19} strokeWidth={1.8} />
-                  </a>
-                ) : (
-                  <span className="st-status"><LockKeyhole size={16} aria-hidden="true" />{tool.status}</span>
-                )}
-              </div>
-            </li>
-          ))}
+        <ul className="sp-areas st-grid" aria-label="כלי ביטוח, חיסכון וחדשות">
+          {tools.map(tool => <li key={tool.title}><ToolTile tool={tool} /></li>)}
         </ul>
       </main>
       <Footer />
