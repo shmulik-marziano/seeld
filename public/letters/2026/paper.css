@@ -356,11 +356,11 @@
 .opening .credit{margin-top:15px;padding-top:10px}
 
 /* Closing page — the illustration continues behind the two marks. */
-.contact .footline{bottom:0;padding:16px 39px 0;height:206px}
-.firm-marks{display:grid;grid-template-columns:1fr 12px 1fr;align-items:center;justify-items:center;direction:rtl;max-width:488px;margin:0 auto}
+.contact .footline{bottom:0;padding:10px 39px 0;height:206px}
+.firm-marks{display:grid;grid-template-columns:1fr 12px 1fr;align-items:center;justify-items:center;direction:rtl;max-width:510px;margin:0 auto}
 .firm-marks img{height:auto}
-.firm-marks .agency-mark{width:65%;filter:brightness(0) invert(1) sepia(.16)}
-.firm-marks .partner-mark{width:88%;filter:grayscale(1) invert(1) contrast(1.34) brightness(1.22) sepia(.16);mix-blend-mode:screen}
+.firm-marks .agency-mark{width:73%}
+.firm-marks .partner-mark{width:96%;filter:invert(1) hue-rotate(180deg) saturate(1.4);mix-blend-mode:screen}
 .mark-divider{display:flex;align-items:center;justify-content:center;width:1px;height:50px;background:linear-gradient(#d3b479 calc(50% - 8px),transparent 0 calc(50% + 8px),#d3b479 0)}
 .mark-divider:before{content:"";flex:none;width:5px;height:5px;transform:rotate(45deg);background:#efcb8e}
 .contact .disclosure{position:absolute;bottom:23px;right:34px;max-width:405px;text-align:right;text-wrap:pretty;font:400 16px/1.4 var(--ui);color:#e0e8f1}
