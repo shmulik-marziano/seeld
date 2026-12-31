@@ -42,8 +42,7 @@ const directory = [
   ...tools.map(t => ({ label: t.title, search: t.category + " " + t.question, to: linkTo(t.id), id: t.id, group: "SeelD Plan" })),
   ...[
     ["השוואת קופות ודמי ניהול", "/calculator", "פנסיה תשואות גמל השתלמות חברות"],
-    ["השוואת איזון אקטוארי", "https://seeld-pension.smshmil.chatgpt.site/balance/", "עודף גירעון פנסיה"],
-    ["השוואת הוצאות ניהול השקעות", "https://seeld-pension.smshmil.chatgpt.site/expenses/", "הוצאות ישירות תפעוליות מסלול פנסיה כיסוי חלקי"],
+    ["השוואת איזון אקטוארי", "https://seeld.co.il/pension/balance", "עודף גירעון פנסיה"],
     ["חישוב עלויות בקופות", "/fund-finder", "דמי ניהול"],
     ["ביטוח חיים", "/insprice/index.html", "ריסק"],
     ["ביטוח חיים למשכנתה", "/insprice/mortgage.html", "משכנתא"],

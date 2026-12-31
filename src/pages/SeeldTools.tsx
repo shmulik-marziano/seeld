@@ -23,15 +23,7 @@ const tools: Tool[] = [
     action: "להשוואת הקרנות",
     art: 1,
     tone: "mint",
-    href: "https://seeld-pension.smshmil.chatgpt.site/balance/",
-  },
-  {
-    title: "השוואת הוצאות ניהול השקעות",
-    description: "ההוצאות בפועל לפי מסלולי הפנסיה, בנפרד מדמי הניהול. הנתונים זמינים לחלק מהמסלולים.",
-    action: "להשוואת ההוצאות",
-    art: 2,
-    tone: "lilac",
-    href: "https://seeld-pension.smshmil.chatgpt.site/expenses/",
+    href: "https://seeld.co.il/pension/balance",
   },
   {
     brand: "SeelD Plan",

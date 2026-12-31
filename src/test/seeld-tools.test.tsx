@@ -19,14 +19,13 @@ describe("SeelD Tools", () => {
     expect(answerSummaries["/seeld-tools"]).toBeTruthy();
   });
 
-  it("leads with both pension comparisons and links only to verified visitor destinations", () => {
+  it("leads with the actuarial comparison and links only to verified visitor destinations", () => {
     const { container } = render(<MemoryRouter initialEntries={["/seeld-tools"]}><SeeldTools /></MemoryRouter>);
     const main = within(container.querySelector("main")!);
     const cards = main.getAllByRole("listitem");
-    expect(cards).toHaveLength(8);
+    expect(cards).toHaveLength(7);
     const destinations = new Map([
-      ["השוואת איזון אקטוארי", "https://seeld-pension.smshmil.chatgpt.site/balance/"],
-      ["השוואת הוצאות ניהול השקעות", "https://seeld-pension.smshmil.chatgpt.site/expenses/"],
+      ["השוואת איזון אקטוארי", "https://seeld.co.il/pension/balance"],
       ["חישוב מהיר", "https://seeld.co.il/calculators"],
       ["SeelD Comp", "https://seeld.co.il/calculator"],
       ["SeelD Plan", "https://seeld.co.il/seeld-plan"],
@@ -34,10 +33,9 @@ describe("SeelD Tools", () => {
       ["Inscomp", null],
       ["Insprice", "https://seeld.co.il/insprice"],
     ]);
-    expect(main.getAllByRole("link")).toHaveLength(7);
+    expect(main.getAllByRole("link")).toHaveLength(6);
     expect(cards[0]).toHaveTextContent("השוואת איזון אקטוארי");
-    expect(cards[1]).toHaveTextContent("השוואת הוצאות ניהול השקעות");
-    expect(cards[1]).toHaveTextContent("לחלק מהמסלולים");
+    expect(cards[1]).toHaveTextContent("SeelD Plan");
     for (const [label, destination] of destinations) {
       const card = main.getByText(label).closest("li")!;
       expect(within(card).getByRole("heading", { level: 2 })).toBeInTheDocument();
