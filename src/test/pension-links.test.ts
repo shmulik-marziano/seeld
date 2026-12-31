@@ -23,8 +23,24 @@ describe("Public pension comparison", () => {
     }
   });
 
-  it("keeps preview hosts and the incomplete expenses tool out of the public journey", () => {
-    for (const file of [issue, hub, balance, "public/pension/app.js", "src/pages/Calculators.tsx"]) {
+  it("serves the expense comparison only from the first-party tools hub", () => {
+    const route = "/pension/expenses";
+    const entry = read("public" + route + "/index.html");
+    expect(JSON.parse(read("vercel.json")).rewrites).toContainEqual({
+      source: route, destination: route + "/index.html",
+    });
+    expect(entry).toContain('rel="canonical" href="https://seeld.co.il/pension/expenses"');
+    expect(entry).toContain("noindex,nofollow");
+    expect(read(hub)).toContain('href: "https://seeld.co.il/pension/expenses"');
+    for (const file of ["data.js", "app.js", "style.css"]) {
+      expect(entry).toContain('="' + route + "/" + file + '"');
+      expect(read("public" + route + "/" + file)).toBeTruthy();
+    }
+    expect(read(hub) + entry).not.toMatch(/chatgpt|\bgpt\b|openai\.com/i);
+  });
+
+  it("keeps the letter, calculators and actuarial comparison separate", () => {
+    for (const file of [issue, balance, "public/pension/app.js", "src/pages/Calculators.tsx"]) {
       expect(read(file)).not.toMatch(/chatgpt|\bgpt\b|openai\.com|\/expenses\b/i);
     }
   });

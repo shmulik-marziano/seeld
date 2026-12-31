@@ -40,6 +40,7 @@
   "rewrites": [
     { "source": "/calculator", "destination": "/calculator/index.html" },
     { "source": "/pension/balance", "destination": "/pension/balance/index.html" },
+    { "source": "/pension/expenses", "destination": "/pension/expenses/index.html" },
     { "source": "/review", "destination": "/review/2026-11/index.html" },
     { "source": "/review/2026-11", "destination": "/review/2026-11/index.html" },
     { "source": "/review/subscribe", "destination": "/review/subscribe/index.html" },

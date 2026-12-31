@@ -14,15 +14,12 @@
 @media (min-width: 931px) {
   .st-grid { grid-template-columns: repeat(6, minmax(0, 1fr)) }
   .st-grid li { grid-column: span 2 }
-  .st-grid li:nth-child(-n+2), .st-grid li:nth-last-child(-n+2) { grid-column: span 3 }
+  .st-grid li:nth-child(-n+2) { grid-column: span 3 }
   .st-grid li:nth-child(-n+2) .sp-area { min-height: 214px; padding: 25px 26px 18px }
   .st-grid li:nth-child(-n+2) h2 { font-size: clamp(26px, 2.2vw, 28px); margin-bottom: 12px }
   .st-grid li:nth-child(-n+2) .sp-art { width: 33%; max-width: 168px }
   .st-grid li:nth-child(-n+2) p { max-width: 66%; font-size: 17px; line-height: 1.5 }
   .st-grid li:nth-child(n+3) .sp-art { max-width: 132px }
-}
-@media (min-width: 641px) and (max-width: 930px) {
-  .st-grid li:last-child { grid-column: 1 / -1 }
 }
 @media (min-width: 641px) and (max-width: 1080px) {
   .st-grid .sp-area { padding: 18px 16px 14px }
