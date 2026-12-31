@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useState, useMemo, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpDown } from "lucide-react";
+import ToolIntro from "@/components/ToolIntro";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { useInvestmentTracks } from "@/hooks/useInvestmentTracks";
@@ -12,7 +13,7 @@ const TRACKS_SOURCE = IS_V2 ? "רשות שוק ההון, ביטוח וחיסכו
 import { productTypeLabels, specializationLabels, companyLabels } from "@/types/fund";
 import type { Fund, ProductType, Specialization, ManagingCompany } from "@/types/fund";
 import { BrandIcon } from "@/components/brand/BrandIcon";
-import { SdBand, SdCrumbs, SdPic, tintStyle, useSdFont } from "@/components/sd/primitives";
+import { SdBand, SdPic, tintStyle, useSdFont } from "@/components/sd/primitives";
 import { topicFor } from "@/components/sd/topics";
 import "@/components/sd/sd.css";
 import "@/components/sd/SavingsPageSd.css";
@@ -32,8 +33,8 @@ const fmt = (n: number | null | undefined) => (missing(n) ? NONE : `${(n as numb
 const feeText = (v: number | null | undefined) => (missing(v) ? "לא פורסם" : `${v}%`);
 const fmtAssets = (m: number | null | undefined) =>
   missing(m) ? NONE : (m as number) >= 1000 ? `${((m as number) / 1000).toFixed(1)} מיליארד` : `${(m as number).toLocaleString("he-IL")} מיליון`;
-// Periods a new track has not lived through come as 0 in the source; that is "no data", not a 0.00% return.
-const ret = (v: number | null | undefined) => (v === 0 ? null : v);
+// The legacy feed used a zero placeholder; the current source sends null for missing periods.
+const ret = (v: number | null | undefined) => (!IS_V2 && v === 0 ? null : v);
 const n0 = (v: number | null | undefined) => (missing(v) ? 0 : (v as number));
 
 const sortLabel: Record<SortKey, string> = { name: "שם", year1: "תשואת 12 חודשים", year3: "תשואת 3 שנים", year5: "תשואת 5 שנים", fees: "דמי ניהול", assets: "היקף נכסים" };
@@ -132,7 +133,7 @@ function PersonalTrackChecker({ trackData }: { trackData: Fund[] }) {
 
   return (
     <section aria-labelledby="checker-title">
-      <div className="mb-8">
+      <div className="mb-4">
         <h2 id="checker-title" className="dna-display leading-tight" style={{ fontSize: "clamp(24px, 3vw, 30px)" }}>
           בדקו את המסלול שלכם
         </h2>
@@ -202,7 +203,7 @@ function PersonalTrackChecker({ trackData }: { trackData: Fund[] }) {
               <dl className="flex gap-10 shrink-0">
                 <div>
                   <dt className="text-[14px] mb-1" style={{ color: MUTED }}>תשואה 12 חודשים</dt>
-                  <dd className="tabular-nums text-[26px] font-bold leading-tight" dir="ltr" style={{ color: selectedFund.returns.year1 < 0 ? RUST_TEXT : GREEN }}>
+                  <dd className="tabular-nums text-[26px] font-bold leading-tight" dir="ltr" style={{ color: (selectedFund.returns.year1 ?? 0) < 0 ? RUST_TEXT : GREEN }}>
                     {fmt(selectedFund.returns.year1)}
                   </dd>
                 </div>
@@ -370,7 +371,8 @@ const InvestmentTracks = () => {
   };
 
   // Stats
-  const avgReturn = filtered.length > 0 ? filtered.reduce((s, f) => s + f.returns.year1, 0) / filtered.length : null;
+  const published = filtered.map(f => ret(f.returns.year1)).filter((v): v is number => v != null && Number.isFinite(v));
+  const avgReturn = published.length ? published.reduce((sum, v) => sum + v, 0) / published.length : null;
   const uniqueCompanies = new Set(filtered.map(f => f.company)).size;
 
   // Active product types for tabs
@@ -395,10 +397,10 @@ const InvestmentTracks = () => {
     ? trackData.reduce((m, f) => (/^\d{4}-\d{2}$/.test(f.lastUpdate) && f.lastUpdate > m ? f.lastUpdate : m), "")
     : "";
   const dataStatus = tracksLoading
-    ? "טוען נתונים עדכניים מהמאגר. בינתיים מוצגים נתונים מקומיים."
+    ? "טוען נתונים עדכניים מהמאגר. בינתיים מוצגים נתונים להמחשה בלבד."
     : isLive
       ? (asOf ? `הנתונים נטענו מהמאגר העדכני, נכון ל${formatPeriod(Number(asOf.replace("-", "")))}.` : "הנתונים נטענו מהמאגר העדכני.")
-      : "המאגר העדכני לא זמין כרגע. מוצגים נתונים מקומיים מהעדכון האחרון שנשמר.";
+      : "המאגר העדכני לא זמין כרגע. מוצגים נתוני גיבוי להמחשה בלבד, ללא תשואות.";
 
   const sortButton = (key: SortKey, label: string) => (
     <button type="button" onClick={() => toggleSort(key)} className="inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap transition-opacity hover:opacity-80">
@@ -433,51 +435,43 @@ const InvestmentTracks = () => {
     <div className="sd min-h-screen" dir="rtl" style={tintStyle(p1)}>
       <Header />
 
-      <main>
-        {/* HERO (kit) */}
-        <section className="sd-hero">
-          <div className="sd-wrap sd-hero-grid">
-            <div className="sd-hero-copy">
-              <SdCrumbs items={[{ label: "דף הבית", to: "/" }, { label: "מסלולי השקעה" }]} />
-              <span className="sd-eyebrow">השוואת מסלולים</span>
-              <h1 className="sd-h1 mt-5">מסלולי השקעה</h1>
-              <p className="sd-text mt-6" style={{ color: "var(--muted)" }}>
-                השוואת תשואות, דמי ניהול וחשיפות של מסלולי ההשקעה בישראל:
-                קרנות השתלמות, קופות גמל, קרנות פנסיה ופוליסות חיסכון.
-              </p>
-              <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-2 text-[15px]" style={{ color: "var(--muted)" }}>
-                <div className="flex gap-2">
-                  <dt>מקור הנתונים:</dt>
-                  <dd className="font-bold" style={{ color: "var(--ink)" }}>{TRACKS_SOURCE}</dd>
-                </div>
+      <main id="main">
+        <ToolIntro
+          crumbs={[{ label: "דף הבית", to: "/" }, { label: "מסלולי השקעה" }]}
+          title="מסלולי השקעה"
+          lead="השוו תשואות, דמי ניהול וחשיפות בקרנות השתלמות, קופות גמל, קרנות פנסיה ופוליסות חיסכון."
+          tone="lilac"
+          illustration="magnifier"
+          secondary={<Link to="/contact" className="sd-link">תיאום שיחה<BrandIcon name="arrow-left" size={18} /></Link>}
+          actions={
+            <>
+              <a href="#checker-title" className="sd-btn">לבדיקת המסלול<BrandIcon name="arrow-left" size={18} /></a>
+              <a href="#all-tracks-title" className="sd-link">לכל המסלולים<BrandIcon name="arrow-left" size={18} /></a>
+            </>
+          }
+          meta={
+            <>
+              <dl>
+                <div><dt>מקור הנתונים:</dt><dd><b>{TRACKS_SOURCE}</b></dd></div>
               </dl>
-              <p className="mt-2 text-[14px]" style={{ color: "var(--muted)" }} role="status">{dataStatus}</p>
-              <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
-                <a href="#checker-title" className="sd-btn">בדקו את המסלול שלכם<BrandIcon name="arrow-left" size={18} /></a>
-                <a href="#all-tracks-title" className="sd-link">לכל המסלולים<BrandIcon name="arrow-left" size={18} /></a>
-                <Link to="/contact" className="sd-link">רוצים עזרה בבחירה? תיאום שיחה<BrandIcon name="arrow-left" size={18} /></Link>
+              <p role="status">{dataStatus}</p>
+            </>
+          }
+        >
+          <dl className="sd-sav-stats">
+            {heroStats.map((stat) => (
+              <div key={stat.label}>
+                <dd dir="ltr" className="tabular-nums">{stat.value}</dd>
+                <dt>{stat.label}</dt>
               </div>
-            </div>
-            <div className="sd-stage" aria-hidden="true">
-              <SdPic name={topic.art} sizes="(min-width:1024px) 520px, 90vw" priority />
-            </div>
-          </div>
-          <div className="sd-wrap">
-            <dl className="sd-sav-stats">
-              {heroStats.map((stat) => (
-                <div key={stat.label}>
-                  <dd dir="ltr" className="tabular-nums">{stat.value}</dd>
-                  <dt>{stat.label}</dt>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </section>
+            ))}
+          </dl>
+        </ToolIntro>
 
         {/* Tool body: checker + full table + educational content */}
         <SdBand tone="butter" id="checker">
           <div className="sd-wrap">
-            <PersonalTrackChecker trackData={trackData} />
+            <PersonalTrackChecker key={isLive ? "live" : "offline"} trackData={trackData} />
           </div>
         </SdBand>
 

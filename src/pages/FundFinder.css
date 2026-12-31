@@ -1,0 +1,84 @@
+.ff {
+  background: transparent;
+  --ff-line: var(--plan-line);
+  --ff-surface: var(--paper);
+}
+.ff-nav, .ff-nav a, .ff-back, .ff-intro, .ff-continue {
+  display: flex; align-items: center; gap: 8px;
+}
+.ff-nav, .ff-continue { justify-content: space-between; flex-wrap: wrap; }
+.ff-nav { margin: 12px 0; }
+.ff-nav a, .ff-back { font-weight: 700; min-height: 48px; color: var(--tone-deep); }
+.ff-nav a:last-child { background: var(--ff-surface); padding-inline: 16px; border-radius: 12px; border: 1px solid var(--ff-line); }
+.ff-nav a:hover, .ff-back:hover { text-decoration: underline; text-underline-offset: .2em; }
+.ff-intro {
+  background: var(--plan-tint); color: var(--tone-deep); border-radius: 20px;
+  justify-content: space-between; gap: 16px; padding: 20px clamp(16px, 3vw, 32px);
+}
+.ff-intro img { width: min(22%, 180px); height: auto; mix-blend-mode: multiply; }
+.ff-intro h1 { font-size: clamp(28px, 3vw, 40px); letter-spacing: -.02em; text-wrap: balance; }
+.ff-intro p { max-width: 59ch; font-size: clamp(16px, 1.4vw, 18px); line-height: 1.5; margin-top: 8px; }
+.ff-status { margin: 12px 4px; color: var(--plan-muted); font-size: 14px; }
+.ff-explorer { scroll-margin-top: 88px; }
+.ff-selection, .ff-review > .ff-tray {
+  padding: clamp(12px, 2vw, 24px); border: 1px solid var(--ff-line); background: var(--ff-surface); border-radius: 18px;
+}
+.ff-tray { margin-bottom: 16px; }
+.ff-tray button { max-width: 100%; }
+.ff-tray svg { flex: none; }
+.ff-selection #fund-search { padding-inline-end: 52px; }
+.ff-selection input[type=search]::-webkit-search-cancel-button { display: none; }
+.ff-selection [aria-label="סוג מוצר"] button[aria-pressed=true] {
+  background: var(--tone-deep) !important; border-color: var(--tone-deep) !important;
+}
+.ff-selection button:not([role=checkbox]), .ff .btn-secondary { min-height: 48px; }
+.ff-selection [aria-label="סוג מוצר"] button { font-size: 15px; }
+.ff .ff-selection table.dna-data th { background: var(--plan-tint); color: var(--tone-deep); padding-block: 0; }
+.ff .ff-selection table.dna-data tbody tr[style] { box-shadow: inset -4px 0 var(--tone-deep); }
+.ff-continue {
+  position: sticky; z-index: 5; inset-block-end: calc(82px + var(--sd-cookie-lift, 0px) + env(safe-area-inset-bottom, 0px));
+  border: 1px solid var(--ff-line); border-radius: 16px; padding: 12px 16px;
+  background: var(--sp-paper); box-shadow: 0 3px 18px var(--line);
+}
+.ff-continue > div { display: flex; align-items: center; flex-wrap: wrap; gap: 0 16px; }
+.ff-continue > div button { font-size: 14px; text-decoration: underline; text-underline-offset: .2em; }
+.ff .btn-primary { background: var(--tone-deep); color: var(--paper); border-radius: 12px; white-space: normal; max-width: 100%; min-height: 48px; gap: 8px; }
+.ff .btn-primary:hover { filter: brightness(.9); }
+.ff .field { min-width: 0; max-width: 100%; }
+.ff-review .dna-concept { min-width: 0; }
+.ff-cost-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 415px), 1fr)); gap: 14px; }
+.ff-cost-row { background: var(--sp-paper); min-width: 0; overflow-wrap: anywhere; }
+.ff-cost-index {
+  display: grid; place-items: center; flex: none; width: 39px; height: 39px;
+  border-radius: 13px; background: var(--plan-tint); color: var(--tone-deep); font-weight: 700;
+}
+.ff-selection .sm\:hidden > button[aria-pressed=true] { border-inline-start: 4px solid var(--tone-deep); }
+.ff-selection .sm\:hidden > button { padding-inline: 6px; }
+@media (min-width: 640px) and (max-width: 1220px) {
+  .ff-continue { margin-inline: 64px; }
+}
+@media (max-width: 639px) {
+  .ff.sp-wrap { padding-inline: 16px; }
+  .ff-intro { display: grid; grid-template-columns: auto 24%; gap: 8px; padding-block: 14px; }
+  .ff-intro > div { display: contents; }
+  .ff-intro h1 { grid-row: 1; }
+  .ff-intro p { grid-column: 1 / -1; margin-top: 0; }
+  .ff-intro img { grid-area: 1 / 2; width: 100%; }
+  .ff-selection [aria-label="סוג מוצר"] button { flex: 1 1 28%; font-size: 14px; padding: 6px 8px; justify-content: center; }
+  .ff-continue { inset-block-end: max(var(--sd-cookie-lift, 0px), calc(64px + env(safe-area-inset-bottom, 0px))); padding: 8px 12px; }
+  .ff-continue > div { justify-content: space-between; width: 100%; }
+  .ff-continue .btn-primary { width: 100%; }
+  .ff-continue > div button { min-height: 38px; }
+  .ff-nav { margin-block: 8px; }
+  .ff-nav a:last-child { padding-inline: 8px; }
+  .ff .ff-nav a { font-size: 15px; }
+}
+@media (max-width: 480px) {
+  .ff-cost-actions button { width: 100%; padding-inline: 8px; }
+}
+@media print {
+  .ff-cost-row, .ff-review [role="status"] li, .ff-review dl { break-inside: avoid; }
+  .ff-review .ff-cost-row input { display: block; border: none; height: auto; padding: 0; }
+  .ff-nav, .ff-back, .ff-continue, .ff-tray, .ff-intro img, .ff-review input, .ff-review button { display:none; }
+  .ff.sp-wrap { min-height: auto; padding: 0; }
+}

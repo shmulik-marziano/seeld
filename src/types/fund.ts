@@ -141,10 +141,10 @@ export interface Fund {
 
   // תשואות מצטברות (null = הנתון לא פורסם לקופה זו)
   returns: {
-    month: number;      // תשואת חודש אחרון (%)
-    ytd: number;        // תשואה מתחילת השנה (%)
-    year1: number;      // תשואה מתחילת השנה (%) — בנתונים חיים זהה ל-ytd
-    year2: number;      // תשואה ממוצעת שנתית 24 חוד. (%)
+    month: number | null;      // תשואת חודש אחרון (%)
+    ytd: number | null;        // תשואה מתחילת השנה (%)
+    year1: number | null;      // תשואה ל־12 חודשים, רק כשהיא מדווחת
+    year2: number | null;      // תשואה ממוצעת שנתית 24 חוד. (%)
     year3: number | null; // תשואה ממוצעת שנתית 36 חוד. (%)
     year5: number | null; // תשואה ממוצעת שנתית 60 חוד. (%)
   };

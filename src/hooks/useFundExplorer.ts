@@ -46,7 +46,7 @@ const initialState: ExplorerState = {
 /** Sort keys map onto the Fund shape; nulls always sink, in both directions. */
 function valueFor(fund: Fund, key: SortKey): number | string | null {
   switch (key) {
-    case 'ytd': return fund.returns.year1 ?? null;
+    case 'ytd': return fund.returns.ytd ?? null;
     case 'year3': return fund.returns.year3 ?? null;
     case 'year5': return fund.returns.year5 ?? null;
     case 'fee': return fund.fees.savingsFeePercent ?? null;
@@ -76,9 +76,12 @@ export function useFundExplorer(liveFunds?: Fund[]) {
   const allFunds = liveFunds && liveFunds.length > 0 ? liveFunds : staticFunds;
   const [state, setState] = useState<ExplorerState>(initialState);
 
+  // The offline snapshot has fewer product types than the live feed.
+  const productTypes = useMemo(() => new Set(allFunds.map(f => f.productType)), [allFunds]);
+  const productType = productTypes.has(state.productType) ? state.productType : allFunds[0]?.productType;
   const poolForProduct = useMemo(
-    () => allFunds.filter((f) => f.productType === state.productType),
-    [allFunds, state.productType]
+    () => allFunds.filter((f) => f.productType === productType),
+    [allFunds, productType]
   );
 
   /** Companies and specializations actually present in this product category,
@@ -201,6 +204,8 @@ export function useFundExplorer(liveFunds?: Fund[]) {
 
   return {
     ...state,
+    productType,
+    productTypes,
     results,
     selectedFunds,
     poolSize: poolForProduct.length,

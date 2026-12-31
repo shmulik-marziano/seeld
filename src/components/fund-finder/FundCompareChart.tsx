@@ -30,7 +30,7 @@ const Pct = ({ value }: { value: number | null | undefined }) => {
 
 export default function FundCompareChart({ funds }: FundCompareChartProps) {
   const maxReturn = useMemo(
-    () => Math.max(...funds.map((f) => f.returns.year1), 1),
+    () => Math.max(...funds.map((f) => Math.abs(f.returns.ytd ?? 0)), 0),
     [funds]
   );
 
@@ -43,13 +43,13 @@ export default function FundCompareChart({ funds }: FundCompareChartProps) {
         השוואת תשואות מתחילת השנה
       </h3>
       <p className="mt-1 mb-5 text-[14px]" style={{ color: MUTED }}>
-        אורך הפס יחסי לתשואה הגבוהה ביותר בהשוואה.
+        אורך הפס משקף את גודל השינוי. סימן מינוס מציין ירידה.
       </p>
 
       <ul className="space-y-3.5">
         {funds.map((fund) => {
-          const v = fund.returns.year1;
-          const barWidth = Math.min(100, Math.max(8, (v / maxReturn) * 100));
+          const v = fund.returns.ytd;
+          const barWidth = v == null || !maxReturn ? 0 : (Math.abs(v) / maxReturn) * 100;
           return (
             <li key={fund.id}>
               <div className="flex items-baseline justify-between gap-4 text-[15px]">
@@ -64,7 +64,7 @@ export default function FundCompareChart({ funds }: FundCompareChartProps) {
               <div className="mt-1.5 h-3 overflow-hidden rounded-[4px]" style={{ backgroundColor: TINT_SAGE }}>
                 <div
                   className="h-full rounded-[4px] transition-[width] duration-200 ease-out"
-                  style={{ width: `${barWidth}%`, backgroundColor: v < 0 ? RUST : GREEN }}
+                  style={{ width: `${barWidth}%`, backgroundColor: v != null && v < 0 ? RUST : GREEN }}
                 />
               </div>
             </li>
@@ -90,7 +90,7 @@ export default function FundCompareChart({ funds }: FundCompareChartProps) {
                 <tr key={fund.id}>
                   <td>{fund.name}</td>
                   <td className="num"><Pct value={fund.returns.month} /></td>
-                  <td className="num"><Pct value={fund.returns.year1} /></td>
+                  <td className="num"><Pct value={fund.returns.ytd} /></td>
                   <td className="num"><Pct value={fund.returns.year3} /></td>
                   <td className="num"><Pct value={fund.returns.year5} /></td>
                 </tr>

@@ -133,10 +133,10 @@ function dbRowToFund(row: CmaFundRow): Fund {
     specialization,
     stockExposure: stockPct,
     returns: {
-      month: row.monthly_yield ?? 0,
-      ytd: row.ytd_yield ?? 0,
-      year1: row.ytd_yield ?? 0, // YTD — labeled as such in the UI
-      year2: row.avg_annual_yield_3yrs ?? 0, // not displayed
+      month: row.monthly_yield,
+      ytd: row.ytd_yield,
+      year1: null, // This feed does not include trailing 12 months.
+      year2: null, // no 24-month figure in this feed
       year3: row.avg_annual_yield_3yrs,
       year5: row.avg_annual_yield_5yrs,
     },
