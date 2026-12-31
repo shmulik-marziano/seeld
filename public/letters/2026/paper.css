@@ -470,19 +470,19 @@
 .page.resources,.page.kite.illustration{background:#a9cae5;color:#0b2030}
 .kite .insight{top:55%;right:6.8%;width:69%}
 .scenic.kite .insight span{font-size:40px;font-size:6.2cqw;font-weight:700}
-.resources .kicker{margin:0 0 18px}
-.resources .sun{width:73px}
-.resources .tooltitle{margin-bottom:14px}
+.resources .kicker{margin:0 0 11px}
+.resources .sun{width:64px}
+.resources .tooltitle{margin-bottom:9px}
 .resources .tooltitle h2{font-size:48px}
-.resources p{font-size:25px;line-height:1.36}
-.resources .links{margin:13px 0 12px;column-gap:28px}
-.resources .links a{position:relative;padding:6px 0 7px;border-color:#0b203071;line-height:1.25}
+.resources p{font-size:24px;line-height:1.31}
+.resources .links{margin:10px 0 10px;column-gap:28px}
+.resources .links a{position:relative;padding:4px 0;border-color:#0b203071;line-height:1.25}
 .resources .links a b{color:#112e43;font-size:24px}
-.resources .links a span{margin-top:4px;font-size:21.5px}
-.resources .links a:after{position:absolute;content:"";width:12px;height:12px;left:2px;top:15px;border:solid #174669;border-width:2px 0 0 2px}
-.resources .links a:before{position:absolute;content:"";width:18px;left:0;top:21px;height:2px;background:#174669;transform:rotate(45deg)}
-.resources .hub{background:#0d3444;color:#fff6db;padding:12px 20px}
-.resources p.caption{margin-top:11px;font-size:20px}
+.resources .links a span{margin-top:2px;font-size:21.5px}
+.resources .links a:after{position:absolute;content:"";width:12px;height:12px;left:2px;top:13px;border:solid #174669;border-width:2px 0 0 2px}
+.resources .links a:before{position:absolute;content:"";width:18px;left:0;top:19px;height:2px;background:#174669;transform:rotate(45deg)}
+.resources .hub{background:#0d3444;color:#fff6db;padding:9px 20px}
+.resources p.caption{margin-top:8px;font-size:20px}
 .large .face .scenic.illustration{aspect-ratio:2/3;padding:0}
 .large .page.scenic .insight span{padding:0;text-align:right}
 .large .page.pension :is(.kicker,h2,p,h3),.large .page.insurance .ask{margin-right:0;margin-left:0}
