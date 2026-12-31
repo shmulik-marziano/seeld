@@ -1,9 +1,9 @@
 import { useId, useRef, useState } from "react";
-import { ArrowDown, BookmarkPlus, ExternalLink, Info, Printer, RotateCcw } from "lucide-react";
+import { ArrowDown, ArrowLeft, BookmarkPlus, ExternalLink, Info, Pin, PinOff, Printer, RotateCcw } from "lucide-react";
 import { calculate, type Field, type Metric, type Result, type Tool } from "./engine";
 import type { Inputs } from "./storage";
 import Chart from "./Chart";
-import { show } from "./format";
+import { rate, show } from "./format";
 
 type Props = {
   tool: Tool;
@@ -70,8 +70,47 @@ function InputRow({ field: f, raw, update }: { field: Field; raw: string; update
   </div>;
 }
 
+type Snapshot = { values: Record<string, number>; main: Metric };
+
+function fieldValue(field: Field, value: number) {
+  const option = field.options?.find(o => o.value === value);
+  if (option) return option.label;
+  return <bdi dir="ltr">{field.key === "year" ? value : printNumber.format(value)}{field.unit === "%" ? "%" : " " + field.unit}</bdi>;
+}
+
+function LiveComparison({ fields, before, current }: { fields: Field[]; before: Snapshot; current: Snapshot }) {
+  const a = before.main, b = current.main;
+  // Changing the direction of the interest conversion switches the primary rate.
+  if (a.label !== b.label || a.unit !== b.unit) {
+    return <p className="sp-pin-info no-print">סוג התוצאה השתנה. כדי להשוות, חזרו לחישוב של {a.label}.</p>;
+  }
+  const changes = fields.filter(f => before.values[f.key] !== current.values[f.key]);
+  if (!changes.length) return <p className="sp-pin-info no-print">התוצאה הוצמדה. שנו נתון כדי לראות את ההפרש.</p>;
+  const delta = b.value - a.value;
+  const asPoints = b.unit === "%";
+  const magnitude = (n: number) => asPoints ? rate.format(n) : show(n, b.unit);
+  const formatted = magnitude(Math.abs(delta));
+  const sign = formatted === magnitude(0) ? "" : delta > 0 ? "+" : "−";
+  return <div className="sp-pin-info no-print">
+    <dl aria-live="polite" aria-atomic="true">
+      <div><dt>לפני השינוי</dt><dd><bdi dir="ltr">{show(a.value, a.unit)}</bdi></dd></div>
+      <div><dt>הפרש</dt><dd><bdi dir="ltr">{sign}{formatted}</bdi>{asPoints && " נק׳ אחוז"}</dd></div>
+    </dl>
+    <details>
+      <summary>מה השתנה בחישוב?</summary>
+      {changes.map(f => <div className="sp-pin-change" key={f.key}>
+        <span>{f.label}</span>
+        <span><span className="sr-only">לפני השינוי </span>{fieldValue(f, before.values[f.key])}
+          <ArrowLeft size={15} aria-hidden="true"/><span className="sr-only">אחרי השינוי </span>{fieldValue(f, current.values[f.key])}</span>
+      </div>)}
+      <small>ההפרש מחושב לפני עיגול התוצאות.</small>
+    </details>
+  </div>;
+}
+
 export default function Calculator({ tool, initial, onDraft, onSave }: Props) {
   const [form, setForm] = useState<Raw>(() => fieldsOf(tool, initial));
+  const [pinned, pin] = useState<Snapshot | null>(null);
   const [revision, setRevision] = useState(0);
   const resultRef = useRef<HTMLElement>(null);
   function edit(key: string, value: string) {
@@ -96,6 +135,7 @@ export default function Calculator({ tool, initial, onDraft, onSave }: Props) {
   const main = result?.metrics[0];
   const defaulted = fieldsOf(tool);
   const reset = () => {
+    pin(null);
     setForm(defaulted);
     onDraft(defaulted);
     setRevision(n => n + 1);
@@ -114,12 +154,19 @@ export default function Calculator({ tool, initial, onDraft, onSave }: Props) {
       <button className="sp-btn sp-jump no-print" onClick={reveal}>לתוצאה <ArrowDown size={17}/></button>
     </section>
     <section className="sp-panel sp-output" ref={resultRef} tabIndex={-1} aria-label="תוצאת החישוב">
-      <div aria-live="polite" aria-atomic="true">
-        {main && result ? <div className="sp-number">
-          <div><h2>{main.label}</h2><output dir="ltr" className={show(main.value, main.unit).length > 14 ? "sp-long" : ""}>{show(main.value, main.unit)}</output></div>
+      <div className={main ? "sp-number" : "sp-wait"}>
+        <div aria-live="polite" aria-atomic="true">
+          {main ? <><h2>{main.label}</h2><output dir="ltr" className={show(main.value, main.unit).length > 14 ? "sp-long" : ""}>{show(main.value, main.unit)}</output></>
+            : <><h2><Info size={18}/>השלמת הנתונים</h2><p>{problem}</p></>}
+        </div>
+        {main && <div className="sp-pin">
           <small>{sample ? "דוגמה להמחשה" : "לפי הנתונים שהוזנו"}</small>
-        </div> : <div className="sp-wait"><Info /><div><h2>השלמת הנתונים</h2><p>{problem}</p></div></div>}
+          <button type="button" className="no-print" onClick={() => pin(pinned ? null : { values, main })}>
+            {pinned ? <><PinOff size={16}/>סיום השוואה</> : <><Pin size={16}/>הצמדה להשוואה</>}
+          </button>
+        </div>}
       </div>
+      {main && pinned && <LiveComparison fields={tool.fields} before={pinned} current={{ main, values }} />}
       {result && <>
         <dl className="sp-metrics">{result.metrics.slice(1).map(m =>
           <div key={m.label}><dt>{m.label}</dt><dd><bdi dir="ltr">{show(m.value, m.unit)}</bdi></dd></div>)}

@@ -1,3 +1,4 @@
+import QuickResults from "@/components/QuickResults";
 import { useState, useMemo, useEffect, useRef } from "react";
 import { Wallet, TrendingUp, Calendar, PiggyBank } from "lucide-react";
 import { Input } from "@/components/ui/input";
@@ -129,17 +130,19 @@ const SavingsCalculator = () => {
     : 1;
 
   return (
-    <div className="space-y-8" dir="rtl">
+    <div className="space-y-8 qc-body" dir="rtl">
       {/* Input Section */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {/* Initial Amount */}
         <div className="space-y-4">
-          <Label className={labelClass}>
+          <Label htmlFor="qcSavingsInitialAmount" className={labelClass}>
             <Wallet className="w-4 h-4" style={{ color: TURQ }} />
             סכום התחלתי
           </Label>
           <Input
+            id="qcSavingsInitialAmount"
             type="text"
+            inputMode="numeric"
             value={initialAmount.toLocaleString("he-IL")}
             onChange={(e) => handleAmountChange(e.target.value, setInitialAmount, 10000000)}
             className={inputClass}
@@ -161,12 +164,14 @@ const SavingsCalculator = () => {
 
         {/* Monthly Deposit */}
         <div className="space-y-4">
-          <Label className={labelClass}>
+          <Label htmlFor="qcSavingsMonthlyDeposit" className={labelClass}>
             <PiggyBank className="w-4 h-4" style={{ color: TURQ }} />
             הפקדה חודשית
           </Label>
           <Input
+            id="qcSavingsMonthlyDeposit"
             type="text"
+            inputMode="numeric"
             value={monthlyDeposit.toLocaleString("he-IL")}
             onChange={(e) => handleAmountChange(e.target.value, setMonthlyDeposit, 100000)}
             className={inputClass}
@@ -188,11 +193,12 @@ const SavingsCalculator = () => {
 
         {/* Annual Interest */}
         <div className="space-y-4">
-          <Label className={labelClass}>
+          <Label htmlFor="qcSavingsAnnualInterest" className={labelClass}>
             <TrendingUp className="w-4 h-4" style={{ color: TURQ }} />
             ריבית שנתית (%)
           </Label>
           <Input
+            id="qcSavingsAnnualInterest"
             type="number"
             value={annualInterest}
             onChange={(e) => {
@@ -221,11 +227,12 @@ const SavingsCalculator = () => {
 
         {/* Years */}
         <div className="space-y-4">
-          <Label className={labelClass}>
+          <Label htmlFor="qcSavingsYears" className={labelClass}>
             <Calendar className="w-4 h-4" style={{ color: TURQ }} />
             תקופת חיסכון (שנים)
           </Label>
           <Input
+            id="qcSavingsYears"
             type="number"
             value={years}
             onChange={(e) => {
@@ -253,46 +260,60 @@ const SavingsCalculator = () => {
       </div>
 
       {/* Results Section */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        {/* Total Savings - standout stat */}
-        <div className="dna-concept col-span-1 md:col-span-2 lg:col-span-1">
-          <p className="text-[14px] mb-2" style={{ color: MUTED }}>סה״כ חיסכון</p>
-          <p
-            className="tabular-nums"
-            dir="ltr"
-            style={{ fontFamily: DISPLAY, fontWeight: 700, color: NAVY, fontSize: "clamp(1.9rem, 3vw, 2.3rem)", lineHeight: 1.15 }}
-          >
-            <AnimatedNumber value={result.totalSavings} format={formatCurrency} />
-          </p>
-        </div>
+      <QuickResults
+        inputs={{
+          "סכום התחלתי": formatCurrency(initialAmount),
+          "הפקדה חודשית": formatCurrency(monthlyDeposit),
+          "ריבית שנתית": String(annualInterest) + "%",
+          "תקופה בשנים": years,
+        }}
+        metrics={{
+          "חיסכון מצטבר": formatCurrency(result.totalSavings),
+          "הפקדות": formatCurrency(result.totalDeposits),
+          "ריבית מצטברת": formatCurrency(result.totalInterest),
+        }}
+      >
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          {/* Total Savings - standout stat */}
+          <div className="dna-concept col-span-1 md:col-span-2 lg:col-span-1">
+            <p className="text-[14px] mb-2" style={{ color: MUTED }}>סה״כ חיסכון</p>
+            <p
+              className="tabular-nums"
+              dir="ltr"
+              style={{ fontFamily: DISPLAY, fontWeight: 700, color: NAVY, fontSize: "clamp(1.9rem, 3vw, 2.3rem)", lineHeight: 1.15 }}
+            >
+              <AnimatedNumber value={result.totalSavings} format={formatCurrency} />
+            </p>
+          </div>
 
-        {/* Total Deposits */}
-        <div className="dna-concept">
-          <p className="text-[14px] mb-2" style={{ color: MUTED }}>סה״כ הפקדות</p>
-          <p className="text-[22px] font-bold tabular-nums" dir="ltr" style={{ fontFamily: MONO, color: NAVY }}>
-            <AnimatedNumber value={result.totalDeposits} format={formatCurrency} />
-          </p>
-        </div>
+          {/* Total Deposits */}
+          <div className="dna-concept">
+            <p className="text-[14px] mb-2" style={{ color: MUTED }}>סה״כ הפקדות</p>
+            <p className="text-[22px] font-bold tabular-nums" dir="ltr" style={{ fontFamily: MONO, color: NAVY }}>
+              <AnimatedNumber value={result.totalDeposits} format={formatCurrency} />
+            </p>
+          </div>
 
-        {/* Total Interest */}
-        <div className="dna-concept">
-          <p className="text-[14px] mb-2" style={{ color: MUTED }}>רווחי ריבית</p>
-          <p className="text-[22px] font-bold tabular-nums" dir="ltr" style={{ fontFamily: MONO, color: TURQ_TEXT }}>
-            <AnimatedNumber value={result.totalInterest} format={formatCurrency} />
-          </p>
-        </div>
+          {/* Total Interest */}
+          <div className="dna-concept">
+            <p className="text-[14px] mb-2" style={{ color: MUTED }}>רווחי ריבית</p>
+            <p className="text-[22px] font-bold tabular-nums" dir="ltr" style={{ fontFamily: MONO, color: TURQ_TEXT }}>
+              <AnimatedNumber value={result.totalInterest} format={formatCurrency} />
+            </p>
+          </div>
 
-        {/* Interest Multiplier */}
-        <div className="dna-concept">
-          <p className="text-[14px] mb-2" style={{ color: MUTED }}>תשואה על ההפקדות</p>
-          <p className="text-[22px] font-bold tabular-nums" dir="ltr" style={{ fontFamily: MONO, color: NAVY }}>
-            <AnimatedNumber
-              value={(result.totalInterest / result.totalDeposits) * 100}
-              format={(n) => `${n.toFixed(1)}%`}
-            />
-          </p>
+          {/* Interest Multiplier */}
+          <div className="dna-concept">
+            <p className="text-[14px] mb-2" style={{ color: MUTED }}>תשואה על ההפקדות</p>
+            <p className="text-[22px] font-bold tabular-nums" dir="ltr" style={{ fontFamily: MONO, color: NAVY }}>
+              <AnimatedNumber
+                value={(result.totalInterest / result.totalDeposits) * 100}
+                format={(n) => `${n.toFixed(1)}%`}
+              />
+            </p>
+          </div>
         </div>
-      </div>
+      </QuickResults>
 
       {/* Visual Growth Chart — kit CSS bar pattern, stacked columns */}
       <div className="dna-concept !p-6">

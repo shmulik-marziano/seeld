@@ -1,3 +1,4 @@
+import QuickResults from "@/components/QuickResults";
 import { useState, useMemo, useEffect, useRef } from "react";
 import { Target, Calendar, PiggyBank, TrendingUp } from "lucide-react";
 import { Input } from "@/components/ui/input";
@@ -121,7 +122,7 @@ const GoalCalculator = () => {
   const progressPercent = Math.min(100, (result.futureBalance / result.totalNeeded) * 100);
 
   return (
-    <div className="space-y-8" dir="rtl">
+    <div className="space-y-8 qc-body" dir="rtl">
       {/* Main Target Input - Big and Prominent */}
       <div className="space-y-3">
         <Label htmlFor="goalTarget" className={labelClass}>
@@ -132,6 +133,7 @@ const GoalCalculator = () => {
           <Input
             id="goalTarget"
             type="text"
+            inputMode="numeric"
             value={targetMonthlyPension.toLocaleString("he-IL")}
             onChange={(e) => handleAmountChange(e.target.value, setTargetMonthlyPension, 100000)}
             className="h-20 text-center text-3xl md:text-4xl font-bold tabular-nums bg-white border-[#D9DEE4] rounded-lg text-[#203957] focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-[#203957]"
@@ -151,11 +153,12 @@ const GoalCalculator = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {/* Current Age */}
         <div className="space-y-4">
-          <Label className={labelClass}>
+          <Label htmlFor="qcGoalCurrentAge" className={labelClass}>
             <Calendar className="w-4 h-4" style={{ color: TURQ }} />
             הגיל שלך היום
           </Label>
           <Input
+            id="qcGoalCurrentAge"
             type="number"
             value={currentAge}
             onChange={(e) => {
@@ -179,11 +182,12 @@ const GoalCalculator = () => {
 
         {/* Retirement Age */}
         <div className="space-y-4">
-          <Label className={labelClass}>
+          <Label htmlFor="qcGoalRetirementAge" className={labelClass}>
             <Target className="w-4 h-4" style={{ color: TURQ }} />
             גיל פרישה
           </Label>
           <Input
+            id="qcGoalRetirementAge"
             type="number"
             value={retirementAge}
             onChange={(e) => {
@@ -207,12 +211,14 @@ const GoalCalculator = () => {
 
         {/* Current Balance */}
         <div className="space-y-4">
-          <Label className={labelClass}>
+          <Label htmlFor="qcGoalCurrentBalance" className={labelClass}>
             <PiggyBank className="w-4 h-4" style={{ color: TURQ }} />
             כמה יש לך כבר?
           </Label>
           <Input
+            id="qcGoalCurrentBalance"
             type="text"
+            inputMode="numeric"
             value={currentBalance.toLocaleString("he-IL")}
             onChange={(e) => handleAmountChange(e.target.value, setCurrentBalance, 10000000)}
             className={inputClass}
@@ -234,11 +240,12 @@ const GoalCalculator = () => {
 
         {/* Annual Return */}
         <div className="space-y-4">
-          <Label className={labelClass}>
+          <Label htmlFor="qcGoalAnnualReturn" className={labelClass}>
             <TrendingUp className="w-4 h-4" style={{ color: TURQ }} />
             תשואה שנתית צפויה (%)
           </Label>
           <Input
+            id="qcGoalAnnualReturn"
             type="number"
             value={annualReturn}
             onChange={(e) => {
@@ -267,47 +274,62 @@ const GoalCalculator = () => {
       </div>
 
       {/* Results Section */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        {/* Monthly Needed - standout stat */}
-        <div className="dna-concept col-span-1 md:col-span-2 lg:col-span-1">
-          <p className="text-[14px] mb-2" style={{ color: MUTED }}>צריך להפקיד בחודש</p>
-          <p
-            className="tabular-nums"
-            dir="ltr"
-            style={{ fontFamily: DISPLAY, fontWeight: 700, color: NAVY, fontSize: "clamp(1.9rem, 3vw, 2.3rem)", lineHeight: 1.15 }}
-          >
-            <AnimatedNumber value={result.monthlyNeeded} format={formatCurrency} />
-          </p>
-          <p className="text-[14px] mt-1" style={{ color: MUTED }}>כדי להגיע ליעד שלך</p>
-        </div>
+      <QuickResults
+        inputs={{
+          "קצבה רצויה": formatCurrency(targetMonthlyPension),
+          "גיל": currentAge,
+          "גיל פרישה": retirementAge,
+          "יתרה נוכחית": formatCurrency(currentBalance),
+          "תשואה שנתית": String(annualReturn) + "%",
+        }}
+        metrics={{
+          "הפקדה חודשית": formatCurrency(result.monthlyNeeded),
+          "צבירה נדרשת": formatCurrency(result.totalNeeded),
+          "פער לגישור": formatCurrency(result.gap),
+        }}
+      >
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          {/* Monthly Needed - standout stat */}
+          <div className="dna-concept col-span-1 md:col-span-2 lg:col-span-1">
+            <p className="text-[14px] mb-2" style={{ color: MUTED }}>צריך להפקיד בחודש</p>
+            <p
+              className="tabular-nums"
+              dir="ltr"
+              style={{ fontFamily: DISPLAY, fontWeight: 700, color: NAVY, fontSize: "clamp(1.9rem, 3vw, 2.3rem)", lineHeight: 1.15 }}
+            >
+              <AnimatedNumber value={result.monthlyNeeded} format={formatCurrency} />
+            </p>
+            <p className="text-[14px] mt-1" style={{ color: MUTED }}>כדי להגיע ליעד שלך</p>
+          </div>
 
-        {/* Total Needed */}
-        <div className="dna-concept">
-          <p className="text-[14px] mb-2" style={{ color: MUTED }}>צבירה נדרשת</p>
-          <p className="text-[22px] font-bold tabular-nums" dir="ltr" style={{ fontFamily: MONO, color: NAVY }}>
-            <AnimatedNumber value={result.totalNeeded} format={formatCurrency} />
-          </p>
-          <p className="text-[11.5px] mt-2 leading-[1.7]" style={{ color: MUTED }}>
-            {PENSION_FACTOR_NOTE}
-          </p>
-        </div>
+          {/* Total Needed */}
+          <div className="dna-concept">
+            <p className="text-[14px] mb-2" style={{ color: MUTED }}>צבירה נדרשת</p>
+            <p className="text-[22px] font-bold tabular-nums" dir="ltr" style={{ fontFamily: MONO, color: NAVY }}>
+              <AnimatedNumber value={result.totalNeeded} format={formatCurrency} />
+            </p>
+            <p className="text-[11.5px] mt-2 leading-[1.7]" style={{ color: MUTED }}>
+              {PENSION_FACTOR_NOTE}
+            </p>
+          </div>
 
-        {/* Gap to Bridge */}
-        <div className="dna-concept">
-          <p className="text-[14px] mb-2" style={{ color: MUTED }}>פער לגישור</p>
-          <p className="text-[22px] font-bold tabular-nums" dir="ltr" style={{ fontFamily: MONO, color: "#9A4520" }}>
-            <AnimatedNumber value={result.gap} format={formatCurrency} />
-          </p>
-        </div>
+          {/* Gap to Bridge */}
+          <div className="dna-concept">
+            <p className="text-[14px] mb-2" style={{ color: MUTED }}>פער לגישור</p>
+            <p className="text-[22px] font-bold tabular-nums" dir="ltr" style={{ fontFamily: MONO, color: "#9A4520" }}>
+              <AnimatedNumber value={result.gap} format={formatCurrency} />
+            </p>
+          </div>
 
-        {/* Years to Retirement */}
-        <div className="dna-concept">
-          <p className="text-[14px] mb-2" style={{ color: MUTED }}>שנים להפקדה</p>
-          <p className="text-[22px] font-bold tabular-nums" dir="ltr" style={{ fontFamily: MONO, color: NAVY }}>
-            {result.yearsToRetirement}
-          </p>
+          {/* Years to Retirement */}
+          <div className="dna-concept">
+            <p className="text-[14px] mb-2" style={{ color: MUTED }}>שנים להפקדה</p>
+            <p className="text-[22px] font-bold tabular-nums" dir="ltr" style={{ fontFamily: MONO, color: NAVY }}>
+              {result.yearsToRetirement}
+            </p>
+          </div>
         </div>
-      </div>
+      </QuickResults>
 
       {/* Progress Visualization */}
       <div className="dna-concept !p-6">

@@ -1,0 +1,112 @@
+/* Local Plan styling for the embedded calculator. The rest of the fund finder uses the public site theme. */
+.calculator {
+  --cost-accent: #514d7c;
+  --cost-line: #d8d6d0;
+  --cost-muted: #565c68;
+  container-type: inline-size;
+  border: 1px solid var(--cost-line);
+  border-radius: 24px;
+  background: #fcfbf8;
+  color: #2c303b;
+  font: 400 16px/1.5 Rubik, Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.calculator :is(h3, h4, input, button) { font-family: inherit; color: inherit; font-weight: 700; }
+.calculator svg { flex-shrink: 0; }
+.intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #efdae2;
+  border-radius: 23px 23px 0 0;
+  padding: 20px clamp(14px, 3cqi, 28px);
+}
+.intro h3 { font-size: clamp(21px, 3cqi, 27px); line-height: 1.2; letter-spacing: -.02em; }
+.intro p { margin-top: 7px; color: #48424b; text-wrap: pretty; }
+.art {
+  flex: none;
+  width: clamp(80px, 16cqi, 124px);
+  aspect-ratio: 1;
+  margin-block: -12px;
+  background: url('/art/plan/areas.jpg') 100% 100% / 300% 200% no-repeat;
+  mix-blend-mode: multiply;
+}
+.content { padding: clamp(12px, 3cqi, 26px); }
+.funds, .results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 415px), 1fr));
+  gap: 16px;
+}
+.fund {
+  padding: clamp(12px, 2cqi, 20px);
+  background: white;
+  border: 1px solid var(--cost-line);
+  border-radius: 18px;
+}
+.name { display: flex; align-items: flex-start; gap: 12px; line-height: 1.35; font-weight: 700; }
+.name > span {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  border-radius: 13px;
+  background: #e3daee;
+  color: var(--cost-accent);
+}
+.calculator small, .costs p { font-size: 14px; color: var(--cost-muted); font-weight: 400; }
+.fields, .weighted dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+.fields label { font-size: 15px; font-weight: 600; }
+.fields input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 50px;
+  font-size: 18px;
+  text-align: right;
+  border: 1px solid #c9c7c8;
+  border-radius: 12px;
+  background: white;
+  margin-top: 6px;
+  padding-inline: 12px;
+}
+.fields input:focus-visible { outline: 2px solid var(--cost-accent); outline-offset: 1px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 15px; margin-top: 18px; }
+.actions button, .results h4 { display: flex; gap: 8px; align-items: center; }
+.actions button { justify-content: center; min-height: 48px; padding: 10px 14px; border-radius: 14px; font-size: 16px; }
+.actions .calculate { color: white; background: var(--cost-accent); }
+.actions .calculate:hover { background: #403c68; }
+.actions .reset { color: var(--cost-accent); }
+.actions .reset:hover { background: #e3daee; }
+.error { color: #9a4520; margin-top: 12px; }
+.results { margin-top: 20px; border-top: 1px solid var(--cost-line); padding-top: 20px; }
+.results h4 { font-size: 18px; line-height: 1.3; }
+.costs, .weighted { border-radius: 18px; padding: clamp(14px, 2cqi, 22px); }
+.costs { background: #e6dfef; color: #413d67; }
+.weighted { background: #d3e8df; color: #204f43; }
+.costs ul { margin-top: 10px; }
+.costs li { display: flex; flex-wrap: wrap; gap: 4px 12px; justify-content: space-between; align-items: baseline; padding-block: 9px; }
+.costs li + li { border-top: 1px solid #514d7c30; }
+.costs strong { font-size: 20px; }
+.weighted p { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; margin-block: 10px; }
+.weighted strong { font-size: 26px; letter-spacing: -.02em; }
+.weighted dl { border-top: 1px solid #204f4330; padding-top: 12px; grid-template-columns: repeat(auto-fit, minmax(86px, 1fr)); }
+.weighted dt { font-size: 14px; }
+.weighted dd { text-align: right; font-size: 20px; font-weight: 700; }
+@container (max-width: 435px) {
+  .intro { display: grid; grid-template-columns: 1fr 70px; gap: 8px; }
+  .intro > div { display: contents; }
+  .art { width: 70px; grid-column: 2; grid-row: 1; margin: 0; }
+  .intro p { grid-column: 1/-1; margin: 0; font-size: 15px; }
+  .actions button { width: 100%; padding-inline: 8px; }
+  .weighted dl { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@container (max-width: 355px) {
+  .fields { grid-template-columns: 1fr; }
+}
+@media print {
+  .actions { display: none; }
+  .fund, .costs, .weighted { break-inside: avoid; }
+}

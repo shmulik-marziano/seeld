@@ -1,3 +1,4 @@
+import QuickResults from "@/components/QuickResults";
 import { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { Banknote, UserRound, BadgePercent } from "lucide-react";
@@ -91,7 +92,7 @@ const IncomeTaxCalculator = () => {
   );
 
   return (
-    <div className="space-y-8" dir="rtl">
+    <div className="space-y-8 qc-body" dir="rtl">
       {/* Input Section */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {/* Gross Monthly Salary */}
@@ -103,6 +104,7 @@ const IncomeTaxCalculator = () => {
           <Input
             id="taxGrossSalary"
             type="text"
+            inputMode="numeric"
             value={grossMonthly.toLocaleString("en-US")}
             onChange={(e) => {
               const num = parseInt(e.target.value.replace(/,/g, ""), 10);
@@ -181,57 +183,70 @@ const IncomeTaxCalculator = () => {
       </div>
 
       {/* Results Section */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
-        {/* Monthly Tax - standout stat */}
-        <div className="dna-concept col-span-1 md:col-span-2 lg:col-span-1">
-          <p className="text-[14px] mb-2" style={{ color: MUTED }}>מס חודשי</p>
-          <p
-            className="tabular-nums"
-            dir="ltr"
-            style={{ fontFamily: DISPLAY, fontWeight: 700, color: NAVY, fontSize: "clamp(1.9rem, 3vw, 2.3rem)", lineHeight: 1.15 }}
-          >
-            {formatCurrency(result.monthlyTax)}
-          </p>
-          <p className="text-[14px] mt-1" style={{ color: MUTED }}>
-            אחרי זיכוי של {money(result.creditValue)} (
-            <span dir="ltr" className="tabular-nums">{result.creditPoints}</span> נקודות)
-          </p>
-        </div>
+      <QuickResults
+        inputs={{
+          "שכר חודשי": formatCurrency(grossMonthly),
+          "מין": gender === "male" ? "גבר" : "אישה",
+          "נקודות נוספות": additionalPoints,
+        }}
+        metrics={{
+          "מס חודשי": formatCurrency(result.monthlyTax),
+          "נטו ממס הכנסה": formatCurrency(result.netAfterIncomeTax),
+          "מס שנתי": formatCurrency(result.annualTax),
+        }}
+      >
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+          {/* Monthly Tax - standout stat */}
+          <div className="dna-concept col-span-1 md:col-span-2 lg:col-span-1">
+            <p className="text-[14px] mb-2" style={{ color: MUTED }}>מס חודשי</p>
+            <p
+              className="tabular-nums"
+              dir="ltr"
+              style={{ fontFamily: DISPLAY, fontWeight: 700, color: NAVY, fontSize: "clamp(1.9rem, 3vw, 2.3rem)", lineHeight: 1.15 }}
+            >
+              {formatCurrency(result.monthlyTax)}
+            </p>
+            <p className="text-[14px] mt-1" style={{ color: MUTED }}>
+              אחרי זיכוי של {money(result.creditValue)} (
+              <span dir="ltr" className="tabular-nums">{result.creditPoints}</span> נקודות)
+            </p>
+          </div>
 
-        {/* Net after income tax */}
-        <div className="dna-concept">
-          <p className="text-[14px] mb-2" style={{ color: MUTED }}>נטו ממס הכנסה</p>
-          <p className="text-[22px] font-bold tabular-nums" dir="ltr" style={{ fontFamily: MONO, color: NAVY }}>
-            {formatCurrency(result.netAfterIncomeTax)}
-          </p>
-        </div>
+          {/* Net after income tax */}
+          <div className="dna-concept">
+            <p className="text-[14px] mb-2" style={{ color: MUTED }}>נטו ממס הכנסה</p>
+            <p className="text-[22px] font-bold tabular-nums" dir="ltr" style={{ fontFamily: MONO, color: NAVY }}>
+              {formatCurrency(result.netAfterIncomeTax)}
+            </p>
+          </div>
 
-        {/* Annual Tax */}
-        <div className="dna-concept">
-          <p className="text-[14px] mb-2" style={{ color: MUTED }}>מס שנתי</p>
-          <p className="text-[22px] font-bold tabular-nums" dir="ltr" style={{ fontFamily: MONO, color: "#9A4520" }}>
-            {formatCurrency(result.annualTax)}
-          </p>
-        </div>
+          {/* Annual Tax */}
+          <div className="dna-concept">
+            <p className="text-[14px] mb-2" style={{ color: MUTED }}>מס שנתי</p>
+            <p className="text-[22px] font-bold tabular-nums" dir="ltr" style={{ fontFamily: MONO, color: "#9A4520" }}>
+              {formatCurrency(result.annualTax)}
+            </p>
+          </div>
 
-        {/* Marginal Rate */}
-        <div className="dna-concept">
-          <p className="text-[14px] mb-2" style={{ color: MUTED }}>מס שולי</p>
-          <p className="text-[22px] font-bold tabular-nums" dir="ltr" style={{ fontFamily: MONO, color: NAVY }}>
-            {result.marginalRate.toFixed(0)}%
-          </p>
-          <p className="text-[14px] mt-1" style={{ color: MUTED }}>על השקל הבא שתרוויחו</p>
-        </div>
+          {/* Marginal Rate */}
+          <div className="dna-concept">
+            <p className="text-[14px] mb-2" style={{ color: MUTED }}>מס שולי</p>
+            <p className="text-[22px] font-bold tabular-nums" dir="ltr" style={{ fontFamily: MONO, color: NAVY }}>
+              {result.marginalRate.toFixed(0)}%
+            </p>
+            <p className="text-[14px] mt-1" style={{ color: MUTED }}>על השקל הבא שתרוויחו</p>
+          </div>
 
-        {/* Effective Rate */}
-        <div className="dna-concept">
-          <p className="text-[14px] mb-2" style={{ color: MUTED }}>מס אפקטיבי</p>
-          <p className="text-[22px] font-bold tabular-nums" dir="ltr" style={{ fontFamily: MONO, color: NAVY }}>
-            {result.effectiveRate.toFixed(1)}%
-          </p>
-          <p className="text-[14px] mt-1" style={{ color: MUTED }}>מתוך הברוטו בפועל</p>
+          {/* Effective Rate */}
+          <div className="dna-concept">
+            <p className="text-[14px] mb-2" style={{ color: MUTED }}>מס אפקטיבי</p>
+            <p className="text-[22px] font-bold tabular-nums" dir="ltr" style={{ fontFamily: MONO, color: NAVY }}>
+              {result.effectiveRate.toFixed(1)}%
+            </p>
+            <p className="text-[14px] mt-1" style={{ color: MUTED }}>מתוך הברוטו בפועל</p>
+          </div>
         </div>
-      </div>
+      </QuickResults>
 
       {/* Scope + refund teaser */}
       <div className="dna-concept !p-6 space-y-4">

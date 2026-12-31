@@ -117,7 +117,19 @@
 .sp-number small { color:inherit }
 .sp-number output { display:block; font-weight:700; font-size:clamp(32px,3.4vw,46px); line-height:1.22; margin-top:4px; letter-spacing:-.035em; text-align:start; }
 .sp-number output.sp-long { font-size:clamp(22px,2.4vw,32px) }
+.sp-pin { display:flex; align-items:end; flex-direction:column; gap:6px }
+.sp-pin button { display:inline-flex; justify-content:center; align-items:center; gap:7px; font-size:14px; font-weight:600; padding:6px 12px; border-radius:13px; min-height:44px; background:#ffffffb3 }
+.sp-pin button:hover { background:white }
+.sp-pin-info { margin:10px 0 0; padding:12px 16px; font-size:15px; color:var(--tone-deep); border-radius:15px; border:1px solid var(--plan-tint) }
+.sp-pin-info dl, .sp-pin-change { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px 12px }
+.sp-pin-info dd { font-weight:700; font-size:18px }
+.sp-pin-info summary { cursor:pointer; font-weight:600; padding:11px 0; margin:4px 0 -10px; }
+.sp-pin-info details[open] summary { margin-bottom:0 }
+.sp-pin-change { padding:6px 0; border-top:1px solid var(--plan-tint); color:var(--plan-ink) }
+.sp-pin-change > span:last-child { display:flex; align-items:center; gap:6px; flex-wrap:wrap; font-weight:500 }
+.sp-pin-info small { display:block; margin-top:6px }
 .sp-wait { flex-wrap:nowrap; justify-content:flex-start }
+.sp-wait h2 { display:flex; align-items:center; gap:8px }
 .sp-wait p { margin-top:6px }
 .sp-metrics { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr)); gap:15px; margin:20px 0 8px }
 .sp-metrics dt { color:var(--plan-muted); font-size:14px }
@@ -256,6 +268,7 @@
   .sp-panel { padding:16px }
   .sp-fields { gap:16px 10px; margin-top:12px }
   .sp-number { padding:14px; gap:5px }
+  .sp-pin { width:100%; flex-direction:row; flex-wrap:wrap; align-items:center; justify-content:space-between }
   .sp-number output { font-size:clamp(26px,8vw,36px); }
   .sp-input { gap:4px; padding-inline:10px }
   .sp-input input { font-size:16px }

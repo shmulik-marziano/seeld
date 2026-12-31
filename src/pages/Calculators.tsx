@@ -9,125 +9,163 @@ import CompareCalculator from "@/components/CompareCalculator";
 import IncomeTaxCalculator from "@/components/IncomeTaxCalculator";
 import LifeInsuranceCalculator from "@/components/LifeInsuranceCalculator";
 import CarInsuranceEstimator from "@/components/CarInsuranceEstimator";
+import { useRef, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import { ArrowDown, ArrowLeft, ArrowUp, ArrowUpLeft, Check, FolderOpen, Link2, RotateCcw, Search, X } from "lucide-react";
+import Wordmark from "@/plan/Wordmark";
+import { linkTo, matches } from "@/plan/catalog";
+import { tools } from "@/plan/engine";
 import { stories } from "@/data/stories";
-import { SdBand, SdStory, tintStyle, useSdFont } from "@/components/sd/primitives";
-import { PUB_TOPICS, PubClose, PubHero } from "@/components/sd/pub";
-import { LINE } from "@/lib/brand";
 import "@/components/sd/sd.css";
+import "@/plan/plan.css";
+import "./calculators.css";
 
-// Calculators in the kit design: the tool stays central (tabs + the unchanged calculators inside a white panel);
-// hero, story and closing carry the kit look. Calculator logic and components are untouched.
-
-const tabTriggerClass =
-  "rounded-none bg-transparent min-w-[44px] min-h-[44px] justify-center px-0 pb-4 text-[15px] sm:text-[16px] font-bold text-[#55677C] border-b-2 border-transparent data-[state=active]:border-[#203957] data-[state=active]:text-[#203957] data-[state=active]:bg-transparent data-[state=active]:shadow-none transition-colors whitespace-nowrap";
-
-const tabDefs = [
-  { value: "mortgage", label: "משכנתא", title: "מחשבון משכנתא", lede: "חשבו החזר חודשי ועלות כוללת של המשכנתא", Component: MortgageCalculator },
-  { value: "pension", label: "פנסיה", title: "מחשבון פנסיה", lede: "הערכה לפנסיה החודשית לפי ההפקדות הנוכחיות", Component: PensionCalculator },
-  { value: "savings", label: "חיסכון", title: "מחשבון חיסכון", lede: "חשבו כמה תצברו עם ריבית דריבית", Component: SavingsCalculator },
-  { value: "goal", label: "יעד", title: "מחשבון יעד כלכלי", lede: "כמה להפקיד כדי להגיע ליעד הפנסיוני שלכם?", Component: GoalCalculator },
-  { value: "compare", label: "השוואה", title: "השוואת מסלולי השקעה", lede: "ראו איך הכסף שלכם גדל בכל מסלול", Component: CompareCalculator },
-  { value: "income-tax", label: "מס הכנסה", title: "מחשבון מס הכנסה", lede: "חשבו את מס ההכנסה החודשי והשנתי לפי מדרגות 2026", Component: IncomeTaxCalculator },
-  { value: "life-insurance", label: "ביטוח חיים", title: "מחשבון ביטוח חיים", lede: "כמה כיסוי ביטוחי המשפחה שלכם באמת צריכה?", Component: LifeInsuranceCalculator },
-  { value: "car-insurance", label: "ביטוח רכב", title: "מחשבון ביטוח רכב", lede: "הערכת טווח פרמיה שנתי לפי הפרופיל שלכם", Component: CarInsuranceEstimator },
+const tabs = [
+  { id: "mortgage", label: "משכנתא", tone: "sky", title: "מחשבון משכנתא", question: "מה יהיה ההחזר החודשי וכמה ריבית תשלמו לאורך התקופה?", Tool: MortgageCalculator },
+  { id: "pension", label: "פנסיה", tone: "peach", title: "מחשבון פנסיה", question: "מה הקצבה החודשית הצפויה לפי השכר וההפקדות שלכם?", Tool: PensionCalculator },
+  { id: "savings", label: "חיסכון", tone: "mint", title: "מחשבון חיסכון", question: "כמה כסף עשוי להצטבר אם תפקידו סכום קבוע מדי חודש?", Tool: SavingsCalculator },
+  { id: "goal", label: "יעד לפנסיה", tone: "lilac", title: "יעד לפנסיה", question: "כמה צריך להפקיד מדי חודש כדי להגיע לקצבה הרצויה?", Tool: GoalCalculator },
+  { id: "compare", label: "השוואה", tone: "rose", title: "השוואת מסלולי השקעה", question: "איך תשואות שונות משפיעות על אותו סכום התחלתי?", Tool: CompareCalculator },
+  { id: "income-tax", label: "מס הכנסה", tone: "butter", title: "מחשבון מס הכנסה", question: "כמה מס הכנסה צפוי לרדת מהשכר לפי מדרגות המס לשנת 2026?", Tool: IncomeTaxCalculator },
+  { id: "life-insurance", label: "ביטוח חיים", tone: "lilac", title: "מחשבון ביטוח חיים", question: "איזה סכום יוכל לסייע למשפחה לעמוד בהוצאות ובהתחייבויות?", Tool: LifeInsuranceCalculator },
+  { id: "car-insurance", label: "ביטוח רכב", tone: "mint", title: "מחשבון ביטוח רכב", question: "מה טווח המחירים המשוער לפי פרטי הנהג, הרכב וסוג הכיסוי?", Tool: CarInsuranceEstimator },
 ];
 
-const Calculators = () => {
-  useSdFont();
-  const topic = PUB_TOPICS.calculators;
-  const [p1, p2] = topic.palette;
-  const story = stories["/calculators"];
+const more = [
+  { label: "השוואת קופות ודמי ניהול", to: "/calculator", note: "חיפוש לפי מספר מסלול בדוח", tone: "rose" },
+  { label: "השוואת מחירי ביטוח", to: "/insprice", note: "חיים, משכנתה, מחלות קשות ובריאות", tone: "mint" },
+  { label: "מחשבוני התכנון", to: linkTo("calculators"), note: "חיסכון, הלוואות, פרישה ומס", tone: "lilac" },
+];
 
-  return (
-    <div className="sd min-h-screen" dir="rtl" style={tintStyle(p1)}>
-      <Header />
+const directory = [
+  ...tabs.map(t => ({ label: t.title, search: t.question, to: "?tool=" + t.id, id: t.id, group: "חישוב מהיר" })),
+  ...tools.map(t => ({ label: t.title, search: t.category + " " + t.question, to: linkTo(t.id), id: t.id, group: "SeelD Plan" })),
+  ...[
+    ["השוואת קופות ודמי ניהול", "/calculator", "פנסיה תשואות גמל השתלמות חברות"],
+    ["השוואת איזון אקטוארי", "https://seeld-pension.smshmil.chatgpt.site/balance/", "עודף גירעון פנסיה"],
+    ["השוואת הוצאות ניהול השקעות", "https://seeld-pension.smshmil.chatgpt.site/expenses/", "הוצאות ישירות תפעוליות מסלול פנסיה כיסוי חלקי"],
+    ["חישוב עלויות בקופות", "/fund-finder", "דמי ניהול"],
+    ["ביטוח חיים", "/insprice/index.html", "ריסק"],
+    ["ביטוח חיים למשכנתה", "/insprice/mortgage.html", "משכנתא"],
+    ["ביטוח בריאות", "/insprice/health.html", "משפחה"],
+    ["ביטוח מחלות קשות", "/insprice/critical.html", "פיצוי"],
+  ].map(([label, to, search]) => ({label, to, id: "", search, group: to.startsWith("/insprice") ? "Insprice" : "השוואת קופות"})),
+];
 
-      <main>
-        <PubHero
-          compact
-          crumbs={[{ label: "דף הבית", to: "/" }, { label: "מחשבונים" }]}
-          eyebrow="משכנתא, פנסיה, חיסכון ומס"
-          title="מחשבונים פיננסיים"
-          lead="משכנתא, פנסיה, חיסכון, מס, ביטוח והשוואת מסלולים. חופשי, ללא רישום. התוצאות הן הערכה לפי ההנחות שבכל מחשבון, לא תחליף לבדיקה של התיק."
-          art={topic.art}
-          tint={p1}
-        />
-
-        <SdBand tone="cream" id="tools" className="!pt-8 sm:!pt-12">
-          <div className="sd-wrap">
-            {/* The comparison tool is a standalone document with its own offline export. */}
-            <a
-              href="https://seeld.co.il/calculator"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mb-6 flex flex-col gap-4 rounded-3xl px-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
-              style={{ backgroundColor: "#e5def1", color: "#302e49", textDecoration: "none" }}
-            >
-              <span>
-                <strong className="block text-xl font-bold sm:text-2xl">השוואת קרנות פנסיה, קופות ודמי ניהול</strong>
-                <span className="mt-1 block text-base">חפשו מסלול לפי המספר בדוח או השוו בין שני מוצרים. בדקו איך התשואות ודמי הניהול משפיעים על החיסכון שלכם.</span>
-              </span>
-              <span className="inline-flex min-h-[46px] shrink-0 items-center justify-center gap-3 rounded-2xl px-5 py-3 font-bold" style={{ backgroundColor: "#60598b", color: "#fff" }}>
-                למחשבון ההשוואה <span className="sr-only">(נפתח בחלון חדש)</span><span aria-hidden="true">↖</span>
-              </span>
-            </a>
-            <a
-              href="https://seeld.co.il/insprice"
-              className="mb-6 flex flex-col gap-4 rounded-3xl px-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
-              style={{ backgroundColor: "#e1f0e9", color: "#183d36", textDecoration: "none" }}
-            >
-              <span>
-                <strong className="block text-xl font-bold sm:text-2xl">השוואת מחירי ביטוח חיים</strong>
-                <span className="mt-1 block text-base">בחרו סכום ביטוח וקבלו אומדן לתשלום החודשי בחברות השונות. אפשר להשוות גם ביטוח למשכנתה, מחלות קשות ובריאות.</span>
-              </span>
-              <span className="inline-flex min-h-[46px] shrink-0 items-center justify-center gap-2 rounded-2xl px-5 py-3 font-bold" style={{ backgroundColor: "#175546", color: "#fff" }}>
-                למחשבון <bdi dir="ltr">INSPRICE</bdi>
-              </span>
-            </a>
-            <div className="sd-pub-panel">
-              <Tabs defaultValue="mortgage" dir="rtl">
-                <TabsList className="flex w-full flex-wrap justify-start gap-x-6 gap-y-1 sm:gap-x-8 h-auto bg-transparent p-0 mb-8 border-b rounded-none" style={{ borderColor: LINE }}>
-                  {tabDefs.map((tab) => (
-                    <TabsTrigger key={tab.value} value={tab.value} className={tabTriggerClass}>
-                      {tab.label}
-                    </TabsTrigger>
-                  ))}
-                </TabsList>
-
-                {tabDefs.map(({ value, title, lede, Component }) => (
-                  <TabsContent key={value} value={value} className="mt-0">
-                    <div className="text-right">
-                      <div className="mb-6">
-                        <h2 className="sd-h2 mb-1.5" style={{ fontSize: "clamp(24px, 3vw, 32px)" }}>
-                          {title}
-                        </h2>
-                        <p className="text-[16px] leading-[1.7]" style={{ color: "var(--muted)" }}>{lede}</p>
-                      </div>
-                      <Component />
-                    </div>
-                  </TabsContent>
-                ))}
-              </Tabs>
-            </div>
-          </div>
-        </SdBand>
-
-        {story && (
-          <SdBand tone={p2} id="moment">
-            <SdStory story={story} art={topic.art2} spots={["coins-stacks", "olive-sapling"]} flip />
-          </SdBand>
-        )}
-
-        <PubClose
-          title="המחשבון נותן הערכה. התיק נותן תשובה."
-          text="רוצים לראות את המספרים האמיתיים שלכם? אפיון צרכים מסדר את הביטוחים, הפנסיה והחיסכון בתמונה אחת."
-          art="11-claims-service"
-        />
-      </main>
-
-      <Footer />
+function DirectorySearch() {
+  const [query, setQuery] = useState("");
+  const field = useRef<HTMLInputElement>(null);
+  const results = query.trim() ? directory.filter(d => matches(d.id, [d.label, d.search, d.group].join(" "), query)) : [];
+  const close = () => { setQuery(""); field.current?.focus(); };
+  return <div className="qc-search no-print" onKeyDown={e => { if (e.key === "Escape") close(); }}
+    onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setQuery(""); }}>
+    <div className="sp-search">
+      <Search size={20} aria-hidden="true"/>
+      <input ref={field} type="search" value={query} aria-label="חיפוש בכל המחשבונים" placeholder="חיפוש בכל המחשבונים"
+        onChange={e => setQuery(e.target.value)} onKeyDown={e => {
+          if (e.key === "Enter" && results.length) e.currentTarget.closest(".qc-search")?.querySelector("a")?.click();
+        }} />
+      {query && <button type="button" className="sp-icon" onClick={close} aria-label="ניקוי החיפוש"><X size={17}/></button>}
     </div>
-  );
-};
+    {query.trim() && <div className="qc-matches">
+      <p role="status">{results.length ? results.length + " תוצאות" : "לא נמצא מחשבון מתאים. נסו מילה אחרת."}</p>
+      {results.map(r => {
+        const text = <><span>{r.label}</span><small dir="auto">{r.group}</small><ArrowLeft size={16}/></>;
+        return r.id ? <Link key={r.to} to={r.to} onClick={close}>{text}</Link> :
+          <a key={r.to} href={r.to} referrerPolicy="no-referrer">{text}</a>;
+      })}
+    </div>}
+  </div>;
+}
 
-export default Calculators;
+function QuickTool({ tab }: { tab: typeof tabs[number] }) {
+  const [revision, reset] = useState(0);
+  const [shared, setShared] = useState("");
+  const widget = useRef<HTMLDivElement>(null);
+  const title = useRef<HTMLHeadingElement>(null);
+  const { Tool } = tab;
+  function reveal(target: HTMLElement | null | undefined) {
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView({block:"start"});
+  }
+  async function copy() {
+    // Share only the calculator's public route, never input values or the current query string.
+    const link = location.origin + "/calculators?tool=" + tab.id;
+    try {
+      await navigator.clipboard.writeText(link);
+      setShared("הקישור הועתק ללא הנתונים שהזנתם");
+    } catch {
+      setShared(link);
+    }
+  }
+  return (
+    <section className="qc-sheet" ref={widget}>
+      <div className="qc-heading">
+        <div><h2 ref={title} tabIndex={-1}>{tab.title}</h2><p>{tab.question}</p></div>
+        <div className="qc-actions no-print">
+          <button onClick={() => reveal(widget.current?.querySelector<HTMLElement>(".qc-results"))}><ArrowDown/>לתוצאות</button>
+          <button onClick={copy}><Link2/>העתקת קישור</button>
+          <button onClick={() => { reset(n => n + 1); setShared(""); reveal(title.current); }}><RotateCcw/>איפוס</button>
+        </div>
+      </div>
+      {shared && <div className="qc-message no-print" role="status"><bdi>{shared}</bdi>
+        <button onClick={() => setShared("")} aria-label="סגירה"><X size={17}/></button></div>}
+      <Tool key={revision}/>
+      <button className="sp-plain qc-back no-print" onClick={() => reveal(title.current)}><ArrowUp size={16}/>חזרה לנתונים</button>
+    </section>
+  );
+}
+
+// Keep visited tools mounted only while this page is open. Inactive panels must not be
+// displayed, focused or printed, including when a visitor navigates back or forward.
+function Panel({ tab, active }: { tab: typeof tabs[number]; active: boolean }) {
+  const [visited, visit] = useState(active);
+  if (active && !visited) visit(true);
+  return <TabsContent forceMount value={tab.id} data-tone={tab.tone} className="qc-panel">
+    {visited && <QuickTool tab={tab}/>}
+  </TabsContent>;
+}
+
+export default function Calculators() {
+  const [params, change] = useSearchParams();
+  const active = tabs.find(t => t.id === params.get("tool")) ?? tabs[0];
+  const story = stories["/calculators"];
+  return <div className="sd sp-root" dir="rtl">
+    <Header/>
+    <main id="main" className="sp sp-wrap qc">
+      <div className="sp-bar qc-bar">
+        <Link to="/seeld-plan" aria-label="לעמוד הראשי של SeelD Plan"><Wordmark/></Link>
+        <DirectorySearch/>
+        <Link className="sp-my no-print" to={linkTo("reports")}><FolderOpen size={19}/>התכנון שלי</Link>
+      </div>
+      <Tabs id="tools" value={active.id} onValueChange={id => change(prev => { prev.set("tool", id); return prev; })} dir="rtl">
+        <h1 className="sr-only">מחשבונים פיננסיים</h1>
+        <TabsList aria-label="בחירת מחשבון" className="qc-tabs no-print">
+          {tabs.map((tab, i) =>
+            <TabsTrigger key={tab.id} className="qc-tab" data-tone={tab.tone} value={tab.id}>
+              <span className="qc-art" aria-hidden="true" style={{backgroundPosition: (i % 4) * 100 / 3 + "% " + (i >= 4 ? "100%" : "0")}}/>
+              <span>{tab.label}</span>
+              {active === tab && <Check className="qc-check" size={18} strokeWidth={3} aria-hidden="true"/>}
+            </TabsTrigger>)}
+        </TabsList>
+        {tabs.map(tab => <Panel key={tab.id} tab={tab} active={active === tab}/>)}
+      </Tabs>
+      <p className="qc-disclaimer">התוצאות הן הערכה לפי הנתונים וההנחות בכל מחשבון ואינן תחליף לבדיקה אישית של התיק.</p>
+      <section className="qc-more no-print">
+        <div className="sp-row"><h2>כלים נוספים</h2><Link className="sp-plain" to="/seeld-tools">למרכז הכלים <ArrowLeft size={17}/></Link></div>
+        <div>{more.map(m => <a href={m.to} key={m.to} data-tone={m.tone}
+          target={m.to === "/calculator" ? "_blank" : undefined} rel="noopener noreferrer">
+          <span><strong>{m.label}</strong><span>{m.note}</span></span>
+          {m.to === "/calculator" ? <><ArrowUpLeft/><span className="sr-only">נפתח בחלון חדש</span></> : <ArrowLeft/>}
+        </a>)}</div>
+      </section>
+      <section className="qc-help no-print" id="moment">
+        {story && <details><summary>{story.kicker}</summary><p>{story.body}</p>
+          <ul>{story.moments.map(m => <li key={m}>{m}</li>)}</ul></details>}
+        <Link to="/#portfolio-review">אפיון צרכים <ArrowLeft size={17}/></Link>
+        <Link to="/contact">תיאום פגישה <ArrowLeft size={17}/></Link>
+      </section>
+    </main>
+    <Footer/>
+  </div>;
+}

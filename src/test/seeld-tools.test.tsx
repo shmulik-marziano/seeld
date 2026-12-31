@@ -19,20 +19,27 @@ describe("SeelD Tools", () => {
     expect(answerSummaries["/seeld-tools"]).toBeTruthy();
   });
 
-  it("lists exactly five products and links only to verified visitor destinations", () => {
+  it("leads with both pension comparisons and links only to verified visitor destinations", () => {
     const { container } = render(<MemoryRouter initialEntries={["/seeld-tools"]}><SeeldTools /></MemoryRouter>);
     const main = within(container.querySelector("main")!);
     const cards = main.getAllByRole("listitem");
-    expect(cards).toHaveLength(5);
+    expect(cards).toHaveLength(8);
     const destinations = new Map([
+      ["השוואת איזון אקטוארי", "https://seeld-pension.smshmil.chatgpt.site/balance/"],
+      ["השוואת הוצאות ניהול השקעות", "https://seeld-pension.smshmil.chatgpt.site/expenses/"],
+      ["חישוב מהיר", "https://seeld.co.il/calculators"],
       ["SeelD Comp", "https://seeld.co.il/calculator"],
       ["SeelD Plan", "https://seeld.co.il/seeld-plan"],
       ["SeelD Info", "https://seeld.info/"],
       ["Inscomp", null],
       ["Insprice", "https://seeld.co.il/insprice"],
     ]);
-    for (const [brand, destination] of destinations) {
-      const card = main.getByText(brand).closest("li")!;
+    expect(main.getAllByRole("link")).toHaveLength(7);
+    expect(cards[0]).toHaveTextContent("השוואת איזון אקטוארי");
+    expect(cards[1]).toHaveTextContent("השוואת הוצאות ניהול השקעות");
+    expect(cards[1]).toHaveTextContent("לחלק מהמסלולים");
+    for (const [label, destination] of destinations) {
+      const card = main.getByText(label).closest("li")!;
       expect(within(card).getByRole("heading", { level: 2 })).toBeInTheDocument();
       if (destination) expect(within(card).getByRole("link")).toHaveAttribute("href", destination);
       else {
@@ -40,6 +47,7 @@ describe("SeelD Tools", () => {
         expect(card).toHaveTextContent("עדיין לא פתוח לציבור");
       }
     }
-    expect(main.getByText("SeelD Plan").closest("li")).toHaveTextContent("להמחשה בלבד");
+    expect(main.getByText("SeelD Plan").closest("li")).toHaveTextContent(/20 מחשבונים.*להמחשה בלבד/);
+    expect(main.getByText("חישוב מהיר").closest("li")).toHaveTextContent("8 מחשבונים");
   });
 });

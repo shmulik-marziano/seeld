@@ -2,8 +2,8 @@ import { useState, useMemo } from 'react';
 import type { Fund } from '@/types/fund';
 import { calculateAnnualCost, calculateWeightedAverage } from '@/data/cmaFundsData';
 import { companyLabels } from '@/types/fund';
-import { BrandIcon } from '@/components/brand/BrandIcon';
-import { BODY, GREEN, LINE, MUTED, RUST_TEXT, TINT_SAGE } from '@/lib/brand';
+import { Calculator, ChartNoAxesCombined, ReceiptText, RotateCcw } from 'lucide-react';
+import styles from './FundCostCalculator.module.css';
 
 // Cost calculator for the picked funds: every input has a visible label,
 // results appear only after "חישוב", and a row with no figures says so
@@ -44,125 +44,134 @@ export default function FundCostCalculator({ funds }: FundCostCalculatorProps) {
 
   const hasAnyInput = funds.some((f) => (balances[f.id] || 0) > 0 || (deposits[f.id] || 0) > 0);
 
-  return (
-    <section className="dna-concept !p-5 sm:!p-6" aria-labelledby="fund-cost-title">
-      <h3 id="fund-cost-title" className="flex items-center gap-2 text-[18px]" style={{ color: GREEN }}>
-        <BrandIcon name="calculator" size={22} />
-        חישוב עלויות וממוצע משוקלל
-      </h3>
-      <p className="mt-1 mb-5 text-[15px] leading-[1.7]" style={{ color: MUTED }}>
-        הזינו יתרה והפקדה שנתית לכל קופה. העלות השנתית מחושבת לפי דמי הניהול שפורסמו.
-      </p>
+  const reset = () => {
+    setBalances({});
+    setDeposits({});
+    setShowResults(false);
+  };
 
-      <div className="space-y-3">
-        {funds.map((fund) => (
-          <div key={fund.id} className="rounded-[12px] border p-4" style={{ borderColor: LINE }}>
-            <p className="text-[15px] font-bold" style={{ color: GREEN }}>{fund.name}</p>
-            <p className="text-[14px] mb-3" style={{ color: MUTED }}>{companyLabels[fund.company]}</p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label htmlFor={`cost-balance-${fund.id}`} className="block text-[14px] font-bold mb-1.5" style={{ color: GREEN }}>
-                  יתרה (₪)
-                </label>
-                <input
-                  id={`cost-balance-${fund.id}`}
-                  type="number"
-                  inputMode="decimal"
-                  min={0}
-                  value={balances[fund.id] || ''}
-                  onChange={(e) => setBalances((prev) => ({ ...prev, [fund.id]: Number(e.target.value) }))}
-                  className="field tabular-nums"
-                  dir="ltr"
-                  style={{ textAlign: 'right' }}
-                />
-              </div>
-              <div>
-                <label htmlFor={`cost-deposit-${fund.id}`} className="block text-[14px] font-bold mb-1.5" style={{ color: GREEN }}>
-                  הפקדה שנתית (₪)
-                </label>
-                <input
-                  id={`cost-deposit-${fund.id}`}
-                  type="number"
-                  inputMode="decimal"
-                  min={0}
-                  value={deposits[fund.id] || ''}
-                  onChange={(e) => setDeposits((prev) => ({ ...prev, [fund.id]: Number(e.target.value) }))}
-                  className="field tabular-nums"
-                  dir="ltr"
-                  style={{ textAlign: 'right' }}
-                />
-              </div>
-            </div>
-          </div>
-        ))}
+  const hasMissingCost = costResults.some(({ fund, balance, deposit }) =>
+    (balance > 0 && (fund.fees.savingsFeePercent == null || fund.deepDrill.directExpenses == null))
+    || (deposit > 0 && fund.fees.depositFeePercent == null)
+  );
+
+  return (
+    <section className={styles.calculator} aria-labelledby="fund-cost-title">
+      <div className={styles.intro}>
+        <div>
+          <h3 id="fund-cost-title">חישוב עלויות וממוצע משוקלל</h3>
+          <p>הזינו יתרה והפקדה שנתית לכל קופה. העלות השנתית מחושבת לפי דמי הניהול שפורסמו.</p>
+        </div>
+        <span className={styles.art} aria-hidden="true" />
       </div>
 
-      <div className="mt-5 flex flex-wrap items-center gap-4">
-        <button type="button" onClick={() => setShowResults(true)} className="btn-primary min-w-[200px]">
-          חישוב עלות וממוצע משוקלל
-        </button>
+      <div className={styles.content}>
+        <div className={styles.funds}>
+          {funds.map((fund, index) => (
+            <div key={fund.id} className={styles.fund} role="group" aria-labelledby={`cost-name-${fund.id}`}>
+              <div className={styles.name}>
+                <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                <div>
+                  <p id={`cost-name-${fund.id}`}>{fund.name}</p>
+                  <small>{companyLabels[fund.company]}</small>
+                </div>
+              </div>
+              <div className={styles.fields}>
+                <label htmlFor={`cost-balance-${fund.id}`}>
+                  יתרה (₪)
+                  <input
+                    id={`cost-balance-${fund.id}`}
+                    type="number"
+                    inputMode="decimal"
+                    min={0}
+                    value={balances[fund.id] || ''}
+                    onChange={(e) => setBalances((prev) => ({ ...prev, [fund.id]: Number(e.target.value) }))}
+                    dir="ltr"
+                    placeholder="0"
+                  />
+                </label>
+                <label htmlFor={`cost-deposit-${fund.id}`}>
+                  הפקדה שנתית (₪)
+                  <input
+                    id={`cost-deposit-${fund.id}`}
+                    type="number"
+                    inputMode="decimal"
+                    min={0}
+                    value={deposits[fund.id] || ''}
+                    onChange={(e) => setDeposits((prev) => ({ ...prev, [fund.id]: Number(e.target.value) }))}
+                    dir="ltr"
+                    placeholder="0"
+                  />
+                </label>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className={styles.actions}>
+          <button type="button" onClick={() => setShowResults(true)} className={styles.calculate}>
+            <Calculator size={19} aria-hidden="true" />
+            חישוב עלות וממוצע משוקלל
+          </button>
+          <button type="button" onClick={reset} className={styles.reset} aria-label="איפוס נתוני החישוב">
+            <RotateCcw size={17} aria-hidden="true" />
+            איפוס
+          </button>
+        </div>
         {showResults && !hasAnyInput && (
-          <p className="text-[14px]" style={{ color: RUST_TEXT }} role="status">
+          <p className={styles.error} role="status">
             לא הוזנו יתרה או הפקדה. הזינו לפחות נתון אחד כדי לקבל תוצאה.
           </p>
         )}
-      </div>
 
-      {showResults && hasAnyInput && costResults.length > 0 && (
-        <div className="mt-6 border-t pt-5" style={{ borderColor: LINE }} role="status">
-          <h4 className="text-[16px] mb-3" style={{ color: GREEN }}>עלות שנתית צפויה</h4>
-          <ul className="space-y-2">
-            {costResults.map(({ fund, balance, deposit, annualCost }) => (
-              <li
-                key={fund.id}
-                className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 rounded-[10px] px-4 py-2.5 text-[15px]"
-                style={{ backgroundColor: TINT_SAGE }}
-              >
-                <span className="min-w-0 truncate" style={{ color: BODY }}>{fund.name}</span>
-                {balance === 0 && deposit === 0 ? (
-                  <span style={{ color: MUTED }}>לא הוזנו נתונים</span>
-                ) : (
-                  <span dir="ltr" className="tabular-nums whitespace-nowrap">
-                    <span className="font-bold" style={{ color: GREEN }}>{formatCurrency(annualCost)}</span>
-                    {balance > 0 && (
-                      <span style={{ color: MUTED }}> ({((annualCost / balance) * 100).toFixed(2)}%)</span>
+        {showResults && hasAnyInput && costResults.length > 0 && (
+          <div className={styles.results} role="status">
+            <div className={styles.costs}>
+              <h4><ReceiptText size={20} aria-hidden="true" />עלות שנתית צפויה</h4>
+              <ul>
+                {costResults.map(({ fund, balance, deposit, annualCost }) => (
+                  <li key={fund.id}>
+                    <span>{fund.name}</span>
+                    {balance === 0 && deposit === 0 ? (
+                      <small>לא הוזנו נתונים</small>
+                    ) : (
+                      <span dir="ltr">
+                        <strong>{formatCurrency(annualCost)}</strong>
+                        {balance > 0 && <small> ({((annualCost / balance) * 100).toFixed(2)}%)</small>}
+                      </span>
                     )}
-                  </span>
-                )}
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+                  </li>
+                ))}
+              </ul>
+              {hasMissingCost && (
+                <p>האומדן חלקי. דמי ניהול או הוצאות ישירות שלא פורסמו אינם נכללים בחישוב.</p>
+              )}
+            </div>
 
-      {showResults && weightedResult && (
-        <div className="mt-6 border-t pt-5" style={{ borderColor: LINE }}>
-          <h4 className="text-[16px] mb-3" style={{ color: GREEN }}>ממוצע משוקלל לפי היתרות</h4>
-          <div className="rounded-[12px] p-4 sm:p-5" style={{ backgroundColor: TINT_SAGE }}>
-            <p className="text-[14px] mb-3" style={{ color: MUTED }}>
-              סך היתרות:{' '}
-              <span dir="ltr" className="tabular-nums whitespace-nowrap font-bold" style={{ color: GREEN }}>
-                {formatCurrency(weightedResult.totalBalance)}
-              </span>
-            </p>
-            <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              {[
-                { label: 'שנה', value: weightedResult.year1 },
-                { label: '24 חודשים', value: weightedResult.year2 },
-                { label: '3 שנים', value: weightedResult.year3 },
-                { label: '5 שנים', value: weightedResult.year5 },
-              ].map((cell) => (
-                <div key={cell.label}>
-                  <dt className="text-[14px]" style={{ color: MUTED }}>{cell.label}</dt>
-                  <dd dir="ltr" className="text-[20px] font-bold tabular-nums text-right" style={{ color: GREEN }}>
-                    {cell.value.toFixed(2)}%
-                  </dd>
+            {weightedResult && (
+              <div className={styles.weighted}>
+                <h4><ChartNoAxesCombined size={20} aria-hidden="true" />ממוצע משוקלל לפי היתרות</h4>
+                <div>
+                  <p>סך היתרות <strong dir="ltr">{formatCurrency(weightedResult.totalBalance)}</strong></p>
+                  <dl>
+                    {[
+                      { label: 'שנה', value: weightedResult.year1 },
+                      { label: '24 חודשים', value: weightedResult.year2 },
+                      { label: '3 שנים', value: weightedResult.year3 },
+                      { label: '5 שנים', value: weightedResult.year5 },
+                    ].map((cell) => (
+                      <div key={cell.label}>
+                        <dt>{cell.label}</dt>
+                        <dd dir="ltr">{cell.value.toFixed(2)}%</dd>
+                      </div>
+                    ))}
+                  </dl>
                 </div>
-              ))}
-            </dl>
+              </div>
+            )}
           </div>
-        </div>
-      )}
+        )}
+      </div>
     </section>
   );
 }

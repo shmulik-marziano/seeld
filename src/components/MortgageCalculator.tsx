@@ -1,3 +1,4 @@
+import QuickResults from "@/components/QuickResults";
 import { useState, useMemo } from "react";
 import { Home, TrendingUp, Calendar } from "lucide-react";
 import { Input } from "@/components/ui/input";
@@ -79,7 +80,7 @@ const MortgageCalculator = () => {
   };
 
   return (
-    <div className="space-y-8" dir="rtl">
+    <div className="space-y-8 qc-body" dir="rtl">
       {/* Input Section */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {/* Loan Amount */}
@@ -91,6 +92,7 @@ const MortgageCalculator = () => {
           <Input
             id="loanAmount"
             type="text"
+            inputMode="numeric"
             value={loanAmount.toLocaleString("he-IL")}
             onChange={(e) => handleLoanAmountChange(e.target.value)}
             className={inputClass}
@@ -179,43 +181,56 @@ const MortgageCalculator = () => {
       </div>
 
       {/* Results Section */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        {/* Monthly Payment - standout stat */}
-        <div className="dna-concept col-span-1 md:col-span-2 lg:col-span-1">
-          <p className="text-[14px] mb-2" style={{ color: MUTED }}>החזר חודשי</p>
-          <p
-            className="tabular-nums"
-            dir="ltr"
-            style={{ fontFamily: DISPLAY, fontWeight: 700, color: NAVY, fontSize: "clamp(1.9rem, 3vw, 2.3rem)", lineHeight: 1.15 }}
-          >
-            {formatCurrency(result.monthlyPayment)}
-          </p>
-        </div>
+      <QuickResults
+        inputs={{
+          "סכום המשכנתא": formatCurrency(loanAmount),
+          "ריבית שנתית": String(interestRate) + "%",
+          "תקופה בשנים": loanTerm,
+        }}
+        metrics={{
+          "החזר חודשי": formatCurrency(result.monthlyPayment),
+          "תשלום כולל": formatCurrency(result.totalPayment),
+          "ריבית כוללת": formatCurrency(result.totalInterest),
+        }}
+      >
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          {/* Monthly Payment - standout stat */}
+          <div className="dna-concept col-span-1 md:col-span-2 lg:col-span-1">
+            <p className="text-[14px] mb-2" style={{ color: MUTED }}>החזר חודשי</p>
+            <p
+              className="tabular-nums"
+              dir="ltr"
+              style={{ fontFamily: DISPLAY, fontWeight: 700, color: NAVY, fontSize: "clamp(1.9rem, 3vw, 2.3rem)", lineHeight: 1.15 }}
+            >
+              {formatCurrency(result.monthlyPayment)}
+            </p>
+          </div>
 
-        {/* Total Payment */}
-        <div className="dna-concept">
-          <p className="text-[14px] mb-2" style={{ color: MUTED }}>סה״כ תשלום</p>
-          <p className="text-[22px] font-bold tabular-nums" dir="ltr" style={{ fontFamily: MONO, color: NAVY }}>
-            {formatCurrency(result.totalPayment)}
-          </p>
-        </div>
+          {/* Total Payment */}
+          <div className="dna-concept">
+            <p className="text-[14px] mb-2" style={{ color: MUTED }}>סה״כ תשלום</p>
+            <p className="text-[22px] font-bold tabular-nums" dir="ltr" style={{ fontFamily: MONO, color: NAVY }}>
+              {formatCurrency(result.totalPayment)}
+            </p>
+          </div>
 
-        {/* Total Interest */}
-        <div className="dna-concept">
-          <p className="text-[14px] mb-2" style={{ color: MUTED }}>סה״כ ריבית</p>
-          <p className="text-[22px] font-bold tabular-nums" dir="ltr" style={{ fontFamily: MONO, color: CORAL_TEXT }}>
-            {formatCurrency(result.totalInterest)}
-          </p>
-        </div>
+          {/* Total Interest */}
+          <div className="dna-concept">
+            <p className="text-[14px] mb-2" style={{ color: MUTED }}>סה״כ ריבית</p>
+            <p className="text-[22px] font-bold tabular-nums" dir="ltr" style={{ fontFamily: MONO, color: CORAL_TEXT }}>
+              {formatCurrency(result.totalInterest)}
+            </p>
+          </div>
 
-        {/* Number of Payments */}
-        <div className="dna-concept">
-          <p className="text-[14px] mb-2" style={{ color: MUTED }}>מספר תשלומים</p>
-          <p className="text-[22px] font-bold tabular-nums" dir="ltr" style={{ fontFamily: MONO, color: NAVY }}>
-            {loanTerm * 12}
-          </p>
+          {/* Number of Payments */}
+          <div className="dna-concept">
+            <p className="text-[14px] mb-2" style={{ color: MUTED }}>מספר תשלומים</p>
+            <p className="text-[22px] font-bold tabular-nums" dir="ltr" style={{ fontFamily: MONO, color: NAVY }}>
+              {loanTerm * 12}
+            </p>
+          </div>
         </div>
-      </div>
+      </QuickResults>
 
       {/* Visual Breakdown */}
       <div className="dna-concept !p-6">

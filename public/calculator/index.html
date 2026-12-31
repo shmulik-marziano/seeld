@@ -753,6 +753,164 @@ tbody th:first-child{background:var(--surf)}thead th,thead th:first-child{backgr
  #pairGrid .products .productTile{min-height:77px}
 }
 
+
+/* SeelD Plan • interface only. Keep this block embedded in downloaded copies. */
+@media screen {
+ :root{
+  --surf:#fcfbf8;--violet:#514d7c;--forest:#003d30;--line:#d8d6d0;--muted:#565c68;
+  --mint:#d3e8df;--sky:#d7e3ee;--rose:#efdae2;--butter:#f4e6c5;--peach:#f2dcd1;
+ }
+ .bar{background:#faf7ef}
+ .toolbar{min-height:76px}
+ .toolbar .toMain{align-items:center;gap:8px;border:1px solid var(--line);background:var(--surf);font-weight:700;border-radius:16px}
+ .toMain:hover,.trail button:hover{background:var(--mauve)}
+ .choosing .toolbar .toMain{display:inline-flex}
+ .tools .outline,.tools .plain,.tools .primary{border-radius:15px}
+ .brand .meta{color:var(--muted)}
+ .prompt h2,.guide h3,.timebox h3,.productTile b,.rHeadline h2{font-weight:700;color:var(--ink)}
+ .primary,#wGo,.companyGroup button,.modeBar button,.rStats strong{font-weight:700}
+ .primary:disabled{color:#656572}
+ .primary:not(:disabled):hover{background:#3c3963}
+ .stepContent,.panel,.guide{box-shadow:0 2px 5px #26203604;border-color:var(--line)}
+ .stepContent,.guide{border-radius:24px}
+ .stepContent{padding:24px 28px 20px}
+ .modeBar,.results .tabs,.companyGroup{background:#edeae3}
+ .modeBar button[aria-pressed=true],.results .tabs button[aria-pressed=true]{background:#073f3c;color:white;box-shadow:0 3px 7px #17453e17}
+ .modeBar button:not(:disabled):hover{background:var(--mint);color:var(--forest)}
+ .entryPanel{padding-bottom:0;border:0}
+ .entryPanel .idBox{border-radius:16px;border-color:#ceccc6}
+ .entryPanel .idBox:focus-within{border-color:var(--violet)}
+ #journey{--step-tint:var(--mauve);--step-text:#504977}
+ #journey[data-step="1"]{--step-tint:var(--mint);--step-text:#204f43}
+ #journey[data-step="2"]{--step-tint:var(--sky);--step-text:#274760}
+ #journey[data-step="3"]{--step-tint:var(--butter);--step-text:#6c4c21}
+ #journey[data-step="4"]{--step-tint:var(--peach);--step-text:#824331}
+ #journey .guide{--tint:var(--step-tint);border-color:#312f4220}
+ .guideInner{min-height:0}
+ .guide h3{text-wrap:balance}
+ .guideArt{order:-1;margin:0 0 18px;width:94%}
+ .guideExtra div{color:var(--step-text);line-height:1.5}
+ .guideExtra .ic{flex:none}
+ .prompt{margin-bottom:16px}
+ .prompt p{display:inline-flex;padding:4px 11px;border-radius:10px;background:var(--step-tint);color:var(--step-text);font-weight:700}
+ .promptArt{display:none}
+ .prompt>div{font-size:16px;max-width:none}
+ .companyGroup{width:fit-content;max-width:100%;margin-bottom:12px}
+ .companyGroup [aria-pressed=true]{color:var(--violet)}
+ .coTile,.trTile{border-color:var(--line)}
+ .coTile{min-height:96px;padding:18px 6px 10px;gap:6px}
+ .coTile b{font-weight:500;color:var(--ink)}
+ .coTile i{border-color:#b6b5bf}
+ .coTile[data-base]{background:#edf7f2;border-color:var(--forest);box-shadow:inset 0 0 0 1px var(--forest)}
+ .coTile[data-base] i{background:var(--forest);border-color:transparent}
+ .coTile[data-base]::after{content:"בסיס";position:absolute;left:7px;top:6px;background:var(--mint);color:var(--forest);font-size:12px;font-weight:700;padding:2px 8px;border-radius:10px}
+ .coTile[data-base] .mark{transform:translateY(4px)}
+ .coFoot{margin-top:8px}
+ #countChosen{line-height:1.4;color:var(--forest);font-weight:500;font-size:15px}
+ .stepActions #wGo:not(:disabled)::after,.toMain::after{content:"";width:16px;height:16px;flex:none;background:currentColor;clip-path:polygon(0 50%,42% 8%,49% 15%,19% 45%,100% 45%,100% 55%,19% 55%,49% 85%,42% 92%)}
+ .productTile:nth-child(1){background:var(--mauve);color:#504977}
+ .productTile:nth-child(2){background:var(--mint);color:#204f43}
+ .productTile:nth-child(3){background:var(--butter);color:#6c4c21}
+ .productTile:nth-child(4){background:var(--sky);color:#274760}
+ .pensionBox{background:var(--rose)}
+ .timebox{background:var(--mint)}.timebox+.timebox{background:var(--mauve)}
+ .rStats>div{border-radius:18px;border-color:#312f4220;min-width:0}
+ .rStats strong{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+ .valueCard,.gapBand,.scaleHero{border-radius:18px}
+ .gapBand,.scaleHero{background:var(--forest)}
+ .gapBand b,.scaleHero strong{color:#fff3cf}
+ .valueCard:first-child{background:var(--sky)}.valueCard:nth-child(2){background:var(--mint)}
+ .gapBand .gapDetail,.gapBand .gapDetail small{color:#fff}
+ .textBtn,.toMain{color:var(--violet)}
+ .tabs button{font-weight:700}
+ #fees:not(.withDep) .feeGrid{grid-template-columns:minmax(0,1fr) 91px 28px}
+ #fees .feeGrid .delete{justify-self:end}
+ #journey :is(button,select,input){scroll-margin-bottom:80px}
+}
+@media screen and (min-width:951px){
+ .toolbar .toMain{display:inline-flex}
+ .choosing .toolbar .toMain{padding:11px 16px;font-size:15px}
+ #journey{align-items:start;grid-template-columns:minmax(0,1fr) clamp(268px,24vw,324px)}
+ .guide{position:sticky;top:20px}
+ .guide .guideInner{position:static}
+ #journeyNav{margin-block:18px}
+ #journeyNav button.current span{box-shadow:0 0 0 5px var(--mauve)}
+ .stepContent{overflow:visible}
+ #fees.withDep .feeGrid{grid-template-columns:minmax(0,1fr) 78px 70px 26px}
+ .flowFoot{position:sticky;bottom:0;background:var(--surf);z-index:2;margin-top:12px;padding-block:0 10px}
+ .flowFoot .stepActions{padding-top:14px}
+ .flowFoot #wMsg:not(:empty){padding-top:12px}
+ .companyTiles{gap:10px}
+ .companyGroup button{min-height:44px}
+}
+@media screen and (max-height:700px) and (min-width:951px){
+ .guide{position:static}
+}
+@media screen and (max-width:950px){
+ .stepContent{padding:18px 18px 8px}
+ .prompt{background:var(--step-tint);border:1px solid #312f4216;padding:15px;border-radius:18px;display:grid;grid-template-columns:minmax(0,1fr) min(27%,135px);gap:4px 8px;align-items:center}
+ .prompt p{font-size:14px;padding:0;margin:0;align-self:end}
+ .prompt h2{margin:0;align-self:start;font-size:24px;letter-spacing:-.65px}
+ .prompt>div{margin:0;grid-column:1;font-size:15px;line-height:1.5;color:#404353}
+ .promptArt{grid-column:2;grid-row:1/4;width:100%;display:block;filter:brightness(1.14);mix-blend-mode:multiply}
+ #journey .guide{background:var(--surf);padding:18px}
+ .guide .guideInner{display:block;background:transparent;position:static}
+ .guide .guideArt{display:none}
+ .guide .guideExtra div{padding-top:12px}
+ .flowFoot{padding-block-start:10px}
+ .companyGroup button{min-height:44px}
+ .toolbar{min-height:68px}
+ .toolbar .toMain{padding-inline:12px}
+ .rStats>div{border-radius:14px}
+ .flowFoot #wGo{min-height:48px}
+}
+@media screen and (max-width:695px){
+ .stepContent{padding:12px 12px 5px;border-radius:21px}
+ .entryPanel{margin-bottom:12px}
+ .toolbar .toMain{background:none;border:none;padding-inline:0;gap:4px}
+ .toMain::after{width:13px;height:13px}
+ .prompt{padding:12px;gap:3px 4px;grid-template-columns:minmax(0,1fr) min(31%,106px)}
+ .promptArt{grid-row:1/3}
+ .prompt p{font-size:13px}
+ .prompt h2{font-size:22px;text-wrap:balance}
+ .prompt>div{grid-column:1/-1;margin-top:5px;font-size:14px}
+ .companyGroup{width:100%}
+ .coTile{padding:20px 3px 8px;gap:4px;min-height:82px}
+ .coTile[data-base]::after{font-size:11px;padding:1px 6px;top:4px;left:4px}
+ .coTile[data-base] .mark{transform:none}
+ .coFoot .privacy{font-size:12px}
+ #countChosen{font-size:14px}
+ .stepActions #wGo{min-width:135px}
+ .rStats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+ .rStats>div{grid-column:span 2}
+ .rStats>div:nth-child(-n+2){grid-column:span 3}
+ .gapBand:before,.scaleHero:before{inset:0;width:auto;transform:none}
+ .rStats strong{font-size:clamp(14px,4.2vw,19px)}
+}
+@media screen and (max-width:374px){
+ .toolbar .toMain::after{display:none}
+ .stepContent{padding:10px 9px 4px}
+ .prompt{padding:10px}
+ .prompt h2{font-size:20px}
+ .prompt>div{font-size:13px}
+ #countChosen{font-size:13px}
+ .flowFoot .stepActions button{padding-inline:9px;font-size:14px}
+ .coFoot .privacy{max-width:118px}
+ .rStats>div{padding:7px}
+ .rStats small{font-size:11px}
+ .pensChoice i svg{width:11px;height:11px}
+}
+@media screen and (max-width:374px) and (max-height:700px){
+ .toolbar{min-height:60px}
+ #journeyNav{margin-block:8px 9px}
+ .prompt{padding-block:8px}
+ .prompt>div{margin-top:1px}
+ .stepContent .prompt,.entryPanel,.companyGroup,.modeBar{margin-bottom:8px}
+ .coTile{min-height:75px;padding-top:18px}
+}
+@media screen and (prefers-reduced-motion:reduce){
+ .coTile:hover,.trTile:hover,.productTile:not(:disabled):hover{transform:none}
+}
 </style></head>
 <body>
 <svg aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
@@ -872,7 +1030,7 @@ function companyChoice(){
  return wIntro('אילו חברות תרצו להשוות?','בחרו לפחות שתי חברות. הראשונה תהיה הבסיס להשוואה ואפשר לשנות אותה בהמשך.')+
  `<div class="companyGroup"><button data-filter="all" aria-pressed="${!W.pensionFilter}">כל החברות</button><button data-filter="pension" aria-pressed="${!!W.pensionFilter}">חברות עם קרן פנסיה</button></div>
  <div class="companyTiles">${list.map(c=>`<button type="button" data-co="${companies.indexOf(c)}" class="coTile" aria-label="${esc(c)}" aria-pressed="${W.cos.includes(c)}">${logo({c})}<b>${esc(c)}</b><i>${ic('check')}</i></button>`).join('')}</div>
- <div class="coFoot"><b id="countChosen"></b><button id="toggleCos" class="textBtn">בחירת כל החברות</button></div>`
+ <div class="coFoot"><span class="privacy">${ic('check')} החישוב נשאר במכשיר שלכם</span><button id="toggleCos" class="textBtn">בחירת כל החברות</button></div>`
 }
 function filterPension(on){
  W.pensionFilter=on;
@@ -1705,7 +1863,7 @@ function wprogress(){
  $('journeyNav').innerHTML=labels.map((s,step)=>{const i=step+(special?2:0);return `<button type="button" data-jump="${i}" class="${i===active?'current':i<active?'done':''}" ${i>active||i===active?'disabled':''} ${i===active?'aria-current="step"':''}><span>${i<active?ic('check'):i===5?ic('bars'):step+1}</span><b>${s}</b></button>`}).join('');
  document.body.classList.toggle('choosing',inFlow());
 }
-function wIntro(title,help){return `<div class="prompt"><p>שלב ${quickMode()?W.pos-1:W.pos+1} מתוך ${quickMode()?3:5}</p><h2 tabindex="-1" id="stepTitle">${title}</h2><div>${help}</div></div>`}
+function wIntro(title,help){return `<div class="prompt"><img class="promptArt" alt="" src="${[1,3].includes(W.pos)?logos.reportArt:logos.compareArt}"><p>שלב ${quickMode()?W.pos-1:W.pos+1} מתוך ${quickMode()?3:5}</p><h2 tabindex="-1" id="stepTitle">${title}</h2><div>${help}</div></div>`}
 function wSummary(){
  if(pairMode())return pairTrail();
  if(quickMode())return routeSummary();
@@ -1714,7 +1872,7 @@ function wSummary(){
  return `<div class="trail">${items.filter(([i,t])=>i<W.pos&&t).map(([i,t])=>`<button data-jump="${i}">${esc(t)} ${ic('tune')}</button>`).join('')}</div>`+(W.pos===4?trackKeys(activeFunds()):'')
 }
 function wFooter(){
- return `<div class="flowFoot"><div class="statusMsg" id="wMsg" role="status"></div><div class="stepActions">${(quickMode()&&W.pos===2||pairMode()&&W.pos===0)?'<button type="button" id="homeChoice" class="outline">להתחלה</button>':W.pos===0?'<span class="privacy">'+ic('check')+' החישוב נשאר במכשיר שלכם</span>':'<button type="button" class="outline" data-jump="'+(W.pos-1)+'">חזרה</button>'}<button class="primary" id="wGo">${['בחירת מוצר','בחירת מסלול','הזנת סכומים','בחירת תקופות','הצגת התוצאות'][W.pos]}</button></div></div>`
+ return `<div class="flowFoot"><div class="statusMsg" id="wMsg" role="status"></div><div class="stepActions">${(quickMode()&&W.pos===2||pairMode()&&W.pos===0)?'<button type="button" id="homeChoice" class="outline">להתחלה</button>':W.pos===0?'<span id="countChosen" role="status"></span>':'<button type="button" class="outline" data-jump="'+(W.pos-1)+'">חזרה</button>'}<button class="primary" id="wGo">${['בחירת מוצר','בחירת מסלול','הזנת סכומים','בחירת תקופות','הצגת התוצאות'][W.pos]}</button></div></div>`
 }
 function wChips(key,vals,fmt){return `<div class="chips wChips">${vals.map(v=>`<button data-wkey="${key}" data-wval="${v}" aria-pressed="${W[key]===v}">${fmt(v)}</button>`).join('')}</div>`}
 function wField(key,name,prefix,min,max,extra=''){
@@ -1790,7 +1948,13 @@ function wSync(){
   $('peerCount').textContent=W.peers.length?'נבחרו '+W.peers.length:'בחירה אחת לפחות'
  }
  if(W.pos===0){
-  $$('[data-co]').forEach(b=>b.setAttribute('aria-pressed',W.cos.includes(companies[b.dataset.co])));
+  $$('[data-co]').forEach(b=>{
+   const name=companies[b.dataset.co],base=name===W.base;
+   b.setAttribute('aria-pressed',W.cos.includes(name));
+   b.toggleAttribute('data-base',base);
+   if(base)b.setAttribute('aria-description','בסיס להשוואה');
+   else b.removeAttribute('aria-description');
+  });
   const pool=W.pensionFilter?pensionCompanies:companies;
   $('toggleCos').textContent=W.cos.length===pool.length?'ניקוי הבחירה':'בחירת כל החברות';
   $('countChosen').textContent=W.cos.length?W.cos.length===1?'נבחרה חברה אחת. בחרו עוד חברה.':'נבחרו '+W.cos.length+' חברות':'אפשר לבחור עד '+pool.length+' חברות'
