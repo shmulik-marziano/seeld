@@ -376,3 +376,11 @@
 .opening p{font-size:27px;line-height:1.38}
 .opening p+p{margin-top:15px}
 .opening .credit{margin-top:15px;padding-top:10px}
+
+/* The small print stays on the signed page in the reader and in print. */
+.contact .footline{padding:0 39px;bottom:23px;font-size:18px;line-height:1.32;text-wrap:balance}
+.contact .license{display:block;font-weight:700;margin-bottom:5px}
+.large .contact .footline{padding-inline:0;font-size:14px}
+.page.technology .policy{font-weight:700;color:var(--lapis);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.19em}
+.page.technology .policy:hover,.page.technology .policy:focus-visible{color:var(--rust)}
+#book:not(.large) .page.quarterly h2{font-size:38px;letter-spacing:-.025em}
