@@ -251,7 +251,7 @@
 .pay .chaptertitle{margin-bottom:16px}
 .pay .basis{margin-top:26px}
 
-.page.contact{color:#fff5e4;background-color:#081c32;background-image:linear-gradient(to bottom,rgba(4,19,38,.76) 0%,rgba(5,23,44,.91) 20%,rgba(4,22,42,.94) 55%,rgba(4,23,42,.81) 96%),url(assets/nightfall.jpg);background-position:center;background-size:cover;text-align:center;padding:0 38px}
+.page.contact{color:#fff5e4;background-color:#081c32;background-image:linear-gradient(to bottom,rgba(4,19,38,.76) 0%,rgba(5,23,44,.91) 20%,rgba(4,22,42,.94) 55%,rgba(6,27,55,.86) 83%,rgba(4,22,45,.91) 100%),url(assets/nightfall.jpg);background-position:center;background-size:cover;text-align:center;padding:0 38px}
 .contact .regards{padding-top:59px}
 .newyear{display:flex;align-items:center;gap:20px;justify-content:center;color:#eac786}
 .newyear:before,.newyear:after{content:'';width:78px;height:1px;background:#d7b472}
@@ -354,17 +354,18 @@
 .opening p+p{margin-top:15px}
 .opening .credit{margin-top:15px;padding-top:10px}
 
-/* Signature footer on page 26, shared by the reader and PDF. */
-.contact .footline{padding:13px 39px 20px;bottom:0;font-size:18px;line-height:1.32;text-wrap:balance;background:#fcf6e9;color:#152e3b;border-top:3px solid #c8a46a}
-.contact .license{display:block;font-weight:700;margin-bottom:5px}
-.firm-marks{display:grid;grid-template-columns:1fr 12px 1fr;align-items:center;justify-items:center;direction:rtl;max-width:488px;padding-bottom:9px;margin:0 auto 16px;border-bottom:1px solid #cebb9d}
-.firm-marks img{height:auto;mix-blend-mode:multiply}
-.firm-marks .agency-mark{width:65%}
-.firm-marks .partner-mark{width:88%}
-.mark-divider{display:flex;align-items:center;justify-content:center;width:1px;height:50px;background:linear-gradient(#b99760 calc(50% - 8px),transparent 0 calc(50% + 8px),#b99760 0)}
-.mark-divider:before{content:"";flex:none;width:5px;height:5px;transform:rotate(45deg);background:#bb8d43}
+/* Closing page — the illustration continues behind the two marks. */
+.contact .footline{bottom:0;padding:16px 39px 0;height:206px}
+.firm-marks{display:grid;grid-template-columns:1fr 12px 1fr;align-items:center;justify-items:center;direction:rtl;max-width:488px;margin:0 auto}
+.firm-marks img{height:auto}
+.firm-marks .agency-mark{width:65%;filter:brightness(0) invert(1) sepia(.16)}
+.firm-marks .partner-mark{width:88%;filter:grayscale(1) invert(1) contrast(1.34) brightness(1.22) sepia(.16);mix-blend-mode:screen}
+.mark-divider{display:flex;align-items:center;justify-content:center;width:1px;height:50px;background:linear-gradient(#d3b479 calc(50% - 8px),transparent 0 calc(50% + 8px),#d3b479 0)}
+.mark-divider:before{content:"";flex:none;width:5px;height:5px;transform:rotate(45deg);background:#efcb8e}
+.contact .disclosure{position:absolute;bottom:23px;right:34px;max-width:405px;text-align:right;text-wrap:pretty;font:400 16px/1.4 var(--ui);color:#e0e8f1}
 #stage.large .face .page.contact{padding-bottom:0}
-.large .page.contact .footline{margin:28px -5.56% 0;padding:14px 5.56% 17px;font-size:14px}
+.large .page.contact .footline{height:auto;margin:32px 0 0;padding:0 0 20px}
+.large .contact .disclosure{position:static;margin-top:32px;max-width:355px;font-size:14px}
 .large .firm-marks .mark-divider{height:36px}
 .page.technology .policy{font-weight:700;color:var(--lapis);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.19em}
 .page.technology .policy:hover,.page.technology .policy:focus-visible{color:var(--rust)}
