@@ -264,3 +264,39 @@ body{display:flex;align-items:center;justify-content:center}
 .readerLegal{font-size:14px;line-height:1.55;border-top:1px solid #cbc7b7;padding:12px 0 20px}
 .readerLegal p{margin:4px 0}
 .mast{min-height:48px}
+
+/* Keep the whole sheet visible, using the margins for navigation on wide screens. */
+#fullscreen[aria-pressed=true] .expand,#fullscreen[aria-pressed=false] .shrink{display:none}
+#fullscreen[aria-pressed=true]{background:#e1e3d8;color:#0b3027}
+@media(max-width:1100px){#fullscreen span{display:none}}
+@media(max-width:424px){
+  .issue{display:none}.bar .mast>img{width:74px}.actions>*{min-width:44px}
+}
+@media(max-width:330px){.bar .mast>img{width:62px}.actions>*{min-width:40px}}
+.immersive .bar{min-height:50px}
+.immersive .controls{padding-bottom:8px;gap:7px}
+.immersive .navrow button{min-height:44px}
+@media(min-width:760px) and (min-aspect-ratio:3/2), (max-height:500px) and (orientation:landscape){
+  .immersive body{display:grid;grid-template-columns:var(--rail) minmax(0,1fr) var(--rail);grid-template-rows:minmax(0,1fr);--rail:clamp(88px,calc(50vw - 66.67dvh),156px)}
+  .immersive .bar,.immersive .controls{position:static;transform:none;width:100%;height:auto;align-self:center;justify-content:center;flex-direction:column;border:0;gap:16px;margin:0;padding:0 5px}
+  .immersive .mast>img{width:100%;max-width:90px}.immersive .mast{display:flex;justify-content:center;min-height:44px}
+  .immersive .issue,.immersive .actions>* span{display:none}
+  .immersive .actions{flex-direction:column;gap:5px}
+  .immersive .actions>*{min-width:46px;height:46px}
+  .immersive #stage{width:100%;height:100%}
+  .immersive #strip{display:grid;grid-template-columns:repeat(13,1fr);max-width:104px;gap:3px 2px}
+  .immersive .navrow{flex-direction:column;gap:14px;max-width:123px}
+  .immersive .navrow button{width:100%;font-size:15px;min-height:46px}
+  .immersive .navrow svg{display:none}
+  .immersive #number small{display:block;margin:6px auto 0;text-align:center}
+}
+@media(max-height:500px) and (orientation:landscape){
+  .immersive body{--rail:clamp(70px,13vw,110px)}
+  .immersive .actions{gap:1px}.immersive .actions>*{height:clamp(34px,16dvh,44px)}
+  .immersive .bar{gap:4px}
+  .immersive .navrow button{font-size:14px}
+}
+@media(max-height:320px) and (orientation:landscape){.immersive .mast{display:none}}
+@media(min-height:760px) and (max-aspect-ratio:3/5){
+  .immersive .bar{min-height:62px}.immersive .controls{gap:11px;padding-bottom:16px}
+}
