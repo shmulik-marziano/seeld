@@ -26,6 +26,14 @@ const tools: Tool[] = [
     href: "https://seeld.co.il/pension/balance",
   },
   {
+    title: "הוצאות ניהול השקעות",
+    description: "כמה עלה ניהול ההשקעות במסלול שלכם? השוו בין תשע קרנות פנסיה מקיפות.",
+    action: "להשוואת ההוצאות",
+    art: 2,
+    tone: "lilac",
+    href: "https://seeld.co.il/pension/expenses",
+  },
+  {
     brand: "SeelD Plan",
     title: "מחשבונים פיננסיים",
     description: "20 מחשבונים לתכנון ולהשוואת תרחישים, להמחשה בלבד.",

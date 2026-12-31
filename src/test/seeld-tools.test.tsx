@@ -23,9 +23,10 @@ describe("SeelD Tools", () => {
     const { container } = render(<MemoryRouter initialEntries={["/seeld-tools"]}><SeeldTools /></MemoryRouter>);
     const main = within(container.querySelector("main")!);
     const cards = main.getAllByRole("listitem");
-    expect(cards).toHaveLength(7);
+    expect(cards).toHaveLength(8);
     const destinations = new Map([
       ["השוואת איזון אקטוארי", "https://seeld.co.il/pension/balance"],
+      ["הוצאות ניהול השקעות", "https://seeld.co.il/pension/expenses"],
       ["חישוב מהיר", "https://seeld.co.il/calculators"],
       ["SeelD Comp", "https://seeld.co.il/calculator"],
       ["SeelD Plan", "https://seeld.co.il/seeld-plan"],
@@ -33,9 +34,10 @@ describe("SeelD Tools", () => {
       ["Inscomp", null],
       ["Insprice", "https://seeld.co.il/insprice"],
     ]);
-    expect(main.getAllByRole("link")).toHaveLength(6);
+    expect(main.getAllByRole("link")).toHaveLength(7);
     expect(cards[0]).toHaveTextContent("השוואת איזון אקטוארי");
-    expect(cards[1]).toHaveTextContent("SeelD Plan");
+    expect(cards[1]).toHaveTextContent("הוצאות ניהול השקעות");
+    expect(cards[2]).toHaveTextContent("SeelD Plan");
     for (const [label, destination] of destinations) {
       const card = main.getByText(label).closest("li")!;
       expect(within(card).getByRole("heading", { level: 2 })).toBeInTheDocument();
