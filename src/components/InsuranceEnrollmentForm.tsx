@@ -380,7 +380,7 @@ const InsuranceEnrollmentForm = ({ insuranceType, title, description }: Insuranc
       setIsSubmitting(false);
       if (result.ok) {
         setIsSubmitted(true);
-        toast.success("הפרטים אצלנו. יועץ יחזור אליכם תוך 24 שעות.");
+        toast.success("הפרטים אצלנו. נציג הסוכנות יחזור אליכם תוך 24 שעות.");
       } else {
         toast.error(result.message);
       }
@@ -460,7 +460,7 @@ const InsuranceEnrollmentForm = ({ insuranceType, title, description }: Insuranc
       }
       
       setIsSubmitted(true);
-      toast.success("הפרטים אצלנו. יועץ יחזור אליכם תוך 24 שעות.");
+      toast.success("הפרטים אצלנו. נציג הסוכנות יחזור אליכם תוך 24 שעות.");
       
     } catch (error) {
       console.error('Error submitting lead:', error);
@@ -477,7 +477,7 @@ const InsuranceEnrollmentForm = ({ insuranceType, title, description }: Insuranc
           <CheckCircle className="w-16 h-16 text-primary mx-auto mb-4" />
           <h3 className="text-xl font-bold mb-2">הפרטים נשלחו.</h3>
           <p className="text-muted-foreground">
-            יועץ מ-SEELD יחזור אליכם תוך 24 שעות עם הצעה מותאמת.
+            נציג של SEELD יחזור אליכם תוך 24 שעות עם הצעה מותאמת.
           </p>
         </CardContent>
       </Card>

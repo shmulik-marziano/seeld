@@ -72,7 +72,7 @@ const GemelInvestment = () => {  const productTypes = [
       breadcrumbLabel="קופת גמל להשקעה"
       heroTitle="קופת גמל להשקעה"
       heroDescription="מוצר השקעה שמשלב נזילות כמו בחשבון השקעות עם דחיית מס כמו בקופת גמל."
-      heroCTAText="ייעוץ לקופת גמל להשקעה"
+      heroCTAText="שיחה על קופת גמל להשקעה"
       typesLabel="היתרונות"
       typesTitle="יתרונות קופת גמל להשקעה"
       typesSubtitle="הכירו את היתרונות המרכזיים של המוצר"
@@ -85,9 +85,9 @@ const GemelInvestment = () => {  const productTypes = [
       articles={articles}
       bottomLine={bottomLine}
       faqItems={faqItems}
-      closingTitle="רוצים ייעוץ לקופת גמל להשקעה?"
+      closingTitle="רוצים לבדוק קופת גמל להשקעה?"
       closingText="השאירו פרטים ונעזור לכם למצוא את הקופה שמתאימה לכם. אפשר גם להתחיל באפיון צרכים מלא."
-      form={{ focusArea: "savings", title: "ייעוץ לקופת גמל להשקעה", description: "השאירו פרטים ונעזור לכם למצוא את הקופה שמתאימה לכם" }}
+      form={{ focusArea: "savings", title: "שיחה על קופת גמל להשקעה", description: "השאירו פרטים ונעזור לכם למצוא את הקופה שמתאימה לכם" }}
     />
   );
 };

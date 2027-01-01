@@ -74,7 +74,7 @@ export const ROUTES: RouteEntry[] = [
   r({
     path: "/contact", kind: "info", group: "about", changefreq: "monthly", priority: 0.8, pageType: "ContactPage",
     title: "צור קשר | SEELD",
-    description: `דברו איתנו: טלפון ווטסאפ (ביטוח ${CONTACTS.insurance.phone}, פיננסים וכללי ${CONTACTS.general.phone}), מייל ${GENERAL_MAILBOX} או טופס פנייה. פגישת ייעוץ ראשונה, בלי התחייבות מצידכם.`,
+    description: `דברו איתנו: טלפון ווטסאפ (ביטוח ${CONTACTS.insurance.phone}, פיננסים וכללי ${CONTACTS.general.phone}), מייל ${GENERAL_MAILBOX} או טופס פנייה. שיחת היכרות ראשונה, בלי התחייבות מצידכם.`,
     related: ["/portfolio-review", "/faq", "/about"],
   }),
   r({
