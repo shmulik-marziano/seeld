@@ -1,5 +1,5 @@
-import { useState, type CSSProperties } from 'react';
-import { ArrowUpDown } from 'lucide-react';
+import { useRef, useState, type CSSProperties } from 'react';
+import { ArrowLeft, ArrowRight, ArrowUpDown } from 'lucide-react';
 import type { Fund, ProductType } from '@/types/fund';
 import { productTypeLabels, companyLabels, specializationLabels } from '@/types/fund';
 import { useFundExplorer, MAX_COMPARE, type SortKey } from '@/hooks/useFundExplorer';
@@ -13,7 +13,7 @@ import { BODY, GREEN, IVORY, LINE, MUTED, RUST_TEXT, SAGE_ON_GREEN, SAND_TEXT, T
   query, filter, sort and compare action lives in useFundExplorer unchanged.
 */
 
-const PRODUCT_ORDER: ProductType[] = ['hishtalmut', 'gemel', 'pensia', 'gemel_invest', 'polisa'];
+const PRODUCT_ORDER: ProductType[] = ['hishtalmut', 'gemel', 'pensia', 'gemel_invest', 'polisa', 'child_savings'];
 
 const TH: CSSProperties = { fontSize: 14 };
 const NONE = 'אין נתון';
@@ -63,20 +63,77 @@ const chipClass = 'inline-flex items-center gap-1.5 rounded-[10px] border px-3.5
 interface Props {
   funds: Fund[] | undefined;
   loading?: boolean;
-  /** The live database could not be reached; the static snapshot is shown. */
-  error?: boolean;
+  costMode?: boolean;
   /** Rendered under the tray: the comparison view owned by the page. */
   children?: (selected: Fund[], remove: (id: string) => void, clear: () => void) => React.ReactNode;
 }
 
-export default function FundExplorer({ funds, loading, error, children }: Props) {
+export default function FundExplorer({ funds, loading, costMode, children }: Props) {
   const x = useFundExplorer(funds);
   const [filtersOpen, setFiltersOpen] = useState(false);
 
+  const [review, setReview] = useState(false);
+  const start = useRef<HTMLDivElement>(null);
   const selectedSet = new Set(x.selectedIds);
+  const reviewing = review && x.selectedFunds.length > 0;
+  function changeStep(next: boolean) {
+    setReview(next);
+    start.current?.focus({ preventScroll: true });
+    start.current?.scrollIntoView?.({ block: 'start' });
+  }
+  const remove = (id: string) => {
+    x.removeFund(id);
+    if (x.selectedFunds.length === 1) changeStep(false);
+  };
 
-  return (
-    <div className="space-y-6">
+  const reviewPanel = (
+      <div hidden={!reviewing} className="ff-review">
+        <button type="button" className="ff-back" onClick={() => changeStep(false)}>
+          <ArrowRight size={18} aria-hidden />עריכת בחירת הקופות
+        </button>
+        {/* ── Compare tray ───────────────────────────────────────────── */}
+        {x.selectedFunds.length > 0 && (
+          <div className="ff-tray rounded-[12px] p-4 sm:p-5" style={{ backgroundColor: GREEN }}>
+            <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+              <span className="text-[15px] font-bold" style={{ color: IVORY }}>
+                <span className="tabular-nums" dir="ltr">{x.selectedFunds.length}/{MAX_COMPARE}</span>{' '}
+                קופות בהשוואה
+              </span>
+              <button
+                type="button"
+                onClick={() => { x.clearSelection(); changeStep(false); }}
+                className="text-[14px] underline underline-offset-4 transition-colors min-h-[44px]"
+                style={{ color: SAGE_ON_GREEN }}
+              >
+                ניקוי ההשוואה
+              </button>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {x.selectedFunds.map((f) => (
+                <button
+                  key={f.id}
+                  type="button"
+                  onClick={() => remove(f.id)}
+                  className="inline-flex items-center gap-2 rounded-[10px] px-3 py-2 text-[14px] transition-colors min-h-[44px]"
+                  style={{ backgroundColor: 'rgba(250,247,239,0.12)', color: IVORY }}
+                >
+                  <span className="max-w-[220px] truncate">{f.name}</span>
+                  <BrandIcon name="close" size={16} className="shrink-0" />
+                  <span className="sr-only">הסרה מההשוואה</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* The page supplies the comparison view for whatever is in the tray. */}
+        {children?.(x.selectedFunds, remove, x.clearSelection)}
+
+      </div>
+  );
+
+  const selectionPanel = (
+    <div hidden={reviewing} className="ff-selection space-y-4">
       {/* ── Search ─────────────────────────────────────────────────── */}
       <div>
         <label htmlFor="fund-search" className="block text-[14px] font-bold mb-1.5" style={{ color: GREEN }}>
@@ -88,7 +145,7 @@ export default function FundExplorer({ funds, loading, error, children }: Props)
             type="search"
             value={x.query}
             onChange={(e) => x.setQuery(e.target.value)}
-            placeholder="שם קופה, מספר קופה או חברה מנהלת"
+            placeholder="שם, מספר קופה או חברה"
             className="field pe-12"
             autoComplete="off"
           />
@@ -113,15 +170,14 @@ export default function FundExplorer({ funds, loading, error, children }: Props)
       </div>
 
       {/* ── Product category ───────────────────────────────────────── */}
-      <div className="flex flex-wrap gap-2" role="tablist" aria-label="סוג מוצר">
-        {PRODUCT_ORDER.map((p) => {
+      <div className="flex flex-wrap gap-2" role="group" aria-label="סוג מוצר">
+        {PRODUCT_ORDER.filter(p => x.productTypes.has(p)).map((p) => {
           const active = x.productType === p;
           return (
             <button
               key={p}
               type="button"
-              role="tab"
-              aria-selected={active}
+              aria-pressed={active}
               onClick={() => x.setProductType(p)}
               className={chipClass}
               style={chipStyle(active)}
@@ -131,12 +187,6 @@ export default function FundExplorer({ funds, loading, error, children }: Props)
           );
         })}
       </div>
-
-      {error && (
-        <p className="dna-callout text-[15px]" role="status">
-          המאגר העדכני לא זמין כרגע. מוצגים נתונים מקומיים מהעדכון האחרון שנשמר.
-        </p>
-      )}
 
       {/* ── Result count + filter toggle ───────────────────────────── */}
       <div className="flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-b py-3" style={{ borderColor: LINE }}>
@@ -185,7 +235,7 @@ export default function FundExplorer({ funds, loading, error, children }: Props)
         )}
 
         <div className="ms-auto flex flex-wrap items-center gap-2">
-          <span className="text-[14px]" style={{ color: MUTED }}>השוואה מהירה:</span>
+          <span className="text-[14px]" style={{ color: MUTED }}>בחירה מהירה:</span>
           {[3, 5].map((n) => (
             <button
               key={n}
@@ -195,7 +245,7 @@ export default function FundExplorer({ funds, loading, error, children }: Props)
               className="rounded-[10px] border px-3 py-1.5 text-[14px] font-bold transition-colors min-h-[44px] hover:bg-[#EEF2EC] disabled:opacity-40 disabled:pointer-events-none"
               style={{ borderColor: LINE, color: GREEN }}
             >
-              <span className="tabular-nums" dir="ltr">{n}</span> המובילות
+              <span className="tabular-nums" dir="ltr">{n}</span> הראשונות
             </button>
           ))}
         </div>
@@ -277,44 +327,6 @@ export default function FundExplorer({ funds, loading, error, children }: Props)
           </fieldset>
         </div>
       )}
-
-      {/* ── Compare tray ───────────────────────────────────────────── */}
-      {x.selectedFunds.length > 0 && (
-        <div className="rounded-[12px] p-4 sm:p-5" style={{ backgroundColor: GREEN }}>
-          <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2">
-            <span className="text-[15px] font-bold" style={{ color: IVORY }}>
-              <span className="tabular-nums" dir="ltr">{x.selectedFunds.length}/{MAX_COMPARE}</span>{' '}
-              קופות בהשוואה
-            </span>
-            <button
-              type="button"
-              onClick={x.clearSelection}
-              className="text-[14px] underline underline-offset-4 transition-colors min-h-[44px]"
-              style={{ color: SAGE_ON_GREEN }}
-            >
-              ניקוי ההשוואה
-            </button>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {x.selectedFunds.map((f) => (
-              <button
-                key={f.id}
-                type="button"
-                onClick={() => x.removeFund(f.id)}
-                className="inline-flex items-center gap-2 rounded-[10px] px-3 py-2 text-[14px] transition-colors min-h-[44px]"
-                style={{ backgroundColor: 'rgba(250,247,239,0.12)', color: IVORY }}
-              >
-                <span className="max-w-[220px] truncate">{f.name}</span>
-                <BrandIcon name="close" size={16} className="shrink-0" />
-                <span className="sr-only">הסרה מההשוואה</span>
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* The page supplies the comparison view for whatever is in the tray. */}
-      {children?.(x.selectedFunds, x.removeFund, x.clearSelection)}
 
       {/* ── Results ────────────────────────────────────────────────── */}
       {loading && x.results.length === 0 ? (
@@ -399,7 +411,7 @@ export default function FundExplorer({ funds, loading, error, children }: Props)
                           <span className="tabular-nums" dir="ltr">{f.fundNumber}</span>
                         </span>
                       </td>
-                      <td className="num"><ReturnCell value={f.returns.year1} /></td>
+                      <td className="num"><ReturnCell value={f.returns.ytd} /></td>
                       <td className="num"><ReturnCell value={f.returns.year3} /></td>
                       <td className="num"><ReturnCell value={f.returns.year5} /></td>
                       <td className="num">
@@ -447,7 +459,7 @@ export default function FundExplorer({ funds, loading, error, children }: Props)
                       <span className="tabular-nums" dir="ltr">{f.fundNumber}</span>
                     </span>
                     <span className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 text-[14px]" style={{ color: MUTED }}>
-                      <span>מתחילת השנה: <ReturnCell value={f.returns.year1} /></span>
+                      <span>מתחילת השנה: <ReturnCell value={f.returns.ytd} /></span>
                       <span>ממוצע 3 שנים: <ReturnCell value={f.returns.year3} /></span>
                       <span>ממוצע 5 שנים: <ReturnCell value={f.returns.year5} /></span>
                       <span>
@@ -479,6 +491,24 @@ export default function FundExplorer({ funds, loading, error, children }: Props)
           )}
         </>
       )}
+      {x.selectedFunds.length > 0 && (
+        <div className="ff-continue" role="group" aria-label="קופות שנבחרו">
+          <div>
+            <strong aria-live="polite">{x.selectedFunds.length} מתוך {MAX_COMPARE} קופות</strong>
+            <button type="button" onClick={x.clearSelection}>ניקוי בחירה</button>
+          </div>
+          <button type="button" className="btn-primary" onClick={() => changeStep(true)}>
+            {costMode ? 'להזנת סכומים' : 'להשוואת הקופות'}<ArrowLeft size={18} aria-hidden />
+          </button>
+        </div>
+      )}
+    </div>
+  );
+
+  return (
+    <div className="ff-explorer" ref={start} tabIndex={-1}>
+      {reviewPanel}
+      {selectionPanel}
     </div>
   );
 }

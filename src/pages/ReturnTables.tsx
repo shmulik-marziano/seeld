@@ -1,13 +1,14 @@
 import { useEffect, useMemo, useState } from "react";
 import { cleanFundName } from "@/lib/utils";
 import { Link, useParams } from "react-router-dom";
+import ToolIntro from "@/components/ToolIntro";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import TrackCard from "@/components/returns/TrackCard";
 import MarketMap from "@/components/returns/MarketMap";
 import { BrandIcon } from "@/components/brand/BrandIcon";
 import { SdBand, tintStyle, useSdFont } from "@/components/sd/primitives";
-import { PUB_TOPICS, PubClose, PubHero } from "@/components/sd/pub";
+import { PUB_TOPICS, PubClose } from "@/components/sd/pub";
 import "@/components/sd/sd.css";
 import {
   fmtAssets, fmtPct, periodLabel, productBySlug, PRODUCTS, trackLabel,
@@ -111,28 +112,26 @@ const ReturnTables = () => {
     <div className="sd min-h-screen" dir="rtl" style={tintStyle(p1)}>
       <Header />
 
-      <main>
-        <PubHero
-          compact
+      <main id="main">
+        <ToolIntro
           crumbs={
             product
               ? [{ label: "דף הבית", to: "/" }, { label: "לוח התשואות", to: "/return-tables" }, { label: product.label }]
               : [{ label: "דף הבית", to: "/" }, { label: "לוח התשואות" }]
           }
-          eyebrow="נתוני רשות שוק ההון"
           title={title}
           lead={
             product
               ? `כל ${product.label} בישראל לפי מסלול השקעה: תשואות, סיכון, חשיפות ודמי ניהול, מהדיווח הרשמי האחרון.`
               : "השוואת תשואות ודמי ניהול לפי חברה, מוצר ומסלול השקעה, מנתוני רשות שוק ההון. בחרו מוצר, או התחילו ממפת השוק."
           }
-          art={topic.art}
-          tint={p1}
+          illustration="coins-stacks"
+          tone="mint"
           meta={
             <dl className="flex flex-wrap gap-x-8 gap-y-2">
               <div className="flex gap-2">
                 <dt>נכון ל:</dt>
-                <dd><b>{period ? periodLabel(period) : "טוען"}</b></dd>
+                <dd><b>{period ? periodLabel(period) : isLoading ? "טוען" : "לא זמין"}</b></dd>
               </div>
               <div className="flex gap-2">
                 <dt>מקור:</dt>
@@ -152,7 +151,7 @@ const ReturnTables = () => {
           }
         >
           {/* Product navigation */}
-          <nav className="sd-fade-x mt-7 -mx-5 px-5 sm:mx-0 sm:px-0 flex gap-2 overflow-x-auto scrollbar-hide pb-1" aria-label="מוצרים">
+          <nav className="mt-3 flex gap-2 overflow-x-auto scrollbar-hide py-1 px-1" aria-label="מוצרים">
             <Link to="/return-tables" className={chip(!product)} style={!product ? { background: GREEN } : { color: GREEN, background: "#fff", boxShadow: `inset 0 0 0 1.5px ${LINE}` }} aria-current={!product ? "page" : undefined}>
               מפת השוק
             </Link>
@@ -165,10 +164,10 @@ const ReturnTables = () => {
               );
             })}
           </nav>
-        </PubHero>
+        </ToolIntro>
 
         {/* Body */}
-        <SdBand tone="cream" id="board" className="!pt-8 sm:!pt-12">
+        <SdBand tone="cream" id="board">
           <div className="sd-wrap">
             {isLoading && (
               <div className="dna-concept max-w-xl" role="status" aria-live="polite">

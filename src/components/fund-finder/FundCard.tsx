@@ -110,7 +110,7 @@ export default function FundCard({ fund, onRemove, showMonthly = false, showDeep
 
       <div className="mt-4 grid grid-cols-2 gap-2">
         <ReturnStat value={fund.returns.month} label="חודש אחרון" />
-        <ReturnStat value={fund.returns.year1} label="מתחילת השנה" />
+        <ReturnStat value={fund.returns.ytd} label="מתחילת השנה" />
         <ReturnStat value={fund.returns.year3} label="ממוצע 3 שנים" />
         <ReturnStat value={fund.returns.year5} label="ממוצע 5 שנים" />
       </div>

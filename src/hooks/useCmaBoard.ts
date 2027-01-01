@@ -14,7 +14,8 @@ import { readAllPages, type PageResult } from "@/lib/apiPaging";
 
 // ─── Types ──────────────────────────────────────────────────────────
 
-export type BoardProduct = "pensia" | "hishtalmut" | "gemel" | "gemel_invest" | "polisa" | "child_savings";
+import { PRODUCTS, type BoardProduct } from "@/data/boardProducts";
+export { PRODUCTS, type BoardProduct };
 
 export interface BoardFund {
   fund_id: string;
@@ -59,15 +60,6 @@ export interface CompanyMapRow {
 }
 
 // ─── Product & track metadata ───────────────────────────────────────
-
-export const PRODUCTS: { key: BoardProduct; slug: string; label: string; short: string }[] = [
-  { key: "pensia", slug: "pension", label: "קרנות פנסיה", short: "קרן פנסיה" },
-  { key: "hishtalmut", slug: "hishtalmut", label: "קרנות השתלמות", short: "קרן השתלמות" },
-  { key: "gemel", slug: "gemel", label: "קופות גמל", short: "קופת גמל" },
-  { key: "gemel_invest", slug: "gemel-invest", label: "קופות גמל להשקעה", short: "גמל להשקעה" },
-  { key: "polisa", slug: "policies", label: "פוליסות חיסכון", short: "פוליסת חיסכון" },
-  { key: "child_savings", slug: "child-savings", label: "חיסכון לכל ילד", short: "חיסכון לכל ילד" },
-];
 
 export const productBySlug = (slug: string | undefined) => PRODUCTS.find((p) => p.slug === slug);
 export const productByKey = (key: string | undefined) => PRODUCTS.find((p) => p.key === key);

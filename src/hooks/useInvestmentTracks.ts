@@ -26,10 +26,10 @@ interface DBTrack {
   product_type: string;
   specialization: string;
   stock_exposure: number;
-  return_year1: number;
-  return_year3: number;
-  return_year5: number;
-  return_month: number;
+  return_year1: number | null;
+  return_year3: number | null;
+  return_year5: number | null;
+  return_month: number | null;
   fee_assets: number;
   fee_deposits: number;
   sharpe_ratio: number | null;
@@ -69,9 +69,9 @@ function dbToFund(row: DBTrackV2, idx: number): Fund {
     stockExposure: row.stock_exposure,
     returns: {
       month: row.return_month,
-      ytd: +(row.return_year1 / 2).toFixed(2),
+      ytd: null, // The tracks feed has trailing returns, not YTD.
       year1: row.return_year1,
-      year2: +(row.return_year3 * 0.95).toFixed(2),
+      year2: null,
       year3: row.return_year3,
       year5: row.return_year5,
     },
@@ -134,7 +134,9 @@ async function readTracksV2(): Promise<DBTrackV2[]> {
 }
 
 export function useInvestmentTracks() {
-  const [funds, setFunds] = useState<Fund[]>(staticFunds);
+  const [funds, setFunds] = useState<Fund[]>(() => staticFunds.map(f => ({
+    ...f, returns: { month: null, ytd: null, year1: null, year2: null, year3: null, year5: null },
+  })));
   const [isLive, setIsLive] = useState(false);
   const [loading, setLoading] = useState(true);
 

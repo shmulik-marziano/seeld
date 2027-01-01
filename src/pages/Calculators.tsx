@@ -1,6 +1,8 @@
+import { useRef, useState } from "react";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpLeft, ChevronDown, FolderOpen, Link2, RotateCcw, X } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import MortgageCalculator from "@/components/MortgageCalculator";
 import PensionCalculator from "@/components/PensionCalculator";
 import SavingsCalculator from "@/components/SavingsCalculator";
@@ -9,125 +11,160 @@ import CompareCalculator from "@/components/CompareCalculator";
 import IncomeTaxCalculator from "@/components/IncomeTaxCalculator";
 import LifeInsuranceCalculator from "@/components/LifeInsuranceCalculator";
 import CarInsuranceEstimator from "@/components/CarInsuranceEstimator";
+import SdSpot from "@/components/sd/SdSpot";
+import { SdBand, SdStory, tintStyle } from "@/components/sd/primitives";
+import { PUB_TOPICS, PubClose } from "@/components/sd/pub";
 import { stories } from "@/data/stories";
-import { SdBand, SdStory, tintStyle, useSdFont } from "@/components/sd/primitives";
-import { PUB_TOPICS, PubClose, PubHero } from "@/components/sd/pub";
-import { LINE } from "@/lib/brand";
+import { quickTools, type QuickToolId } from "@/data/quickTools";
 import "@/components/sd/sd.css";
+import "@/plan/plan.css";
+import "./Calculators.css";
 
-// Calculators in the kit design: the tool stays central (tabs + the unchanged calculators inside a white panel);
-// hero, story and closing carry the kit look. Calculator logic and components are untouched.
+const calculators = {
+  mortgage: { Component: MortgageCalculator, art: "stone-house", tone: "sky" },
+  pension: { Component: PensionCalculator, art: "tea-hourglass", tone: "lilac" },
+  savings: { Component: SavingsCalculator, art: "coins-stacks", tone: "mint" },
+  goal: { Component: GoalCalculator, art: "compass", tone: "butter" },
+  compare: { Component: CompareCalculator, art: "scales", tone: "peach" },
+  "income-tax": { Component: IncomeTaxCalculator, art: "briefcase", tone: "sky" },
+  "life-insurance": { Component: LifeInsuranceCalculator, art: "family-figures", tone: "rose" },
+  "car-insurance": { Component: CarInsuranceEstimator, art: "car-key", tone: "mint" },
+} as const;
 
-const tabTriggerClass =
-  "rounded-none bg-transparent min-w-[44px] min-h-[44px] justify-center px-0 pb-4 text-[15px] sm:text-[16px] font-bold text-[#55677C] border-b-2 border-transparent data-[state=active]:border-[#203957] data-[state=active]:text-[#203957] data-[state=active]:bg-transparent data-[state=active]:shadow-none transition-colors whitespace-nowrap";
+const route = (id: QuickToolId) => "/calculators?tool=" + id;
 
-const tabDefs = [
-  { value: "mortgage", label: "משכנתא", title: "מחשבון משכנתא", lede: "חשבו החזר חודשי ועלות כוללת של המשכנתא", Component: MortgageCalculator },
-  { value: "pension", label: "פנסיה", title: "מחשבון פנסיה", lede: "הערכה לפנסיה החודשית לפי ההפקדות הנוכחיות", Component: PensionCalculator },
-  { value: "savings", label: "חיסכון", title: "מחשבון חיסכון", lede: "חשבו כמה תצברו עם ריבית דריבית", Component: SavingsCalculator },
-  { value: "goal", label: "יעד", title: "מחשבון יעד כלכלי", lede: "כמה להפקיד כדי להגיע ליעד הפנסיוני שלכם?", Component: GoalCalculator },
-  { value: "compare", label: "השוואה", title: "השוואת מסלולי השקעה", lede: "ראו איך הכסף שלכם גדל בכל מסלול", Component: CompareCalculator },
-  { value: "income-tax", label: "מס הכנסה", title: "מחשבון מס הכנסה", lede: "חשבו את מס ההכנסה החודשי והשנתי לפי מדרגות 2026", Component: IncomeTaxCalculator },
-  { value: "life-insurance", label: "ביטוח חיים", title: "מחשבון ביטוח חיים", lede: "כמה כיסוי ביטוחי המשפחה שלכם באמת צריכה?", Component: LifeInsuranceCalculator },
-  { value: "car-insurance", label: "ביטוח רכב", title: "מחשבון ביטוח רכב", lede: "הערכת טווח פרמיה שנתי לפי הפרופיל שלכם", Component: CarInsuranceEstimator },
-];
+// Keep only the calculators actually opened, and only for this page visit.
+function QuickPanel({ tool, active }: { tool: typeof quickTools[number]; active: boolean }) {
+  const [visited, setVisited] = useState(active);
+  const [revision, reset] = useState(0);
+  const [shared, setShared] = useState("");
+  const panel = useRef<HTMLElement>(null);
+  if (active && !visited) setVisited(true);
+  if (!active && !visited) return null;
+  const { Component } = calculators[tool.value];
 
-const Calculators = () => {
-  useSdFont();
+  function reveal(target: HTMLElement | null | undefined) {
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView?.({ block: "start" });
+  }
+
+  async function share() {
+    // Whitelist only the public calculator ID; keep all form values in memory.
+    const url = window.location.origin + route(tool.value);
+    try {
+      await navigator.clipboard.writeText(url);
+      setShared("הקישור הועתק ללא הנתונים שהזנתם");
+    } catch {
+      setShared(url);
+    }
+  }
+
+  return <section className="sp-panel qc-calc" hidden={!active} tabIndex={-1} ref={panel} aria-label={tool.title}>
+    <div className="qc-actions no-print">
+      <button type="button" onClick={() => reveal(panel.current?.querySelector<HTMLElement>(".qc-results"))}>
+        <ArrowDown aria-hidden />לתוצאות
+      </button>
+      <button type="button" onClick={share}><Link2 aria-hidden />העתקת קישור</button>
+      <button type="button" onClick={() => {
+        reset(n => n + 1);
+        setShared("");
+        reveal(panel.current);
+      }}><RotateCcw aria-hidden />איפוס</button>
+    </div>
+    {shared && <div className="qc-message no-print" role="status">
+      <bdi>{shared}</bdi>
+      <button type="button" onClick={() => setShared("")} aria-label="סגירה"><X size={17} aria-hidden /></button>
+    </div>}
+    <Component key={revision} />
+    <button type="button" className="sp-plain qc-to-inputs no-print" onClick={() => reveal(panel.current)}>
+      <ArrowUp size={16} aria-hidden />חזרה לנתונים
+    </button>
+  </section>;
+}
+
+export default function Calculators() {
+  const [params] = useSearchParams();
+  const navigate = useNavigate();
+  const active = quickTools.find(tool => tool.value === params.get("tool")) ?? quickTools[0];
+  const { art, tone } = calculators[active.value];
   const topic = PUB_TOPICS.calculators;
   const [p1, p2] = topic.palette;
   const story = stories["/calculators"];
 
   return (
-    <div className="sd min-h-screen" dir="rtl" style={tintStyle(p1)}>
+    <div className="sd min-h-screen qc-page" dir="rtl" style={tintStyle(p1)}>
       <Header />
-
-      <main>
-        <PubHero
-          compact
-          crumbs={[{ label: "דף הבית", to: "/" }, { label: "מחשבונים" }]}
-          eyebrow="משכנתא, פנסיה, חיסכון ומס"
-          title="מחשבונים פיננסיים"
-          lead="משכנתא, פנסיה, חיסכון, מס, ביטוח והשוואת מסלולים. חופשי, ללא רישום. התוצאות הן הערכה לפי ההנחות שבכל מחשבון, לא תחליף לבדיקה של התיק."
-          art={topic.art}
-          tint={p1}
-        />
-
-        <SdBand tone="cream" id="tools" className="!pt-8 sm:!pt-12">
-          <div className="sd-wrap">
-            {/* The comparison tool is a standalone document with its own offline export. */}
-            <a
-              href="https://seeld.co.il/calculator"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mb-6 flex flex-col gap-4 rounded-3xl px-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
-              style={{ backgroundColor: "#e5def1", color: "#302e49", textDecoration: "none" }}
-            >
-              <span>
-                <strong className="block text-xl font-bold sm:text-2xl">השוואת קרנות פנסיה, קופות ודמי ניהול</strong>
-                <span className="mt-1 block text-base">חפשו מסלול לפי המספר בדוח או השוו בין שני מוצרים. בדקו איך התשואות ודמי הניהול משפיעים על החיסכון שלכם.</span>
-              </span>
-              <span className="inline-flex min-h-[46px] shrink-0 items-center justify-center gap-3 rounded-2xl px-5 py-3 font-bold" style={{ backgroundColor: "#60598b", color: "#fff" }}>
-                למחשבון ההשוואה <span className="sr-only">(נפתח בחלון חדש)</span><span aria-hidden="true">↖</span>
-              </span>
-            </a>
-            <a
-              href="https://seeld.co.il/insprice"
-              className="mb-6 flex flex-col gap-4 rounded-3xl px-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
-              style={{ backgroundColor: "#e1f0e9", color: "#183d36", textDecoration: "none" }}
-            >
-              <span>
-                <strong className="block text-xl font-bold sm:text-2xl">השוואת מחירי ביטוח חיים</strong>
-                <span className="mt-1 block text-base">בחרו סכום ביטוח וקבלו אומדן לתשלום החודשי בחברות השונות. אפשר להשוות גם ביטוח למשכנתה, מחלות קשות ובריאות.</span>
-              </span>
-              <span className="inline-flex min-h-[46px] shrink-0 items-center justify-center gap-2 rounded-2xl px-5 py-3 font-bold" style={{ backgroundColor: "#175546", color: "#fff" }}>
-                למחשבון <bdi dir="ltr">INSPRICE</bdi>
-              </span>
-            </a>
-            <div className="sd-pub-panel">
-              <Tabs defaultValue="mortgage" dir="rtl">
-                <TabsList className="flex w-full flex-wrap justify-start gap-x-6 gap-y-1 sm:gap-x-8 h-auto bg-transparent p-0 mb-8 border-b rounded-none" style={{ borderColor: LINE }}>
-                  {tabDefs.map((tab) => (
-                    <TabsTrigger key={tab.value} value={tab.value} className={tabTriggerClass}>
-                      {tab.label}
-                    </TabsTrigger>
-                  ))}
-                </TabsList>
-
-                {tabDefs.map(({ value, title, lede, Component }) => (
-                  <TabsContent key={value} value={value} className="mt-0">
-                    <div className="text-right">
-                      <div className="mb-6">
-                        <h2 className="sd-h2 mb-1.5" style={{ fontSize: "clamp(24px, 3vw, 32px)" }}>
-                          {title}
-                        </h2>
-                        <p className="text-[16px] leading-[1.7]" style={{ color: "var(--muted)" }}>{lede}</p>
-                      </div>
-                      <Component />
-                    </div>
-                  </TabsContent>
-                ))}
-              </Tabs>
-            </div>
+      <main id="main">
+        <div className="sp sp-wrap qc" id="tools" data-tone={tone}>
+          <div className="qc-bar no-print">
+            <Link className="qc-back" to="/seeld-tools">
+              <ArrowRight size={19} aria-hidden="true" />למרכז הכלים
+            </Link>
+            <nav className="qc-nav" aria-label="מחשבונים מהירים">
+              {quickTools.map(tool => <Link key={tool.value} to={route(tool.value)}
+                aria-current={tool.value === active.value ? "page" : undefined}>
+                {tool.label}
+              </Link>)}
+            </nav>
+            <label className="qc-picker">
+              <span className="sr-only">בחירת מחשבון</span>
+              <select value={active.value} onChange={event => {
+                const next = quickTools.find(tool => tool.value === event.target.value);
+                if (next) navigate(route(next.value));
+              }}>
+                {quickTools.map(tool => <option key={tool.value} value={tool.value}>{tool.label}</option>)}
+              </select>
+              <ChevronDown size={19} aria-hidden="true" />
+            </label>
           </div>
-        </SdBand>
+
+          <div className="qc-title">
+            <div aria-live="polite" aria-atomic="true">
+              <h1>{active.title}</h1>
+              <p>{active.lede}</p>
+            </div>
+            <SdSpot name={art} size={140} />
+          </div>
+
+          {quickTools.map(tool => <QuickPanel key={tool.value} tool={tool} active={tool === active} />)}
+          <p className="qc-note">התוצאות הן הערכה לפי ההנחות שבכל מחשבון, לא תחליף לבדיקה של התיק.</p>
+
+          <nav className="qc-related no-print" aria-label="כלי השוואה נוספים">
+            <a href="https://seeld.co.il/calculator" target="_blank" rel="noopener noreferrer" data-tone="lilac">
+              <span><strong>השוואת קרנות פנסיה, קופות ודמי ניהול</strong>
+                חפשו מסלול לפי המספר בדוח או השוו בין שני מוצרים.
+                <span className="sr-only"> (נפתח בחלון חדש)</span>
+              </span>
+              <ArrowUpLeft aria-hidden="true" />
+            </a>
+            <a href="https://seeld.co.il/insprice" data-tone="mint">
+              <span><strong>השוואת מחירי ביטוח חיים</strong>
+                בדקו מחירים גם לביטוח משכנתא, מחלות קשות ובריאות.
+              </span>
+              <ArrowLeft aria-hidden="true" />
+            </a>
+            <Link to="/seeld-plan?tool=calculators" data-tone="peach">
+              <span><strong>מחשבוני התכנון</strong>חיסכון, הלוואות, פרישה ומס.</span>
+              <ArrowLeft aria-hidden />
+            </Link>
+          </nav>
+          <Link className="sp-plain qc-plans" to="/seeld-plan?tool=reports">
+            <FolderOpen size={18} aria-hidden />התכנון שלי ב־SeelD Plan
+          </Link>
+        </div>
 
         {story && (
           <SdBand tone={p2} id="moment">
             <SdStory story={story} art={topic.art2} spots={["coins-stacks", "olive-sapling"]} flip />
           </SdBand>
         )}
-
         <PubClose
           title="המחשבון נותן הערכה. התיק נותן תשובה."
           text="רוצים לראות את המספרים האמיתיים שלכם? אפיון צרכים מסדר את הביטוחים, הפנסיה והחיסכון בתמונה אחת."
           art="11-claims-service"
         />
       </main>
-
       <Footer />
     </div>
   );
-};
-
-export default Calculators;
+}

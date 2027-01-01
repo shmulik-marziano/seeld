@@ -6375,10 +6375,13 @@ export const calculateAnnualCost = (fund: Fund, balance: number, annualDeposit: 
 
 export const calculateWeightedAverage = (
   funds: { fund: Fund; balance: number }[]
-): { year1: number; year2: number; year3: number; year5: number; totalBalance: number } => {
-  const totalBalance = funds.reduce((sum, f) => sum + f.balance, 0);
-  if (totalBalance === 0) return { year1: 0, year2: 0, year3: 0, year5: 0, totalBalance: 0 };
-  const calc = (key: 'year1' | 'year2' | 'year3' | 'year5') =>
-    funds.reduce((sum, f) => sum + f.fund.returns[key] * (f.balance / totalBalance), 0);
-  return { year1: calc('year1'), year2: calc('year2'), year3: calc('year3'), year5: calc('year5'), totalBalance };
+) => {
+  const entries = funds.filter(({ balance }) => balance > 0);
+  const totalBalance = entries.reduce((sum, f) => sum + f.balance, 0);
+  const calc = (key: 'ytd' | 'year3' | 'year5') => {
+    // Weight only a complete period; missing performance is not a 0% return.
+    if (!totalBalance || entries.some(({ fund }) => !Number.isFinite(fund.returns[key]))) return null;
+    return entries.reduce((sum, f) => sum + f.fund.returns[key]! * (f.balance / totalBalance), 0);
+  };
+  return { ytd: calc('ytd'), year3: calc('year3'), year5: calc('year5'), totalBalance };
 };

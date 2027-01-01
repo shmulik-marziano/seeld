@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import QuickResults from "@/components/QuickResults";
 import SaveCalculationButton from "@/components/SaveCalculationButton";
 import { DISPLAY, MONO, MUTED, NAVY, TURQ } from "@/lib/brand";
 
@@ -86,7 +87,7 @@ const CarInsuranceEstimator = () => {
   const formatCurrency = (value: number) => `₪${Math.round(value).toLocaleString("en-US")}`;
 
   return (
-    <div className="space-y-8" dir="rtl">
+    <div className="space-y-8 qc-body" dir="rtl">
       {/* Input Section */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {/* Driver age */}
@@ -158,6 +159,7 @@ const CarInsuranceEstimator = () => {
           <Input
             id="carValue"
             type="text"
+            inputMode="numeric"
             value={carValue.toLocaleString("en-US")}
             onChange={(e) => {
               const num = parseInt(e.target.value.replace(/,/g, ""), 10);
@@ -237,38 +239,52 @@ const CarInsuranceEstimator = () => {
       </div>
 
       {/* Results Section */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {/* Annual range - standout stat */}
-        <div className="dna-concept">
-          <p className="text-[14px] mb-2" style={{ color: MUTED }}>
-            טווח פרמיה שנתי משוער ({coverageLabels[coverage]})
-          </p>
-          <p
-            className="tabular-nums"
-            dir="ltr"
-            style={{ fontFamily: DISPLAY, fontWeight: 700, color: NAVY, fontSize: "clamp(1.8rem, 3vw, 2.2rem)", lineHeight: 1.15, whiteSpace: "nowrap" }}
-          >
-            {`${formatCurrency(result.annualLow)}–${formatCurrency(result.annualHigh)}`}
-          </p>
-          <p className="text-xs mt-1" style={{ color: MUTED }}>לשנה, לפי הפרופיל שהזנתם</p>
-        </div>
+      <QuickResults
+        inputs={{
+          "גיל הנהג": driverAge,
+          "שנות ותק": effectiveLicenseYears,
+          "תביעות": claims,
+          "שווי הרכב": formatCurrency(carValue),
+          "כיסוי": coverageLabels[coverage],
+        }}
+        metrics={{
+          "סף תחתון שנתי": formatCurrency(result.annualLow),
+          "סף עליון שנתי": formatCurrency(result.annualHigh),
+        }}
+      >
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {/* Annual range - standout stat */}
+          <div className="dna-concept">
+            <p className="text-[14px] mb-2" style={{ color: MUTED }}>
+              טווח פרמיה שנתי משוער ({coverageLabels[coverage]})
+            </p>
+            <p
+              className="tabular-nums"
+              dir="ltr"
+              style={{ fontFamily: DISPLAY, fontWeight: 700, color: NAVY, fontSize: "clamp(1.8rem, 3vw, 2.2rem)", lineHeight: 1.15, whiteSpace: "nowrap" }}
+            >
+              {`${formatCurrency(result.annualLow)}–${formatCurrency(result.annualHigh)}`}
+            </p>
+            <p className="text-xs mt-1" style={{ color: MUTED }}>לשנה, לפי הפרופיל שהזנתם</p>
+          </div>
 
-        {/* Monthly equivalent */}
-        <div className="dna-concept">
-          <p className="text-[14px] mb-2" style={{ color: MUTED }}>שווה ערך חודשי</p>
-          <p
-            className="text-[22px] font-bold tabular-nums"
-            dir="ltr"
-            style={{ fontFamily: MONO, color: NAVY, whiteSpace: "nowrap" }}
-          >
-            {`${formatCurrency(result.monthlyLow)}–${formatCurrency(result.monthlyHigh)}`}
-          </p>
-          <p className="text-xs mt-1" style={{ color: MUTED }}>בחלוקה ל-12 תשלומים שווים</p>
+          {/* Monthly equivalent */}
+          <div className="dna-concept">
+            <p className="text-[14px] mb-2" style={{ color: MUTED }}>שווה ערך חודשי</p>
+            <p
+              className="text-[22px] font-bold tabular-nums"
+              dir="ltr"
+              style={{ fontFamily: MONO, color: NAVY, whiteSpace: "nowrap" }}
+            >
+              {`${formatCurrency(result.monthlyLow)}–${formatCurrency(result.monthlyHigh)}`}
+            </p>
+            <p className="text-xs mt-1" style={{ color: MUTED }}>בחלוקה ל-12 תשלומים שווים</p>
+          </div>
         </div>
-      </div>
+      </QuickResults>
 
       {/* Coverage tiers comparison — the data craft */}
-      <div className="dna-concept !p-6 space-y-5">
+      <div tabIndex={-1} className="qc-breakdown dna-concept !p-6 space-y-5">
         <h3 className="text-[19px]" style={{ fontFamily: DISPLAY, fontWeight: 700, color: NAVY }}>
           השוואת שלוש רמות הכיסוי
         </h3>
@@ -321,7 +337,7 @@ const CarInsuranceEstimator = () => {
         </div>
 
         {/* Save Button */}
-        <div className="flex justify-end pt-2">
+        <div className="flex justify-end pt-2 qc-save no-print">
           <SaveCalculationButton
             calculatorType="car-insurance"
             inputData={{ driverAge, licenseYears: effectiveLicenseYears, claims, carValue, coverage }}

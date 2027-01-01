@@ -3,6 +3,7 @@ import { User, Banknote, Calendar, PiggyBank } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
+import QuickResults from "@/components/QuickResults";
 import SaveCalculationButton from "@/components/SaveCalculationButton";
 import { DISPLAY, MONO, MUTED, NAVY, TURQ, TURQ_TEXT } from "@/lib/brand";
 import { monthlyPensionFrom, PENSION_FACTOR_NOTE } from "@/lib/pension";
@@ -85,16 +86,17 @@ const PensionCalculator = () => {
   const returnsPercent = result.totalSavings > 0 ? (result.totalReturns / result.totalSavings) * 100 : 0;
 
   return (
-    <div className="space-y-8" dir="rtl">
+    <div className="space-y-8 qc-body" dir="rtl">
       {/* Input Section */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {/* Current Age */}
         <div className="space-y-4">
-          <Label className={labelClass}>
+          <Label htmlFor="pensionAge" className={labelClass}>
             <User className="w-4 h-4" style={{ color: TURQ }} />
             גיל נוכחי
           </Label>
           <Input
+            id="pensionAge"
             type="number"
             value={currentAge}
             onChange={(e) => {
@@ -118,11 +120,12 @@ const PensionCalculator = () => {
 
         {/* Retirement Age */}
         <div className="space-y-4">
-          <Label className={labelClass}>
+          <Label htmlFor="pensionRetireAge" className={labelClass}>
             <Calendar className="w-4 h-4" style={{ color: TURQ }} />
             גיל פרישה
           </Label>
           <Input
+            id="pensionRetireAge"
             type="number"
             value={retirementAge}
             onChange={(e) => {
@@ -146,12 +149,14 @@ const PensionCalculator = () => {
 
         {/* Monthly Salary */}
         <div className="space-y-4">
-          <Label className={labelClass}>
+          <Label htmlFor="pensionIncome" className={labelClass}>
             <Banknote className="w-4 h-4" style={{ color: TURQ }} />
             משכורת חודשית
           </Label>
           <Input
+            id="pensionIncome"
             type="text"
+            inputMode="numeric"
             value={monthlySalary.toLocaleString("he-IL")}
             onChange={(e) => {
               const num = parseInt(e.target.value.replace(/,/g, ""), 10);
@@ -172,12 +177,14 @@ const PensionCalculator = () => {
 
         {/* Current Savings */}
         <div className="space-y-4">
-          <Label className={labelClass}>
+          <Label htmlFor="pensionSavings" className={labelClass}>
             <PiggyBank className="w-4 h-4" style={{ color: TURQ }} />
             חיסכון קיים
           </Label>
           <Input
+            id="pensionSavings"
             type="text"
+            inputMode="numeric"
             value={currentSavings.toLocaleString("he-IL")}
             onChange={(e) => {
               const num = parseInt(e.target.value.replace(/,/g, ""), 10);
@@ -278,52 +285,70 @@ const PensionCalculator = () => {
       </div>
 
       {/* Results Section */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        {/* Monthly Pension - standout stat */}
-        <div className="dna-concept col-span-1 md:col-span-2 lg:col-span-1">
-          <p className="text-[14px] mb-2" style={{ color: MUTED }}>הערכה לפנסיה חודשית</p>
-          <p
-            className="tabular-nums"
-            dir="ltr"
-            style={{ fontFamily: DISPLAY, fontWeight: 700, color: NAVY, fontSize: "clamp(1.9rem, 3vw, 2.3rem)", lineHeight: 1.15 }}
-          >
-            {formatCurrency(result.monthlyPension)}
-          </p>
-          <p className="text-[14px] mt-1" style={{ color: MUTED }}>
-            {((result.monthlyPension / monthlySalary) * 100).toFixed(0)}% מהשכר הנוכחי
-          </p>
-          <p className="text-[13px] mt-2 leading-[1.7]" style={{ color: MUTED }}>
-            {PENSION_FACTOR_NOTE}
-          </p>
-        </div>
+      <QuickResults
+        inputs={{
+          "גיל": currentAge,
+          "גיל פרישה": retirementAge,
+          "שכר חודשי": formatCurrency(monthlySalary),
+          "חיסכון קיים": formatCurrency(currentSavings),
+          "עובד": String(employeeDeposit) + "%",
+          "מעסיק": String(employerDeposit) + "%",
+          "פיצויים": String(severanceDeposit) + "%",
+          "תשואה שנתית": String(annualReturn) + "%",
+        }}
+        metrics={{
+          "קצבה חודשית": formatCurrency(result.monthlyPension),
+          "חיסכון בפרישה": formatCurrency(result.totalSavings),
+          "רווחי השקעה": formatCurrency(result.totalReturns),
+        }}
+      >
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          {/* Monthly Pension - standout stat */}
+          <div className="dna-concept col-span-1 md:col-span-2 lg:col-span-1">
+            <p className="text-[14px] mb-2" style={{ color: MUTED }}>הערכה לפנסיה חודשית</p>
+            <p
+              className="tabular-nums"
+              dir="ltr"
+              style={{ fontFamily: DISPLAY, fontWeight: 700, color: NAVY, fontSize: "clamp(1.9rem, 3vw, 2.3rem)", lineHeight: 1.15 }}
+            >
+              {formatCurrency(result.monthlyPension)}
+            </p>
+            <p className="text-[14px] mt-1" style={{ color: MUTED }}>
+              {((result.monthlyPension / monthlySalary) * 100).toFixed(0)}% מהשכר הנוכחי
+            </p>
+            <p className="text-[13px] mt-2 leading-[1.7]" style={{ color: MUTED }}>
+              {PENSION_FACTOR_NOTE}
+            </p>
+          </div>
 
-        {/* Total Savings */}
-        <div className="dna-concept">
-          <p className="text-[14px] mb-2" style={{ color: MUTED }}>סה״כ חיסכון בפרישה</p>
-          <p className="text-[22px] font-bold tabular-nums" dir="ltr" style={{ fontFamily: MONO, color: NAVY }}>
-            {formatCurrency(result.totalSavings)}
-          </p>
-        </div>
+          {/* Total Savings */}
+          <div className="dna-concept">
+            <p className="text-[14px] mb-2" style={{ color: MUTED }}>סה״כ חיסכון בפרישה</p>
+            <p className="text-[22px] font-bold tabular-nums" dir="ltr" style={{ fontFamily: MONO, color: NAVY }}>
+              {formatCurrency(result.totalSavings)}
+            </p>
+          </div>
 
-        {/* Total Returns */}
-        <div className="dna-concept">
-          <p className="text-[14px] mb-2" style={{ color: MUTED }}>רווחי השקעה</p>
-          <p className="text-[22px] font-bold tabular-nums" dir="ltr" style={{ fontFamily: MONO, color: TURQ_TEXT }}>
-            {formatCurrency(result.totalReturns)}
-          </p>
-        </div>
+          {/* Total Returns */}
+          <div className="dna-concept">
+            <p className="text-[14px] mb-2" style={{ color: MUTED }}>רווחי השקעה</p>
+            <p className="text-[22px] font-bold tabular-nums" dir="ltr" style={{ fontFamily: MONO, color: TURQ_TEXT }}>
+              {formatCurrency(result.totalReturns)}
+            </p>
+          </div>
 
-        {/* Years to Retirement */}
-        <div className="dna-concept">
-          <p className="text-[14px] mb-2" style={{ color: MUTED }}>שנים עד פרישה</p>
-          <p className="text-[22px] font-bold tabular-nums" dir="ltr" style={{ fontFamily: MONO, color: NAVY }}>
-            {result.yearsToRetirement}
-          </p>
+          {/* Years to Retirement */}
+          <div className="dna-concept">
+            <p className="text-[14px] mb-2" style={{ color: MUTED }}>שנים עד פרישה</p>
+            <p className="text-[22px] font-bold tabular-nums" dir="ltr" style={{ fontFamily: MONO, color: NAVY }}>
+              {result.yearsToRetirement}
+            </p>
+          </div>
         </div>
-      </div>
+      </QuickResults>
 
       {/* Visual Breakdown */}
-      <div className="dna-concept !p-6">
+      <div tabIndex={-1} className="qc-breakdown dna-concept !p-6">
         <h3 className="text-[19px] mb-5" style={{ fontFamily: DISPLAY, fontWeight: 700, color: NAVY }}>
           פירוט החיסכון
         </h3>
@@ -402,7 +427,7 @@ const PensionCalculator = () => {
           )}
 
           {/* Save Button */}
-          <div className="flex justify-end pt-4">
+          <div className="flex justify-end pt-4 qc-save no-print">
             <SaveCalculationButton
               calculatorType="pension"
               inputData={{ currentAge, retirementAge, monthlySalary, employeeDeposit, employerDeposit, severanceDeposit, annualReturn, currentSavings }}

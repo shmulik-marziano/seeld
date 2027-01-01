@@ -7,7 +7,7 @@ const path = "/pension/balance";
 const url = "https://seeld.co.il" + path;
 const balance = "public" + path + "/index.html";
 const issue = "public/letters/2026/index.html";
-const hub = "src/pages/SeeldTools.tsx";
+const hub = "src/data/toolDirectory.ts";
 
 describe("Public pension comparison", () => {
   it("serves the same agency URL from the issue and the tools hub", () => {

@@ -1,0 +1,49 @@
+.tool-intro { padding-block: 6px 14px; }
+.tool-intro-top, .tool-intro-back, .tool-intro-actions {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 0 14px;
+}
+.tool-intro-top { justify-content: space-between; margin-bottom: 6px; }
+.tool-intro-back { min-height: 48px; gap: 7px; color: var(--plan-accent); font-weight: 700; }
+.tool-intro-back:hover { text-decoration: underline; text-underline-offset: 4px; }
+.tool-intro .sd-crumbs { margin: 0; }
+.tool-intro-top .sd-link { font-size: 15px; min-height: 44px; }
+.tool-intro ~ #quiz .sd-q-qtitle { font-family: Rubik, Arial, sans-serif; }
+.tool-intro-card {
+  display: grid; grid-template-columns: minmax(0,1fr) min(17%, 154px);
+  align-items: center; gap: 5px 20px; border-radius: 22px;
+  padding: 16px clamp(16px, 3vw, 32px); background: var(--plan-tint); color: var(--tone-deep);
+}
+.tool-intro-card h1 { align-self: end; font-size: clamp(28px, 3.4vw, 42px); text-wrap: balance; letter-spacing: -.025em; }
+.tool-intro-card p {
+  align-self: start; color: var(--plan-ink); font-size: clamp(16px, 1.45vw, 18px); text-wrap: pretty; max-width: 70ch;
+}
+.tool-intro-card img { grid-column: 2; grid-row: 1 / 3; width: 100%; height: 104px; object-fit: contain; }
+.tool-intro-card details { grid-column: 1 / -1; }
+.tool-intro-card summary { cursor: pointer; font-weight: 700; padding-block: 10px; }
+.tool-intro-actions { margin-top: 12px; }
+.tool-intro-actions .sd-btn {
+  background: var(--tone-deep); padding-inline: 14px; min-height: 46px;
+  font-size: 16px; border-radius: 14px; box-shadow: none;
+}
+.tool-intro-actions .sd-link { min-height: 44px; font-size: 15px; }
+.tool-intro-meta { margin: 10px 2px 0; font-size: 14px; color: var(--plan-muted); }
+.tool-intro-meta dl { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+.tool-intro-meta dl > div { display: flex; gap: 6px; }
+.tool-intro-meta dt { flex: none; }
+.tool-intro-meta b { font-weight: 500; }
+.tool-intro .sd-sav-stats { grid-template-columns: repeat(3, minmax(0,1fr)); margin-top: 12px; }
+.tool-intro .sd-sav-stats > div { padding: 10px 2px; }
+.tool-intro .sd-sav-stats > div > dd { font: 700 22px/1.2 Rubik, Arial, sans-serif; color: var(--tone-deep); }
+.tool-intro .sd-sav-stats > div > dt { font-size: 14px; margin-top: 2px; }
+.tool-intro ~ :is(#checker, #quiz, #board) { padding-top: 20px; }
+@media (max-width: 700px) {
+  .tool-intro.sd-wrap { padding-inline: clamp(12px,4vw,20px); }
+  .tool-intro-top .sd-crumbs { display: none; }
+  .tool-intro-actions .sd-btn { font-size: 15px; padding-inline: 12px; }
+  .tool-intro-actions { column-gap: 12px; }
+  .tool-intro-card { grid-template-columns: minmax(0,1fr) 23%; gap: 4px 10px; }
+  .tool-intro-card img { height: 64px; grid-row: 1; }
+  .tool-intro-card h1 { align-self: center; }
+  .tool-intro-card p { grid-column: 1 / -1; }
+  .tool-intro-card details { margin-bottom: -8px; }
+}

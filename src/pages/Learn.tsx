@@ -142,7 +142,7 @@ export default function Learn() {
 
   const marketRows = CATEGORIES.map((c) => {
     const pool = (funds ?? []).filter((f) => f.productType === c);
-    const ytd = median(pool.map((f) => f.returns.year1).filter((v): v is number => v !== null));
+    const ytd = median(pool.map((f) => f.returns.ytd).filter((v): v is number => v !== null));
     const y3 = median(pool.map((f) => f.returns.year3).filter((v): v is number => v !== null));
     const fee = median(
       pool.map((f) => f.fees.savingsFeePercent).filter((v): v is number => v !== null && v !== undefined)
