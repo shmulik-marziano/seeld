@@ -227,7 +227,7 @@ export default function ExecutionSummaryPortalPage() {
 
         <footer className="pt-6 border-t text-[14px] leading-[1.6]" style={{ borderColor: LINE, color: MUTED }}>
           <p>הופק על ידי שילד ביטוח ופיננסים. מצב הביצוע משקף את תיעוד הסוכנות ואינו אישור כיסוי.</p>
-          <p className="mt-1">שאלות על אחת הפעולות? אפשר להתקשר {CONTACTS.general.phone} או לכתוב ל-info@seeld.co.il.</p>
+          <p className="mt-1">שאלות על אחת הפעולות? אפשר להתקשר {CONTACTS.general.phone} או לכתוב ל-info@seeld.info.</p>
         </footer>
       </main>
     </CaFrame>

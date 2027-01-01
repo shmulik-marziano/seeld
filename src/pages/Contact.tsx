@@ -350,13 +350,13 @@ const Contact = () => {
             <div className="sd-pub-office">
               <em>משרד</em>
               <h3>רעננה</h3>
-              <p>המלאכה 10, רעננה</p>
+              <p>המלאכה 12, רעננה</p>
               <p className="sd-pub-hours"><span>בתיאום מראש</span></p>
             </div>
             <div className="sd-pub-office">
               <em>משרד</em>
               <h3>ירושלים</h3>
-              <p>הסדנא 4, ירושלים</p>
+              <p>הסדנה 4, ירושלים</p>
               <p className="sd-pub-hours"><span>בתיאום מראש</span></p>
             </div>
           </div>

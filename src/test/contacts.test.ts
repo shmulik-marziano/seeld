@@ -29,6 +29,16 @@ describe("contact config", () => {
     const text = JSON.stringify([DEPT_LABEL, DEPT_TEAM, GENERAL_MAILBOX]);
     for (const n of ["מלול", "שמוליק", "משה", "שמואל", "מרציאנו"]) expect(text).not.toContain(n);
   });
+  it("the general mailbox is on the domain that receives mail, on every public surface", () => {
+    expect(GENERAL_MAILBOX).toBe("info@seeld.info");
+    for (const f of [
+      "index.html", "public/llms.txt", "public/llms-full.txt", "src/pages/Accessibility.tsx", "src/pages/PrivacyPage.tsx",
+      "src/pages/TermsPage.tsx", "src/pages/CookiePolicy.tsx", "src/pages/ClientPortalPage.tsx", "src/components/sd/client.tsx",
+      "src/pages/ExecutionSummaryPortalPage.tsx", "supabase/functions/chat-bot/handler.ts",
+    ]) {
+      expect(readFileSync(f, "utf8"), f).not.toContain("info@seeld.co.il");
+    }
+  });
   it("llms facts in the SEO script mirror the config (no stale number)", () => {
     const lib = readFileSync("scripts/seo/lib.mjs", "utf8");
     expect(lib).not.toContain("052-309-7444");

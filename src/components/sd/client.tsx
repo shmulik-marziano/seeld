@@ -59,7 +59,7 @@ export function CaStatus({ tint, art, icon, title, text, children, role }: {
       <h1>{title}</h1>
       <p role={role}>{text}</p>
       {children}
-      <p className="sd-ca-fine">שאלה? <a href={telHref(CONTACTS.general)} dir="ltr">{CONTACTS.general.phone}</a> או <a href="mailto:info@seeld.co.il" dir="ltr">info@seeld.co.il</a></p>
+      <p className="sd-ca-fine">שאלה? <a href={telHref(CONTACTS.general)} dir="ltr">{CONTACTS.general.phone}</a> או <a href="mailto:info@seeld.info" dir="ltr">info@seeld.info</a></p>
       <p className="sd-ca-fine" style={{ marginTop: 6 }}>
         <Link to="/terms">תנאי שימוש</Link> · <Link to="/privacy">מדיניות פרטיות</Link>
       </p>
