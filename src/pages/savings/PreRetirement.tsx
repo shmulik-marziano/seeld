@@ -72,7 +72,7 @@ const PreRetirement = () => {  const productTypes = [
       breadcrumbLabel="לפני פרישה"
       heroTitle="היערכות לפרישה"
       heroDescription="מה כדאי לדעת לפני המעבר לפנסיה: הערכת קצבה, ריכוז חסכונות ותכנון מס."
-      heroCTAText="ייעוץ לפני פרישה"
+      heroCTAText="תכנון לפני פרישה"
       typesLabel="שלבי ההכנה"
       typesTitle="שלבי ההכנה לפרישה"
       typesSubtitle="תהליך מסודר שנועד לעזור לפרוש בצורה מסודרת"
@@ -85,7 +85,7 @@ const PreRetirement = () => {  const productTypes = [
       faqItems={faqItems}
       closingTitle="מתכוננים לפרישה?"
       closingText="השאירו פרטים ונבדוק יחד את החסכונות הפנסיוניים שלכם. אפשר גם להתחיל באפיון צרכים מלא."
-      form={{ focusArea: "pension", title: "ייעוץ לפני פרישה", description: "השאירו פרטים ונבדוק יחד את החסכונות הפנסיוניים שלכם" }}
+      form={{ focusArea: "pension", title: "תכנון לפני פרישה", description: "השאירו פרטים ונבדוק יחד את החסכונות הפנסיוניים שלכם" }}
     />
   );
 };

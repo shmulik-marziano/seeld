@@ -71,7 +71,7 @@ const ChildSavings = () => {  const productTypes = [
       breadcrumbLabel="חיסכון לכל ילד"
       heroTitle="חיסכון לכל ילד"
       heroDescription={<>תוכנית חיסכון ממשלתית שבונה קרן פתיחה לכל ילד בישראל עד גיל <span dir="ltr" className="tabular-nums whitespace-nowrap">18</span>. בחירה מושכלת של גוף ומסלול יכולה לשנות את התוצאה.</>}
-      heroCTAText="ייעוץ לחיסכון לכל ילד"
+      heroCTAText="שיחה על חיסכון לכל ילד"
       typesLabel="איך התוכנית עובדת"
       typesTitle="איך התוכנית עובדת"
       typesSubtitle="כל מה שצריך לדעת על חיסכון לכל ילד"
@@ -83,7 +83,7 @@ const ChildSavings = () => {  const productTypes = [
       faqItems={faqItems}
       closingTitle="לא בטוחים איזה מסלול לבחור?"
       closingText="השאירו פרטים ונעזור לכם לבחור גוף ומסלול שמתאימים לכם. אפשר גם להתחיל באפיון צרכים מלא."
-      form={{ focusArea: "savings", title: "ייעוץ לחיסכון לכל ילד", description: "השאירו פרטים ונעזור לכם לבחור גוף ומסלול שמתאימים לכם" }}
+      form={{ focusArea: "savings", title: "שיחה על חיסכון לכל ילד", description: "השאירו פרטים ונעזור לכם לבחור גוף ומסלול שמתאימים לכם" }}
     />
   );
 };

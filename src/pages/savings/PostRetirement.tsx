@@ -72,7 +72,7 @@ const PostRetirement = () => {  const productTypes = [
       breadcrumbLabel="אחרי פרישה"
       heroTitle="ניהול הפנסיה אחרי הפרישה"
       heroDescription="ליווי בניהול הפנסיה והחסכונות אחרי הפרישה: בירור זכויות, בדיקת הקצבה ושמירה על ערך ההון."
-      heroCTAText="ייעוץ לאחר פרישה"
+      heroCTAText="ליווי לאחר פרישה"
       typesLabel="השירותים"
       typesTitle="שירותים לפנסיונרים"
       typesSubtitle="ליווי בניהול הכספים אחרי הפרישה"
@@ -85,7 +85,7 @@ const PostRetirement = () => {  const productTypes = [
       faqItems={faqItems}
       closingTitle="כבר בפנסיה? בואו נוודא שהכול מסודר"
       closingText="השאירו פרטים ונבדוק יחד שהזכויות והקצבה מסודרות. אפשר גם להתחיל באפיון צרכים מלא."
-      form={{ focusArea: "pension", title: "ייעוץ לאחר פרישה", description: "השאירו פרטים ונבדוק יחד שהזכויות שלכם מסודרות" }}
+      form={{ focusArea: "pension", title: "ליווי לאחר פרישה", description: "השאירו פרטים ונבדוק יחד שהזכויות שלכם מסודרות" }}
     />
   );
 };

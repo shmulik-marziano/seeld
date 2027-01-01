@@ -71,7 +71,7 @@ const EmployerFunds = () => {  const productTypes = [
       breadcrumbLabel="קופות מרכזיות למעסיק"
       heroTitle="קופות מרכזיות למעסיק"
       heroDescription="פתרונות פנסיוניים לארגונים ולמעסיקים: ניהול מרוכז, משא ומתן על התנאים וליווי מקצועי לאורך השנה."
-      heroCTAText="ייעוץ לקופות מרכזיות"
+      heroCTAText="שיחה על קופות מרכזיות"
       typesLabel="הפתרונות למעסיק"
       typesTitle="סוגי פתרונות למעסיקים"
       typesSubtitle="הכירו את האפשרויות לניהול פנסיוני ארגוני"
@@ -83,7 +83,7 @@ const EmployerFunds = () => {  const productTypes = [
       faqItems={faqItems}
       closingTitle="רוצים הסדר פנסיוני ארגוני?"
       closingText="השאירו את פרטי הארגון ונחזור אליכם עם הצעה שמתאימה לכם. אפשר גם להתחיל באפיון צרכים מלא."
-      form={{ focusArea: "pension", title: "ייעוץ לקופות מרכזיות", description: "השאירו את פרטי הארגון ונחזור אליכם עם הצעה שמתאימה לכם" }}
+      form={{ focusArea: "pension", title: "שיחה על קופות מרכזיות", description: "השאירו את פרטי הארגון ונחזור אליכם עם הצעה שמתאימה לכם" }}
     />
   );
 };

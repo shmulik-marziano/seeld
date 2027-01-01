@@ -9,7 +9,7 @@ const PartnersRisk = () => {
       heroCategory="לבעלי עסקים ושותפים"
       heroTitle="ביטוח ריסק שותפים"
       heroDescription="ביטוח חיים בין שותפים, כדי שאם אחד מכם נפטר העסק יוכל להמשיך לפעול והמשפחה שלו תקבל את מה שמגיע לה."
-      heroCTAText="קביעת פגישת ייעוץ"
+      heroCTAText="קביעת פגישה"
       breadcrumbLabel="ביטוח ריסק שותפים"
       keyPoints={[
         {

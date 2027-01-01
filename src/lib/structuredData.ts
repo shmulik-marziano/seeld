@@ -119,7 +119,7 @@ export function buildRouteGraph({ path, title, description }: PageInfo): Node {
       name: label,
       description: summary ?? description,
       url,
-      serviceType: entry.kind === "insurance" ? "ביטוח" : entry.kind === "savings" ? "חיסכון והשקעות" : "ייעוץ פיננסי וביטוחי",
+      serviceType: entry.kind === "insurance" ? "ביטוח" : entry.kind === "savings" ? "חיסכון והשקעות" : "שירותי ביטוח ופיננסים",
       provider: { "@id": ORG_ID },
       areaServed: { "@type": "Country", name: "ישראל" },
       availableChannel: { "@type": "ServiceChannel", serviceUrl: urlFor("/portfolio-review") },

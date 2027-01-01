@@ -71,7 +71,7 @@ const FinancialPlanning = () => {  const productTypes = [
       breadcrumbLabel="תכנון פיננסי"
       heroTitle="תכנון פיננסי"
       heroDescription="ליווי מקצועי לבניית תוכנית כלכלית אישית לטווח ארוך, מפת דרכים שאפשר לחזור אליה כשהחיים משתנים."
-      heroCTAText="ייעוץ לתכנון כלכלי"
+      heroCTAText="שיחה על תכנון כלכלי"
       typesLabel="שלבי התכנון"
       typesTitle="שלבי התכנון הכלכלי"
       typesSubtitle="תהליך מסודר, צעד אחר צעד"
@@ -83,7 +83,7 @@ const FinancialPlanning = () => {  const productTypes = [
       faqItems={faqItems}
       closingTitle="מוכנים להתחיל תכנון כלכלי?"
       closingText="השאירו פרטים ונבנה יחד איתכם תוכנית כלכלית שמתאימה לכם. אפשר גם להתחיל באפיון צרכים מלא."
-      form={{ focusArea: "pension", title: "ייעוץ לתכנון כלכלי", description: "השאירו פרטים ונבנה יחד איתכם תוכנית כלכלית שמתאימה לכם" }}
+      form={{ focusArea: "pension", title: "שיחה על תכנון כלכלי", description: "השאירו פרטים ונבנה יחד איתכם תוכנית כלכלית שמתאימה לכם" }}
     />
   );
 };
