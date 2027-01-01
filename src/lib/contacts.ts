@@ -19,7 +19,7 @@ export const CONTACTS: Record<ContactDept, ContactInfo> = {
 };
 
 /** Generic public mailbox customers already know. Not a department address. */
-export const GENERAL_MAILBOX = "info@seeld.co.il";
+export const GENERAL_MAILBOX = "info@seeld.info";
 
 /** Department labels (UI text, no names). */
 export const DEPT_LABEL: Record<ContactDept, string> = {

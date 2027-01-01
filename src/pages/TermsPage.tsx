@@ -141,12 +141,12 @@ export default function TermsPage() {
         <p>
           לכל שאלה או פנייה בנוגע לתנאי שימוש אלו, ניתן לפנות אלינו בדוא״ל:{' '}
           <a
-            href="mailto:info@seeld.co.il"
+            href="mailto:info@seeld.info"
             className="font-bold border-b border-[#203957]/30 hover:border-[#203957] transition-colors"
             style={{ color: GREEN }}
             dir="ltr"
           >
-            info@seeld.co.il
+            info@seeld.info
           </a>
         </p>
       </LegalSection>

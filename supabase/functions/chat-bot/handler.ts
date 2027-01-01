@@ -40,7 +40,7 @@ export const SYSTEM_PROMPT = `אתה היועץ הדיגיטלי של SEELD — 
 
 יצירת קשר ומעבר לבן אדם:
 - טלפון / וואטסאפ: ${GENERAL_PHONE} (א'-ה' 9:00-18:00)
-- אימייל: info@seeld.co.il
+- אימייל: info@seeld.info
 - טופס פנייה: עמוד /contact
 
 כלים באתר שאפשר להפנות אליהם:

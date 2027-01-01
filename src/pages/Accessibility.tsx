@@ -74,12 +74,12 @@ const Accessibility = () => {
                 <div className="flex items-baseline justify-between gap-4 py-[15px] border-b" style={{ borderColor: LINE }}>
                   <span className="text-[14px]" style={{ color: MUTED }}>אימייל</span>
                   <a
-                    href="mailto:info@seeld.co.il"
+                    href="mailto:info@seeld.info"
                     className="inline-flex min-h-[44px] items-center text-[16px] font-bold border-b border-transparent hover:border-[#203957]/40 transition-colors"
                     style={{ color: GREEN }}
                     dir="ltr"
                   >
-                    info@seeld.co.il
+                    info@seeld.info
                   </a>
                 </div>
               </div>
